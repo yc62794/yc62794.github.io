@@ -32,7 +32,8 @@ def img(key):
     if key in SIZES: return SIZES[key]
     src = os.path.join(CROPS, key + ".webp")
     im = Image.open(src)
-    os.makedirs(f"{OUT}/img/t", exist_ok=True)
+    os.makedirs(os.path.dirname(f"{OUT}/img/t/{key}"), exist_ok=True)
+    os.makedirs(os.path.dirname(f"{OUT}/img/{key}"), exist_ok=True)
     shutil.copyfile(src, f"{OUT}/img/{key}.webp")
     t = im.copy(); t.thumbnail((760, 760), Image.LANCZOS)
     t.save(f"{OUT}/img/t/{key}.webp", "WEBP", quality=78, method=5)
@@ -158,9 +159,20 @@ def build_project(i, p):
         link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
     steps = []
     for n, s in enumerate(p.get("sections", []), 1):
-        sw, sh, _, _ = img(s["img"])
+        keys = s.get("imgs") or [s["img"]]
+        if len(keys) == 1:
+            sw, sh, _, _ = img(keys[0])
+            media = f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'
+        else:
+            cells = []
+            for j, k in enumerate(keys):
+                sw, sh, tw, th = img(k)
+                big = (j == 0 and len(keys) % 2 == 1)
+                src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
+                cells.append(f'<a class="{"big" if big else ""}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
+            media = f'<div class="gal">{"".join(cells)}</div>'
         steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}</div>
-<div class="im"><a href="../img/{s['img']}.webp" data-lb><img src="../img/{s['img']}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div></section>""")
+{media}</section>""")
     cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
     prev_p = ORDER[i - 1] if i > 0 else None
     next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None

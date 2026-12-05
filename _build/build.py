@@ -1,0 +1,203 @@
+"""Builds the portfolio site into OUT from data.py and the cropped images.
+Run: python3 build.py OUT_DIR"""
+import sys, os, shutil, html, json
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from data import SITE, CATS, STATUS, PROJECTS, ABOUT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "out")
+CROPS = os.path.join(HERE, "crops")
+BASE_URL = "https://yc62794.github.io/"
+e = lambda s: html.escape(s or "", quote=True)
+
+def T(pair, tag="span", cls=""):
+    """Bilingual text: both languages in the markup, CSS shows one."""
+    ko, en = pair
+    c = f' {cls}' if cls else ''
+    if ko == en:
+        return f'<{tag} class="b{c}">{e(ko)}</{tag}>'
+    return f'<{tag} class="ko{c}" lang="ko">{e(ko)}</{tag}><{tag} class="en{c}" lang="en">{e(en)}</{tag}>'
+
+def paras(pair):
+    out = []
+    for lang, txt in zip(("ko", "en"), pair):
+        ps = "".join(f"<p>{e(x)}</p>" for x in txt.split("\n") if x.strip())
+        out.append(f'<div class="{lang}" lang="{lang}">{ps}</div>')
+    return "".join(out)
+
+# ---------- images
+SIZES = {}
+def img(key):
+    if key in SIZES: return SIZES[key]
+    src = os.path.join(CROPS, key + ".webp")
+    im = Image.open(src)
+    os.makedirs(f"{OUT}/img/t", exist_ok=True)
+    shutil.copyfile(src, f"{OUT}/img/{key}.webp")
+    t = im.copy(); t.thumbnail((760, 760), Image.LANCZOS)
+    t.save(f"{OUT}/img/t/{key}.webp", "WEBP", quality=78, method=5)
+    SIZES[key] = (im.width, im.height, t.width, t.height)
+    return SIZES[key]
+
+# ---------- ordering
+dated = sorted([p for p in PROJECTS if not p["sort"].startswith("school")], key=lambda p: p["sort"], reverse=True)
+school = sorted([p for p in PROJECTS if p["sort"].startswith("school")], key=lambda p: p["sort"])
+ORDER = dated + school
+def group(p): return "school" if p["sort"].startswith("school") else p["sort"][:4]
+GROUPS = []
+for p in ORDER:
+    g = group(p)
+    if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
+    GROUPS[-1][1].append(p)
+def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
+def gshort(g): return "2013–19" if g == "school" else g
+
+DIAMOND = '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="16" y="2" width="17" height="17" rx="4" transform="rotate(45 24.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="2" width="17" height="17" rx="4" transform="rotate(45 12.5 10.5)" fill="currentColor"/></svg>'
+
+HEAD_JS = "<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>"
+
+def head(title, desc, rel, img_url, url):
+    return f"""<!DOCTYPE html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{e(img_url)}">
+<meta property="og:url" content="{e(url)}">
+<meta name="theme-color" content="#0e0e0f">
+<link rel="icon" type="image/png" href="{rel}assets/favicon.png">
+<link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{rel}assets/site.css">
+{HEAD_JS}
+</head>
+<body>"""
+
+def bar(rel, here):
+    home = f"{rel}index.html"
+    links = [("work", ("작업", "Work")), ("about", ("소개", "About")), ("contact", ("연락", "Contact"))]
+    nav = "".join(f'<a href="{home}#{k}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v in links)
+    return f"""<header class="bar"><div class="wrap">
+<a class="brand" href="{home}"><img src="{rel}assets/logo.png" alt="" width="34" height="34"><span class="nm">{T(SITE['name'])}</span><small>{T(SITE['role'])}</small></a>
+<nav class="nav" aria-label="Main">{nav}</nav>
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="ko" aria-pressed="false">한</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</div></header>"""
+
+def foot(rel):
+    return f"""<footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('김해, 대한민국','Gimhae, South Korea'))}</span></div></footer>
+<script src="{rel}assets/site.js"></script>
+</body></html>"""
+
+def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"]])}</span>'
+
+# ---------- home
+def build_home():
+    chips = ["a15", "a35", "a10"]
+    for c in chips: img(c)
+    chip = lambda k: f'<span class="chip"><img src="img/t/{k}.webp" alt=""></span>'
+    hello = f"""<section class="hello"><div class="wrap">
+<h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">hello,<br><em>I’m Ye-Chan.</em></span></h1>
+<p class="say"><span class="ko" lang="ko">컨셉부터 {chip(chips[0])} 양산까지 — 손에 쥐는 {chip(chips[2])} 제품을 디자인하고, 직접 만들어 {chip(chips[1])} 확인합니다.</span><span class="en" lang="en">I design products {chip(chips[0])} from concept to production, then build them {chip(chips[2])} to test in the hand {chip(chips[1])}.</span></p>
+<div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('김해 · 부산·창원·서울 근무 가능','Gimhae, Korea · open to Busan, Changwon, Seoul'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
+</div></section>"""
+
+    counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
+    fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span>{len(PROJECTS)}</span></button>'
+    fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span>{counts[k]}</span></button>' for k, v in CATS.items())
+    filters = f'<div class="filters" id="work"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
+
+    groups = []
+    for g, ps in GROUPS:
+        tiles = []
+        for p in ps:
+            w, h, tw, th = img(p["cover"])
+            ar = round(w / h, 3)
+            tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
+<div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
+<div class="cap"><b>{T(p['title'])}</b>{status_tag(p)}</div></a>""")
+        groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
+<div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
+<div class="row">{''.join(tiles)}</div></section>""")
+    rail = "".join(f'<a href="#y{g}">{gshort(g)}</a>' for g, _ in GROUPS)
+    timeline = f'<div class="wrap tl">{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
+
+    A = ABOUT
+    dl = lambda rows: "<dl>" + "".join(f"<dt>{T(d)}</dt><dd><b>{T(a)}</b><span>{T(b)}</span></dd>" for d, a, b in rows) + "</dl>"
+    about = f"""<section class="sec" id="about"><div class="wrap">
+<h2 class="sec-h">{T(('소개','About'))}</h2>
+<div class="about">
+<div>{T(A['intro'],'p','lead')}{T(A['intro2'],'p','lead')}</div>
+<div class="cv">
+<h3>{T(('경력','Experience'))}</h3>{dl(A['exp'])}
+<h3>{T(('학력 · 병역','Education · Service'))}</h3>{dl(A['edu'])}
+<h3>{T(('툴','Tools'))}</h3>{T(A['tools'],'p')}
+<h3>{T(('수상','Award'))}</h3>{T(A['award'],'p')}
+</div></div></div></section>"""
+    contact = f"""<section class="sec contact" id="contact"><div class="wrap">
+<h2>{T(('함께 만들어요.','Let’s make something real.'))}</h2>
+<div class="links"><a class="btn solid" href="mailto:{SITE['email']}">{e(SITE['email'])}</a><a class="btn" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div></section>"""
+
+    desc = "정예찬 Ye-Chan Jeoung — 산업디자이너 Industrial Designer. 컨셉부터 양산까지 — CAD, 시제품, DFM. Concept to production — CAD, prototyping, DFM."
+    page = head("정예찬 Ye-Chan Jeoung — 산업디자이너 · Industrial Designer", desc, "", BASE_URL + "img/a15.webp", BASE_URL) + bar("", "work") + \
+        f"<main>{hello}{filters}{timeline}{about}{contact}</main>" + foot("")
+    open(f"{OUT}/index.html", "w").write(page)
+
+# ---------- project pages
+def build_project(i, p):
+    w, h, tw, th = img(p["cover"])
+    rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in
+                   [(("연도", "Year"), p["date"]), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
+    link = ""
+    if p.get("link"):
+        lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
+        link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
+    steps = []
+    for n, s in enumerate(p.get("sections", []), 1):
+        sw, sh, _, _ = img(s["img"])
+        steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}</div>
+<div class="im"><a href="../img/{s['img']}.webp" data-lb><img src="../img/{s['img']}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div></section>""")
+    cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
+    prev_p = ORDER[i - 1] if i > 0 else None
+    next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None
+    def pn(q, label, cls):
+        if not q: return ""
+        img(q["cover"])
+        return f'<a class="{cls}" href="{q["id"]}.html"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
+    nav = f'<nav class="pn">{pn(prev_p, ("← 이전","← Newer"), "pv")}{pn(next_p, ("다음 →","Older →"), "nx")}</nav>'
+    body = f"""<main><div class="wrap">
+<div class="p-head"><a class="back" href="../index.html#y{group(p)}">← {T(('전체 작업','All work'))}</a>
+<h1>{T(p['title'])}</h1>{T(p['sub'],'p','sub')}
+<div class="p-meta">{status_tag(p)}<span>{T(p['date'])}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
+<figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
+<div class="p-intro"><div>{T(p['intro'],'p','lead')}{link}</div><dl>{rows}</dl></div>
+{''.join(steps)}
+{nav}
+</div></main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
+    title = f"{p['title'][0]} · {p['title'][1]} — 정예찬 Ye-Chan Jeoung"
+    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html") + bar("../", "") + body + foot("../")
+    open(f"{OUT}/work/{p['id']}.html", "w").write(page)
+
+def main():
+    os.makedirs(f"{OUT}/work", exist_ok=True); os.makedirs(f"{OUT}/assets", exist_ok=True)
+    for old in ("img", "work"):
+        shutil.rmtree(f"{OUT}/{old}", ignore_errors=True)
+    os.makedirs(f"{OUT}/work", exist_ok=True)
+    css = open(os.path.join(HERE, "site.css")).read() + open(os.path.join(HERE, "site2.css")).read()
+    open(f"{OUT}/assets/site.css", "w").write(css)
+    shutil.copyfile(os.path.join(HERE, "site.js"), f"{OUT}/assets/site.js")
+    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png")]:
+        shutil.copyfile(os.path.join(HERE, "assets", a), f"{OUT}/assets/{b}")
+    build_home()
+    for i, p in enumerate(ORDER): build_project(i, p)
+    open(f"{OUT}/.nojekyll", "w").write("")
+    print("built", len(ORDER), "projects,", len(SIZES), "images")
+
+main()

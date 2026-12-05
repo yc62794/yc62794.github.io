@@ -27,8 +27,12 @@
   };
   fb.forEach(b => b.addEventListener('click', () => {
     applyFilter(b.dataset.f);
-    const w = document.getElementById('work');
-    if (w && w.getBoundingClientRect().top < 0) w.scrollIntoView({ behavior: 'smooth' });
+    // always jump back to the start of the timeline, just under the sticky bars
+    const tl = document.querySelector('.tl'), bar = document.querySelector('.bar'), fl = document.querySelector('.filters');
+    if (tl) {
+      const y = tl.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - (fl ? fl.offsetHeight : 0);
+      if (Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    }
   }));
 
   // year rail highlight

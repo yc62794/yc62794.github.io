@@ -52,7 +52,7 @@ for p in ORDER:
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g
 
-DIAMOND = '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="16" y="2" width="17" height="17" rx="4" transform="rotate(45 24.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="2" width="17" height="17" rx="4" transform="rotate(45 12.5 10.5)" fill="currentColor"/></svg>'
+DIAMOND = open(os.path.join(HERE, 'assets', 'mark.svg')).read()
 
 HEAD_JS = "<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>"
 
@@ -98,12 +98,9 @@ def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"
 
 # ---------- home
 def build_home():
-    chips = ["a15", "a35", "a10"]
-    for c in chips: img(c)
-    chip = lambda k: f'<span class="chip"><img src="img/t/{k}.webp" alt=""></span>'
     hello = f"""<section class="hello"><div class="wrap">
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">hello,<br><em>I’m Ye-Chan.</em></span></h1>
-<p class="say"><span class="ko" lang="ko">컨셉부터 {chip(chips[0])} 양산까지 — 손에 쥐는 {chip(chips[2])} 제품을 디자인하고, 직접 만들어 {chip(chips[1])} 확인합니다.</span><span class="en" lang="en">I design products {chip(chips[0])} from concept to production, then build them {chip(chips[2])} to test in the hand {chip(chips[1])}.</span></p>
+<p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('김해 · 부산·창원·서울 근무 가능','Gimhae, Korea · open to Busan, Changwon, Seoul'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
 </div></section>"""
 

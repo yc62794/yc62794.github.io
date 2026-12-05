@@ -52,7 +52,7 @@ for p in ORDER:
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g
 
-DIAMOND = open(os.path.join(HERE, 'assets', 'mark.svg')).read()
+DIAMOND = '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="16" y="2" width="17" height="17" rx="4" transform="rotate(45 24.5 10.5)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="2" width="17" height="17" rx="4" transform="rotate(45 12.5 10.5)" fill="currentColor"/></svg>'
 
 HEAD_JS = "<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>"
 
@@ -90,7 +90,7 @@ def bar(rel, here):
 </div></header>"""
 
 def foot(rel):
-    return f"""<footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('김해, 대한민국','Gimhae, South Korea'))}</span></div></footer>
+    return f"""<div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('김해, 대한민국','Gimhae, South Korea'))}</span></div></footer>
 <script src="{rel}assets/site.js"></script>
 </body></html>"""
 
@@ -107,7 +107,7 @@ def build_home():
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
     fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span>{len(PROJECTS)}</span></button>'
     fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span>{counts[k]}</span></button>' for k, v in CATS.items())
-    filters = f'<div class="filters" id="work"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
+    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
 
     groups = []
     for g, ps in GROUPS:
@@ -137,8 +137,9 @@ def build_home():
 <h3>{T(('수상','Award'))}</h3>{T(A['award'],'p')}
 </div></div></div></section>"""
     contact = f"""<section class="sec contact" id="contact"><div class="wrap">
-<h2>{T(('함께 만들어요.','Let’s make something real.'))}</h2>
-<div class="links"><a class="btn solid" href="mailto:{SITE['email']}">{e(SITE['email'])}</a><a class="btn" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="ct"><div><h2>{T(('함께 만들어요.','Let’s make something real.'))}</h2>
+<div class="links"><a class="btn solid" href="mailto:{SITE['email']}">{e(SITE['email'])}</a><a class="btn" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+<img class="seal" src="assets/seal.png" alt="정예찬 seal" width="240" height="240" loading="lazy"></div>
 </div></section>"""
 
     desc = "정예찬 Ye-Chan Jeoung — 산업디자이너 Industrial Designer. 컨셉부터 양산까지 — CAD, 시제품, DFM. Concept to production — CAD, prototyping, DFM."
@@ -190,7 +191,7 @@ def main():
     css = open(os.path.join(HERE, "site.css")).read() + open(os.path.join(HERE, "site2.css")).read()
     open(f"{OUT}/assets/site.css", "w").write(css)
     shutil.copyfile(os.path.join(HERE, "site.js"), f"{OUT}/assets/site.js")
-    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png")]:
+    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("seal-black.png", "seal.png"), ("strip.svg", "pattern.svg")]:
         shutil.copyfile(os.path.join(HERE, "assets", a), f"{OUT}/assets/{b}")
     build_home()
     for i, p in enumerate(ORDER): build_project(i, p)

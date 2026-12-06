@@ -151,3 +151,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .gal a.big{grid-column:1/-1;aspect-ratio:16/10}
 .gal img{width:100%;height:100%;object-fit:cover}
 .gal a.big img{object-fit:contain}
+.im.vid video{display:block;width:100%;height:auto;background:#000}

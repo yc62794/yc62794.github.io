@@ -159,8 +159,13 @@ def build_project(i, p):
         link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
     steps = []
     for n, s in enumerate(p.get("sections", []), 1):
-        keys = s.get("imgs") or [s["img"]]
-        if len(keys) == 1:
+        keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
+        if s.get("video"):
+            v = s["video"]; os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
+            shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
+            pw, ph, _, _ = img(v + "-poster")
+            media = f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>'
+        elif len(keys) == 1:
             sw, sh, _, _ = img(keys[0])
             media = f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'
         else:

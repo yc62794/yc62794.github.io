@@ -35,8 +35,8 @@ def img(key):
     os.makedirs(os.path.dirname(f"{OUT}/img/t/{key}"), exist_ok=True)
     os.makedirs(os.path.dirname(f"{OUT}/img/{key}"), exist_ok=True)
     shutil.copyfile(src, f"{OUT}/img/{key}.webp")
-    t = im.copy(); t.thumbnail((760, 760), Image.LANCZOS)
-    t.save(f"{OUT}/img/t/{key}.webp", "WEBP", quality=78, method=5)
+    t = im.copy(); t.thumbnail((1200, 1200), Image.LANCZOS)
+    t.save(f"{OUT}/img/t/{key}.webp", "WEBP", quality=82, method=5)
     SIZES[key] = (im.width, im.height, t.width, t.height)
     return SIZES[key]
 

@@ -230,7 +230,7 @@ dict(id="union", sort="2025-09", date=L("2025.09 – 10", "Sep – Oct 2025"), c
         dict(h=L("출력과 조립", "Printing and assembly"),
              body=L("스크러버와 하부 기초는 SLA로 출력해 서페이서를 올린 뒤 조립했습니다. 맨홀 뚜껑과 걸쇠 같은 작은 디테일은 별도 부품으로 출력해 붙였습니다.",
                     "The scrubber and the foundation were printed in SLA, primed, and assembled. Small details like the manhole covers and latches were printed as separate parts and fitted on."),
-             imgs=["union/fdn-parts", "union/fdn-primed", "union/scrub-primed", "union/scrub-latch"]),
+             imgs=["union/fdn-parts", "union/fdn-primed", "union/scrub-primed", "union/parts-painted"]),
         dict(h=L("바다", "The sea"),
              body=L("CTV 아래의 바다는 인쇄 패널 위에 착색 에폭시 레진을 부어 깊이감을 냈습니다.",
                     "The sea under the CTV is a printed panel under dyed epoxy resin, which gives it depth."),

@@ -122,10 +122,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
 .step .txt{position:sticky;top:calc(var(--bar) + 28px);align-self:start}
 .step h2{font-size:clamp(22px,2.2vw,30px);font-weight:700;margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
-.step h2 i{font-style:normal;font-size:14px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.step h2 i{flex:none;font-style:normal;font-size:14px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
 .step p{margin:0 0 12px;color:#cfcfcb;font-size:15.5px;max-width:52ch}
 .step .im{border-radius:12px;overflow:hidden;background:var(--panel)}
 .step .im a{display:block;cursor:zoom-in}
+.step .im > a > img{display:block;width:auto;max-width:100%;max-height:86vh;height:auto;margin:0 auto}
 @media(max-width:860px){.step{grid-template-columns:1fr}.step .txt{position:static}}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(40px,6vw,80px) 0}
 .pn a{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center;text-decoration:none;padding:12px;border:1px solid var(--line);border-radius:14px}

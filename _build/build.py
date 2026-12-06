@@ -1,6 +1,9 @@
 """Builds the portfolio site into OUT from data.py and the cropped images.
 Run: python3 build.py OUT_DIR"""
 import sys, os, shutil, html, json
+import hashlib as _h
+_HERE0 = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
+VER = _h.md5(b"".join(open(__import__("os").path.join(_HERE0, f), "rb").read() for f in ("site.css", "site2.css", "site.js"))).hexdigest()[:8]
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import SITE, CATS, STATUS, PROJECTS, ABOUT
@@ -75,7 +78,7 @@ def head(title, desc, rel, img_url, url):
 <link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="{rel}assets/site.css">
+<link rel="stylesheet" href="{rel}assets/site.css?v={VER}">
 {HEAD_JS}
 </head>
 <body>"""
@@ -92,7 +95,7 @@ def bar(rel, here):
 
 def foot(rel):
     return f"""<div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('김해, 대한민국','Gimhae, South Korea'))}</span></div></footer>
-<script src="{rel}assets/site.js"></script>
+<script src="{rel}assets/site.js?v={VER}"></script>
 </body></html>"""
 
 def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"]])}</span>'

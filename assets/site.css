@@ -156,3 +156,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .im.vid video{display:block;width:auto;max-width:100%;max-height:82vh;height:auto;margin:0 auto;background:#000}
 
 .step .stack{display:flex;flex-direction:column;gap:8px;min-width:0}
+.gal.tall a{aspect-ratio:3/4}
+.gal a.tall img{object-fit:contain}
+.gal.tall a.big{aspect-ratio:16/10}

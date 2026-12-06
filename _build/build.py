@@ -176,7 +176,8 @@ def build_project(i, p):
                 src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
                 cells.append(f'<a class="{"big" if big else ""}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
             media = f'<div class="gal">{"".join(cells)}</div>'
-        steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}</div>
+        yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
+        steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")
     cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
     prev_p = ORDER[i - 1] if i > 0 else None

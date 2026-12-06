@@ -156,7 +156,7 @@ dict(id="dl-engineering", sort="2025-11", date=L("2025.11 – 2026.02", "Nov 202
              "DL Engineering makes fender davits: deck cranes that swing a large fender over the side of an LNG bunkering vessel to protect both hulls during ship-to-ship mooring. They supplied the davit in CAD; I scaled it, thickened thin parts, and made it assemble and move. The hard part was motors small enough to hide inside, yet strong enough to raise and retract the arm and fender, so I went to stronger motors, more power, and stronger but lighter materials. The sea is a printed panel under dyed epoxy resin. Funded through a government export voucher program."),
      meta=[(M_CLIENT, L("대륜엔지니어링 DL Engineering", "DL Engineering")),
            (M_TOOLS, L("Fusion 360, KeyShot, Plasticity, Illustrator", "Fusion 360, KeyShot, Plasticity, Illustrator")),
-           (M_MFG, L("SLA(ABS 유사 레진)·PA12 3D 프린팅, 아크릴, 에폭시 레진, 아두이노", "SLA (ABS-like resin) and PA12 3D printing, acrylic, epoxy resin, Arduino")),
+           (M_MFG, L("SLA 3D 프린팅 (ABS 유사 레진), SLS 3D 프린팅 (PA12), 아크릴, 에폭시 레진, 아두이노", "SLA 3D printing (ABS-like resin), SLS 3D printing (PA12), acrylic, epoxy resin, Arduino")),
            (M_CONTRIB, L("100% — 전시모형 CAD: 축척, 두께, 배치, 조립\n100% — 구동 메커니즘, 케이스 설계, 전자부품 수급, 3D 프린팅\n95% — 조립 · 80% — 도색 · 30% — 배선\n구동 프로그래밍은 동료가 담당",
                          "100% — Diorama CAD: scale, thickness, layout, assembly\n100% — Motion mechanism, case design, electronics, printing\n95% — Assembly · 80% — Painting · 30% — Wiring\nMotion programming by a colleague"))],
      sections=[
@@ -173,8 +173,8 @@ dict(id="dl-engineering", sort="2025-11", date=L("2025.11 – 2026.02", "Nov 202
                     "I printed the arms and fender and tested whether a motor could really lift them. With the fender’s weight on long arms, the first motors weren’t strong enough, so I moved to stronger gear motors and a higher supply voltage, and moved the load-bearing parts from SLA resin to PA12, which is lighter and tough enough not to snap."),
              imgs=["dl/print1-a", "dl/print1-b", "dl/print1-c", "dl/print1-d", "dl/print1-e", "dl/print1-f"]),
         dict(h=L("2차 출력과 조립", "Second prints and assembly"),
-             body=L("세밀한 난간과 사다리는 SLA(ABS 유사 레진)로, 힘을 받는 암, H빔, 펜더 타이어는 가볍고 질긴 PA12로 출력했습니다. 아크릴 케이스와 받침대는 직접 도면을 그려 가공을 맡기고, 바다는 인쇄 패널 위에 착색 에폭시 레진을 부어 만들었습니다.",
-                    "Fine railings and ladders were printed in SLA (ABS-like resin); the load-bearing arms, H-beams and fender tires in PA12, which is light but tough and won’t snap. I drew the acrylic case and base for cutting, and made the sea by pouring dyed epoxy resin over a printed panel."),
+             body=L("세밀한 난간과 사다리는 SLA(ABS 유사 레진)로, 힘을 받는 암, H빔, 펜더 타이어는 가볍고 질긴 PA12로 SLS 출력했습니다. 순차 동작을 위해 리밋 스위치를 골라 모형 안에 숨겼습니다. 움직이는 부품이 스위치에 닿으면 다음 동작으로 넘어갑니다. 아크릴 케이스와 받침대는 직접 도면을 그려 가공을 맡기고, 바다는 인쇄 패널 위에 착색 에폭시 레진을 부어 만들었습니다.",
+                    "Fine railings and ladders were printed in SLA (ABS-like resin); the load-bearing arms, H-beams and fender tires were SLS-printed in PA12, which is light but tough and won’t snap. For the motion to run in sequence, I picked limit switches and hid them inside the model: as each moving part reaches its switch, the next motion starts. I drew the acrylic case and base for cutting, and made the sea by pouring dyed epoxy resin over a printed panel."),
              imgs=["dl/build-a", "dl/build-sla", "dl/build-fender", "dl/build-b", "dl/build-c", "dl/build-d", "dl/build-parts"]),
         dict(h=L("배선과 구동", "Wiring and motion"),
              body=L("모터, 리밋 스위치, 버튼을 선체 안쪽에 숨겨 배선하고 아두이노로 연결했습니다. 버튼을 누르면 암이 펜더를 들어 바다 쪽으로 내리고 다시 회수합니다. 구동 프로그래밍은 동료가 맡았습니다.",
@@ -182,7 +182,7 @@ dict(id="dl-engineering", sort="2025-11", date=L("2025.11 – 2026.02", "Nov 202
              imgs=["dl/elec-c", "dl/elec-a", "dl/elec-b", "dl/elec-d", "dl/elec-e", "dl/elec-f"]),
         dict(h=L("완성 모형", "The finished model"), body=L("", ""),
              imgs=["dl/final-a", "dl/final-c", "dl/final-b", "dl/final-e"]),
-        dict(h=L("동작 영상", "In motion"), body=L("", ""), video="dl/video"),
+        dict(h=L("동작 영상", "In motion"), body=L("", ""), video="dl/video", yt="https://www.youtube.com/watch?v=znlshUOG7P8"),
      ]),
 
 dict(id="music-box", sort="2025-10", date=L("2025.10", "Oct 2025"), cat="product", status="built",

@@ -178,7 +178,14 @@ def build_project(i, p):
                 cls = ("big " if big else "") + ("tall" if sh > sw and not alltall else "")
                 src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
                 cells.append(f'<a class="{cls.strip()}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
-            media += f'<div class="gal{" tall" if alltall else ""}">{"".join(cells)}</div>'
+            if s.get("layout") == "stack-tall":
+                cells = []
+                for j, k in enumerate(keys):
+                    sw, sh, tw, th = dims[j]
+                    cells.append(f'<a class="{"tl" if j == len(keys) - 1 else ""}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
+                media += f'<div class="gal lt">{"".join(cells)}</div>'
+            else:
+                media += f'<div class="gal{" tall" if alltall else ""}">{"".join(cells)}</div>'
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""

@@ -120,3 +120,8 @@
 .gal.tall a{aspect-ratio:3/4}
 .gal a.tall img{object-fit:contain}
 .gal.tall a.big{aspect-ratio:16/10}
+.gal.lt{grid-template-columns:1.6fr 1fr}
+.gal.lt a{aspect-ratio:16/9}
+.gal.lt a.tl{grid-column:2;grid-row:1/3;aspect-ratio:auto}
+.gal.lt a.tl{position:relative}
+.gal.lt a.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

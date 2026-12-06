@@ -164,3 +164,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .gal.lt a.tl{grid-column:2;grid-row:1/3;aspect-ratio:auto}
 .gal.lt a.tl{position:relative}
 .gal.lt a.tl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal.cols{grid-auto-flow:dense;aspect-ratio:1/1}
+.gal.cols a{aspect-ratio:auto;position:relative}
+.gal.cols a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal.cols a.ct{background:#fff}
+.gal.cols a.ct img{object-fit:contain}

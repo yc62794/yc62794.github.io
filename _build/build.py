@@ -160,7 +160,18 @@ def build_project(i, p):
     steps = []
     for n, s in enumerate(p.get("sections", []), 1):
         keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
-        media = ""
+        if s.get("left"):
+            from math import lcm
+            L_, R_ = s["left"], s["right"]; rows = lcm(len(L_), len(R_))
+            cells = []
+            for col, arr, cls in ((1, L_, "ct"), (2, R_, "")):
+                for k in arr:
+                    sw, sh, tw, th = img(k)
+                    cells.append(f'<a class="{cls}" style="grid-column:{col};grid-row:span {rows // len(arr)}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
+            colsmedia = f'<div class="gal cols" style="grid-template-rows:repeat({rows},1fr)">{"".join(cells)}</div>'
+        else:
+            colsmedia = ""
+        media = colsmedia
         if s.get("video"):
             v = s["video"]; os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
             shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")

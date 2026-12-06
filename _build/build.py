@@ -160,22 +160,25 @@ def build_project(i, p):
     steps = []
     for n, s in enumerate(p.get("sections", []), 1):
         keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
+        media = ""
         if s.get("video"):
             v = s["video"]; os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
             shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
             pw, ph, _, _ = img(v + "-poster")
-            media = f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>'
-        elif len(keys) == 1:
+            media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>'
+        if len(keys) == 1:
             sw, sh, _, _ = img(keys[0])
-            media = f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'
-        else:
+            media += f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'
+        elif keys:
             cells = []
             for j, k in enumerate(keys):
                 sw, sh, tw, th = img(k)
                 big = (j == 0 and len(keys) % 2 == 1)
                 src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
                 cells.append(f'<a class="{"big" if big else ""}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
-            media = f'<div class="gal">{"".join(cells)}</div>'
+            media += f'<div class="gal">{"".join(cells)}</div>'
+        if s.get("video") and keys:
+            media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
         steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")

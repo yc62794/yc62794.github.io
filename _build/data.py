@@ -531,7 +531,7 @@ dict(id="airworks", sort="2024-11", date=L("2024.05 – 11", "May – Nov 2024")
              imgs=["airworks/f-front", "airworks/f-a", "airworks/f-b", "airworks/f-hand"]),
      ]),
 
-dict(id="woori-enc", sort="2024-07", date=L("2024", "2024"), cat="product", status="sale",
+dict(id="woori-enc", sort="2024-10", date=L("2024.03 – 10", "Mar – Oct 2024"), cat="product", status="sale",
      org=L("셀센코리아", "Selsen Korea"), cover="woori/cover",
      title=L("우리이엔시 — 가스측정기", "Woori ENC — Gas Analyzer"),
      sub=L("IoT 휴대용 복합가스측정기 GASN 4G", "GASN 4G, an IoT portable 4-gas detector"),

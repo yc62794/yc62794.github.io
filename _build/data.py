@@ -234,7 +234,7 @@ dict(id="dl-engineering", sort="2025-11", date=L("2025.11 – 2026.02", "Nov 202
      ]),
 
 dict(id="music-box", sort="2025-10", date=L("2025.10", "Oct 2025"), cat="product", status="built",
-     org=L("아트핸즈", "ARTHANDS"), cover="orgel/cover-v3b",
+     org=L("아트핸즈", "ARTHANDS"), cover="orgel/cover-v3c",
      title=L("해동용궁사 오르골", "Haedong Yonggungsa Music Box"),
      sub=L("떼어서 조립하는 부산 기념품", "A snap-together Busan souvenir"),
      intro=L("바닷가 사찰 해동용궁사의 풍경을 오르골 위에 올린 부산 관광 기념품입니다. 부산 여러 명소의 기념품 시리즈 중 두 가지를 맡았고, 그중 이 디자인이 채택되었습니다. 런너 판을 사서 프라모델처럼 떼어 조립하는 방식은 아트핸즈의 아이디어였습니다. 해동용궁사 사진을 AI로 일러스트화하고, 해수관음상·대웅전·용·석탑·다리를 여러 겹의 레이어로 나눠 3D 프린팅한 런너 판 위에 배치한 뒤 UV 프린팅으로 색을 입혔습니다. 오르골이 돌아가면 레이어가 서로 엇갈리며 장면이 바뀝니다.",

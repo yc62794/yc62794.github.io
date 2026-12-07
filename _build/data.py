@@ -113,7 +113,7 @@ dict(id="data-tablet", sort="2026-05", date=L("2026.04 – 06", "Apr – Jun 202
         dict(h=L("케이블, 스트랩, 방수", "Cables, strap and sealing"),
              body=L("힌지 안으로는 FPC·FFC 같은 납작한 케이블을 킥스탠드 부위에 매립해 지나가게 했습니다. 기존 위치의 스트랩 고정부는 힌지 가동 범위를 누르고, 튀어나온 부분이 몸을 눌러 불편합니다. 그래서 고정부를 옆으로 옮겼습니다. 방수·방진은 기존 제품처럼 결합부의 가스켓을 활용해 IP4x~IP53 정도로 예상했습니다. Surface Go 4의 힌지를 그대로 쓰는 구조라 완전 방수는 어렵다고 판단했습니다.",
                     "Flat cables (FPC/FFC) run through the hinge, tucked into the kickstand area. With the strap anchors in their original spot, the strap pressed on the hinge as it moved, and the anchors dug into the body, so I moved them to the sides. For sealing, I kept the existing product’s gaskets at the joints and estimated about IP4x to IP53 — fully waterproof wasn’t realistic with the Surface Go 4’s own hinge in the structure."),
-             imgs=["data-tablet/cable", "data-tablet/strap-before", "data-tablet/strap-after"]),
+             imgs=["data-tablet/cable", "data-tablet/strap-before", "data-tablet/strap-after"], layout="rows"),
         dict(h=L("착용", "Wearing it"),
              body=L("어깨에 메고 몸에 기댄 채 화면을 열어 쓰는 모습입니다.", "Worn across the shoulder, resting against the body, with the screen open."),
              imgs=["data-tablet/wear-a", "data-tablet/wear-b", "data-tablet/wear-c", "data-tablet/wear-d"]),

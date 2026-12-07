@@ -73,7 +73,7 @@ def head(title, desc, rel, img_url, url):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{e(img_url)}">
 <meta property="og:url" content="{e(url)}">
-<meta name="theme-color" content="#0e0e0f">
+<meta name="theme-color" content="#1a1a1c">
 <link rel="icon" type="image/png" href="{rel}assets/favicon.png">
 <link rel="apple-touch-icon" href="{rel}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

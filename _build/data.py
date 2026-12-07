@@ -42,7 +42,7 @@ PROJECTS = [
 dict(id="mtes-2", sort="2026-08", date=L("2026.06 – 08", "Jun – Aug 2026"), cat="model", status="exhibit",
      org=L("아트핸즈", "ARTHANDS"), cover="mtes2/b-d",
      title=L("메카티엔에스 — 두 번째 시험 설비 모형", "MTES — Second Test Facility Diorama"),
-     sub=L("첫 모형의 70%, 약 1.65% 축척", "70% of the first model, about 1.65% scale"),
+     sub=L("약 1.65% 축척, 680×400 mm 안에 새 배치로", "About 1.65% scale, on a new 680 × 400 mm layout"),
      intro=L("메카티엔에스가 두 번째 시험 설비 모형을 의뢰했습니다. 장비는 첫 모형의 2.35% 축척에서 다시 70%로 줄여 약 1.65% 축척이 되었고, 680×400 mm 안에 들어가도록 배치를 새로 짰습니다. 또한 VTS 진동 시험기와 SRSTS, 두 가지 새 장비가 들어갔습니다. 이번에는 고객사 모델의 CAD 재작업, 아크릴 케이스, 출력, 도색, 조립까지 모두 제가 했습니다. 조명이나 버튼 없이 순수한 모형으로 만들어 2026년 8월에 납품했습니다.",
              "MTES came back for a second test-facility model. The equipment is 70% of the first model’s 2.35% scale, about 1.65%, on a new layout that fits a 680 × 400 mm footprint. It also adds two new pieces of equipment, the VTS shaker and the SRSTS. This time all of it was mine: reworking the client’s CAD, the acrylic case, printing, painting and assembly. It’s a pure diorama with no lights or electronics, delivered in August 2026."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot, Illustrator, Excel, Claude", "Fusion 360, KeyShot, Illustrator, Excel, Claude")),

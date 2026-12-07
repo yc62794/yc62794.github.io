@@ -85,7 +85,7 @@ dict(id="cozyme", sort="2026-07", date=L("2026.05 – 07", "May – Jul 2026"), 
      ]),
 
 dict(id="data-tablet", sort="2026-05", date=L("2026.04 – 06", "Apr – Jun 2026"), cat="product", status="mockup",
-     org=L("아트핸즈", "ARTHANDS"), cover="data-tablet/cover",
+     org=L("아트핸즈", "ARTHANDS"), cover="data-tablet/cover2",
      title=L("산업용 이동형 데이터 수집장치", "Portable Data-Collection Tablet for Industrial Testing"),
      sub=L("태블릿을 품은 착용형 계측 장비의 구조 설계", "Structural design for a wearable test unit built around a tablet"),
      intro=L("산업용 장비를 점검하며 데이터를 수집하는 휴대용 장치입니다. 고객사는 기존 일체형 장비에 태블릿을 결합한 새 형태를 원했고, 아트핸즈는 구조설계와 목업 제작을 맡았습니다. 콘셉트, 힌지와 구조 설계, CAD, 렌더링, 3D 프린팅 목업까지 모두 제가 했습니다. 3D 프린팅 목업까지 진행한 뒤 고객사가 프로젝트를 중단했습니다.",

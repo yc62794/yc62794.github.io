@@ -502,7 +502,7 @@ dict(id="mtes", sort="2025-08", date=L("2025.08 – 09", "Aug – Sep 2025"), ca
      ]),
 
 # ───────────────────────── 2024
-dict(id="airworks", sort="2024-09", date=L("2024", "2024"), cat="product", status="sale",
+dict(id="airworks", sort="2024-11", date=L("2024.05 – 11", "May – Nov 2024"), cat="product", status="sale",
      org=L("셀센코리아", "Selsen Korea"), cover="airworks/cover", link="http://airworks2014.com/goods/goods_view?no=7",
      title=L("에어웍스 — 냄새 측정기", "AIRWORKS — Odor Analyzer"),
      sub=L("AI 악취 패턴분석기 ENS-mini", "ENS-mini AI odor pattern analyzer"),

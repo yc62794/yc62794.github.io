@@ -241,7 +241,7 @@ def main():
     css = open(os.path.join(HERE, "site.css")).read() + open(os.path.join(HERE, "site2.css")).read()
     open(f"{OUT}/assets/site.css", "w").write(css)
     shutil.copyfile(os.path.join(HERE, "site.js"), f"{OUT}/assets/site.js")
-    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("seal-black.png", "seal.png"), ("strip.svg", "pattern.svg")]:
+    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("seal-black.png", "seal.png"), ("strip.svg", "pattern.svg"), ("tile-a05.png", "tile.png")]:
         shutil.copyfile(os.path.join(HERE, "assets", a), f"{OUT}/assets/{b}")
     build_home()
     for i, p in enumerate(ORDER): build_project(i, p)

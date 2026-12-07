@@ -134,3 +134,5 @@
 .gal.rows{grid-template-columns:1fr}
 .gal.rows a{aspect-ratio:auto}
 .gal.rows a img{position:static;width:100%;height:auto;object-fit:initial}
+
+body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}

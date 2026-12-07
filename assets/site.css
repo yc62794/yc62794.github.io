@@ -3,7 +3,7 @@
    PICTURE: product renders and process collages, full-bleed tiles in justified rows.
    COLOUR and TYPE: near-black ground, warm off-white ink, one signal-orange accent; Pretendard for both scripts.
    LAYOUT: fixed top bar, giant hello, filters, year groups with a year rail on the right; project pages read like the PDF: text left, images right. */
-:root{color-scheme:dark;--bg:#1a1a1c;--panel:#232326;--panel2:#2b2b2f;--ink:#f1f0ec;--mute:#a2a2a8;--line:#35353a;--acc:#ff6a2c;--bar:64px;--max:1440px}
+:root{color-scheme:dark;--bg:#1a1a1c;--panel:#232326;--panel2:#2b2b2f;--ink:#f1f0ec;--mute:#a2a2a8;--line:#35353a;--acc:#ff6a2c;--bar:64px;--glass:color-mix(in srgb,#0c0c0d 72%,transparent);--max:1440px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 64px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
@@ -17,7 +17,7 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wr
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* top bar */
-.bar{position:sticky;top:0;z-index:50;height:var(--bar);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:0;z-index:50;height:var(--bar);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .wrap{height:100%;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:-.01em;margin-right:auto;white-space:nowrap}
 .brand img{width:34px;height:34px;border-radius:7px;outline:1px solid #3a3a3f}
@@ -51,7 +51,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .facts b{color:var(--ink);font-weight:600}
 
 /* filters */
-.filters{position:sticky;top:var(--bar);z-index:40;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
+.filters{position:sticky;top:var(--bar);z-index:40;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
 .filters .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .filters button{all:unset;cursor:pointer;flex:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .filters button span{font-weight:500;opacity:.6;margin-left:4px}
@@ -175,4 +175,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .gal.rows a img{position:static;width:100%;height:auto;object-fit:initial}
 
 body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
-.hello{background:var(--bg);position:relative;z-index:1}
+.hello{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:1}

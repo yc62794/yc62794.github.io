@@ -94,7 +94,7 @@ def bar(rel, here):
 </div></header>"""
 
 def foot(rel):
-    return f"""<div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('김해, 대한민국','Gimhae, South Korea'))}</span></div></footer>
+    return f"""<div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('대한민국','South Korea'))}</span></div></footer>
 <script src="{rel}assets/site.js?v={VER}"></script>
 </body></html>"""
 
@@ -105,7 +105,7 @@ def build_home():
     hello = f"""<section class="hello"><div class="wrap">
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">hello,<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
-<div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('김해 · 부산·창원·서울 근무 가능','Gimhae, Korea · open to Busan, Changwon, Seoul'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
+<div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
 </div></section>"""
 
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}

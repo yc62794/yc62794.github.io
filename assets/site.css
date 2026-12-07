@@ -146,7 +146,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .ct{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
 .seal{width:clamp(120px,16vw,240px);height:auto;border-radius:12%;outline:1px solid #3a3a3f}
 @media(max-width:640px){.ct{grid-template-columns:1fr}.seal{width:110px;order:-1}}
-.pattern{height:clamp(40px,4.5vw,64px);margin-top:clamp(40px,6vw,80px);background:url(pattern.svg) repeat-x left bottom/auto 100%;opacity:.06}
+.pattern{height:clamp(40px,4.5vw,64px);padding-top:clamp(40px,6vw,80px);box-sizing:content-box;position:relative}
+.pattern::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(40px,4.5vw,64px);background:url(pattern.svg) repeat-x left bottom/auto 100%;opacity:.06}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:start}
 .gal a{display:block;border-radius:10px;overflow:hidden;background:var(--panel);aspect-ratio:4/3;cursor:zoom-in}
 .gal a.big{grid-column:1/-1;aspect-ratio:16/10}
@@ -176,3 +177,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .hello{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:1}
+.sec.contact,.pattern,footer{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sec.contact+.pattern{padding-top:0}

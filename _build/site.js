@@ -35,20 +35,37 @@
     }
   }));
 
-  // year rail highlight
-  if (years.length && 'IntersectionObserver' in window) {
-    const yo = new IntersectionObserver((es) => {
-      es.forEach(en => {
-        if (en.isIntersecting) rail.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    years.forEach(y => yo.observe(y));
-  }
-
-  // show the year rail only while the timeline is on screen
+  // year rail: shown once the category bar is stuck under the top bar, highlight by scroll position
   const railEl = document.querySelector('.rail'), tl = document.querySelector('.tl');
-  if (railEl && tl && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => railEl.classList.toggle('show', es[0].isIntersecting), { rootMargin: '-30% 0px -30% 0px' }).observe(tl);
+  const barEl = document.querySelector('.bar'), flEl = document.querySelector('.filters');
+  if (railEl && tl && years.length) {
+    let lockId = null, lockT = 0;
+    const setOn = (id) => rail.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    const update = () => {
+      const barH = barEl ? barEl.offsetHeight : 0, flH = flEl ? flEl.offsetHeight : 0;
+      const stuck = flEl ? flEl.getBoundingClientRect().top <= barH + 1 : true;
+      const inTl = tl.getBoundingClientRect().bottom > window.innerHeight * 0.5;
+      railEl.classList.toggle('show', stuck && inTl);
+      if (lockId && Date.now() < lockT) { setOn(lockId); return; }
+      lockId = null;
+      const line = barH + flH + window.innerHeight * 0.25;
+      let cur = null;
+      years.forEach(y => { if (!y.hidden && (!cur || y.getBoundingClientRect().top <= line)) cur = y; });
+      if (cur) setOn(cur.id);
+    };
+    let raf = 0;
+    window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    window.addEventListener('resize', update);
+    rail.forEach(a => a.addEventListener('click', ev => {
+      const y = document.querySelector(a.getAttribute('href'));
+      if (!y) return;
+      ev.preventDefault();
+      const barH = barEl ? barEl.offsetHeight : 0, flH = flEl ? flEl.offsetHeight : 0;
+      const top = y.getBoundingClientRect().top + window.scrollY - barH - flH + 2;
+      lockId = y.id; lockT = Date.now() + 1200; setOn(lockId);
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }));
+    update();
   }
 
   // lightbox

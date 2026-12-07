@@ -198,6 +198,12 @@ def build_project(i, p):
                     sw, sh, tw, th = dims[j]
                     cells.append(f'<a class="{"tl" if j == len(keys) - 1 else ""}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
                 media += f'<div class="gal lt">{"".join(cells)}</div>'
+            elif s.get("layout") == "rows":
+                cells = []
+                for j, k in enumerate(keys):
+                    sw, sh, tw, th = dims[j]
+                    cells.append(f'<a href="../img/{k}.webp" data-lb><img src="../img/{k}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a>')
+                media += f'<div class="gal rows">{"".join(cells)}</div>'
             else:
                 media += f'<div class="gal{" tall" if alltall else ""}">{"".join(cells)}</div>'
         if s.get("video") and keys:

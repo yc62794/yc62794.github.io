@@ -12,7 +12,7 @@
 .facts b{color:var(--ink);font-weight:600}
 
 /* filters */
-.filters{position:sticky;top:var(--bar);z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
+.filters{position:sticky;top:var(--bar);z-index:40;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--line)}
 .filters .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .filters button{all:unset;cursor:pointer;flex:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
 .filters button span{font-weight:500;opacity:.6;margin-left:4px}
@@ -136,3 +136,4 @@
 .gal.rows a img{position:static;width:100%;height:auto;object-fit:initial}
 
 body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
+.hello{background:var(--bg);position:relative;z-index:1}

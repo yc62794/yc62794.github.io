@@ -651,7 +651,7 @@ dict(id="hyangmong", sort="2024-10", date=L("2024.08 – 10", "Aug – Oct 2024"
 # ───────────────────────── speakers
 dict(id="ai-magsafe", sort="2024-02", date=L("2024.02", "Feb 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="aims/cover",
-     title=L("엣지 AI MagSafe 차량용 충전기", "Edge AI MagSafe Car Charger"),
+     title=L("송풍구 거치형 엣지 AI MagSafe 충전기", "Vent-Mounted Edge AI MagSafe Charger"),
      sub=L("깔끔하게, 하지만 숨 쉬도록", "Clean, but able to breathe"),
      intro=L("셀센 대표가 차량용 MagSafe 무선충전기 안에 엣지 AI 기기를 넣고 싶어 했습니다. 무선충전에 연산까지 더해지면 열이 많이 나기 때문에 냉각이 중요하다고 판단했고, 여러 가지 통풍 아이디어로 콘셉트를 만들었습니다. 모든 콘셉트와 내부 구성은 제 작업입니다. 대표는 왜 냉각과 통풍이 필요한지 이해하지 못해 제 디자인을 선택하지 않았고, 선임 디자이너의 디자인을 골랐지만 프로젝트는 결국 취소되었습니다.",
              "Selsen’s boss wanted an edge AI device built into an in-car MagSafe wireless charger. With computing inside on top of wireless charging, I thought it would need good cooling, so my concepts explore different ways to let the heat out. All the concepts and the internal layout are mine. The boss didn’t see why cooling or ventilation was needed and didn’t pick my designs. He chose the senior designer’s design, but the project was cancelled in the end."),
@@ -671,8 +671,8 @@ dict(id="ai-magsafe", sort="2024-02", date=L("2024.02", "Feb 2024"), cat="produc
                     "The two new concepts here have no vents at all, because Selsen’s boss was strongly against vent holes."),
              imgs=["aims/c-all", "aims/c-a", "aims/c-b", "aims/c-c", "aims/c-d", "aims/c-e"]),
         dict(h=L("숨겨진 통풍구", "Hidden ventilation"),
-             body=L("그래서 통풍구가 모두 숨겨진 디자인을 제안했고, 이것이 제가 보여준 최종 방향입니다. 깔끔하고 미니멀하면서도 기능을 갖췄습니다. 초록빛 테두리는 공기가 흐르는 틈으로, 바깥 벽과 면 사이가 은은하게 빛나고 그 틈으로 공기가 드나듭니다. b 로고는 상태 표시등으로, AI에게 말을 걸 때와 AI가 생각할 때 빛이 움직이는 아이디어였습니다(애니메이션은 만들지 않았습니다). 이 b 로고도 이 디자인과 함께 제가 만들어 제안한 것으로, BLITZWATT가 로고타입과 함께 단순한 로고마크도 갖도록 하려는 것이었습니다. 이 로고마크를 바탕으로 새 로고타입도 만들 계획이었지만, 프로젝트가 취소되면서 더 진행되지 않았습니다. 색상 변형도 함께.",
-                    "So I came up with a design where the ventilation is hidden, the final direction I showed: clean and minimal, yet functional. The glowing edge is the airflow gap. Light glows softly in the space between the outer wall and the face, and air flows through that same space. The b logo would be a status light, its glow animating when you talk to it and when it’s thinking. That was the idea; I didn’t make the animation. I also designed that b and proposed it with this design: a simple logomark, so BLITZWATT would have a logomark alongside its logotype. I planned to make a new logotype based on it, but nothing happened after the project was cancelled. Color variations too."),
+             body=L("그래서 통풍구가 모두 숨겨진 디자인을 제안했고, 이것이 제가 보여준 최종 방향입니다. 깔끔하고 미니멀하면서도 기능을 갖췄습니다. 초록빛 테두리는 공기가 흐르는 틈으로, 바깥 벽과 면 사이가 은은하게 빛나고 그 틈으로 공기가 드나듭니다. b 로고는 상태 표시등으로, AI에게 말을 걸 때와 AI가 생각할 때 빛이 움직이는 아이디어였습니다. 이 b 로고도 이 디자인과 함께 제가 만들어 제안한 것으로, BLITZWATT가 로고타입과 함께 단순한 로고마크도 갖도록 하려는 것이었습니다. 이 로고마크를 바탕으로 새 로고타입도 만들 계획이었지만, 프로젝트가 취소되면서 더 진행되지 않았습니다.",
+                    "So I came up with a design where the ventilation is hidden, the final direction I showed: clean and minimal, yet functional. The glowing edge is the airflow gap. Light glows softly in the space between the outer wall and the face, and air flows through that same space. The b logo would be a status light, its glow animating when you talk to it and when it’s thinking. I also designed that b and proposed it with this design: a simple logomark, so BLITZWATT would have a logomark alongside its logotype. I planned to make a new logotype based on it, but nothing happened after the project was cancelled."),
              imgs=["aims/b-a", "aims/b-b", "aims/b-c", "aims/b-d", "aims/b-e", "aims/b-f", "aims/b-g"]),
      ]),
 

@@ -671,8 +671,8 @@ dict(id="ai-magsafe", sort="2024-02", date=L("2024.02", "Feb 2024"), cat="produc
                     "The two new concepts here have no vents at all, because Selsen’s boss was strongly against vent holes."),
              imgs=["aims/c-all", "aims/c-a", "aims/c-b", "aims/c-c", "aims/c-d", "aims/c-e"]),
         dict(h=L("숨겨진 통풍구", "Hidden ventilation"),
-             body=L("그래서 통풍구가 모두 숨겨진 디자인을 제안했고, 이것이 제가 보여준 최종 방향입니다. 깔끔하고 미니멀하면서도 기능을 갖췄습니다. 초록빛 테두리는 공기가 흐르는 틈으로, 바깥 벽과 면 사이가 은은하게 빛나고 그 틈으로 공기가 드나듭니다. b 로고는 상태 표시등으로, AI에게 말을 걸 때와 AI가 생각할 때 빛이 움직이는 아이디어였습니다. 이 b 로고도 이 디자인과 함께 제가 만들어 제안한 것으로, BLITZWATT가 로고타입과 함께 단순한 로고마크도 갖도록 하려는 것이었습니다. 이 로고마크를 바탕으로 새 로고타입도 만들 계획이었지만, 프로젝트가 취소되면서 더 진행되지 않았습니다.",
-                    "So I came up with a design where the ventilation is hidden, the final direction I showed: clean and minimal, yet functional. The glowing edge is the airflow gap. Light glows softly in the space between the outer wall and the face, and air flows through that same space. The b logo would be a status light, its glow animating when you talk to it and when it’s thinking. I also designed that b and proposed it with this design: a simple logomark, so BLITZWATT would have a logomark alongside its logotype. I planned to make a new logotype based on it, but nothing happened after the project was cancelled."),
+             body=L("그래서 통풍구가 모두 숨겨진 디자인을 제안했고, 이것이 제가 보여준 최종 방향입니다. 깔끔하고 미니멀하면서도 기능을 갖췄습니다. 초록빛 테두리는 공기가 흐르는 틈으로, 바깥 벽과 면 사이가 은은하게 빛나고 그 틈으로 공기가 드나듭니다. b 로고는 상태 표시등으로, AI에게 말을 걸 때와 AI가 생각할 때 빛이 움직이는 아이디어였습니다.\nb 로고도 제가 디자인했습니다. 소문자 b의 아랫부분이 갈라지며 w가 되는 형태입니다. BLITZWATT가 로고타입과 함께 단순한 로고마크도 갖도록 이 디자인과 함께 제안했고, 이를 바탕으로 새 로고타입도 만들 계획이었지만 프로젝트가 취소되면서 더 진행되지 않았습니다.",
+                    "So I came up with a design where the ventilation is hidden, the final direction I showed: clean and minimal, yet functional. The glowing edge is the airflow gap. Light glows softly in the space between the outer wall and the face, and air flows through that same space. The b logo would be a status light, its glow animating when you talk to it and when it’s thinking.\nI also designed the b logo: a lowercase b whose bottom splits open to form a w. I proposed it with this design as a simple logomark, so BLITZWATT would have a logomark alongside its logotype. I planned to design a new logotype based on it, but nothing came of it after the project was cancelled."),
              imgs=["aims/b-a", "aims/b-b", "aims/b-c", "aims/b-d", "aims/b-e", "aims/b-f", "aims/b-g"]),
      ]),
 
@@ -697,7 +697,7 @@ dict(id="braille-kit", sort="2023-09", date=L("2023.09", "Sep 2023"), cat="produ
 
 dict(id="magsafe-charger", sort="2023-08", date=L("2023.08 – 10", "Aug – Oct 2023"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="ms/cover",
-     title=L("차량용 MagSafe 무선충전기", "In-Car MagSafe Wireless Charger"),
+     title=L("송풍구 거치형 MagSafe 무선충전기", "Vent-Mounted MagSafe Wireless Charger"),
      sub=L("팔각형과 리지, 두 가지 제안", "Two proposals: octagon and ridges"),
      intro=L("셀센의 자체 차량용품 라인에서 두 번째 차량용 무선충전기가 될 제품으로, 나중에 BLITZWATT가 되는 라인입니다. 저는 두 가지 디자인을 제안했습니다. 셀센은 선임 디자이너의 디자인을 선택했고, 그 제품도 이후 취소되었습니다.",
              "Selsen sells its own line of car accessories, the line that later became BLITZWATT. This was meant to be its second in-car wireless charger, a magnetic MagSafe-style charger. I proposed two designs. Selsen went with the senior designer’s design instead, and that product was later cancelled."),

@@ -659,6 +659,9 @@ dict(id="mellowcloud", sort="2023-03", date=L("2023.03 – 05", "Mar – May 202
            (L("사양", "Specs"), L("미드우퍼: SammiSound CW-100B25 — 4\", 8 Ω (풀레인지 구동)\n트위터: SammiSound CTS-66B30SS — 2.5\", 8 Ω\n크로스오버: AIYIMA 트위터 하이패스 ≈ 2 kHz\n인클로저: 약 5.7 L, 전면 플레어 포트 Ø30 × 45 mm, ≈ 70 Hz\n앰프: 별도 3D 프린트 하우징의 블루투스 앰프",
                                                 "Mid-woofer: SammiSound CW-100B25 — 4\", 8 Ω (run full-range)\nTweeter: SammiSound CTS-66B30SS — 2.5\", 8 Ω\nCrossover: AIYIMA tweeter-only high-pass ≈ 2 kHz\nEnclosure: ≈ 5.7 L net, front flared port Ø30 × 45 mm, tuned ≈ 70 Hz\nAmplifier: Bluetooth amp in a separate 3D-printed housing"))],
      sections=[
+        dict(h=L("Fusion 모델링", "Modeled in Fusion"),
+             body=L("Fusion 360에서 MellowCloud를 모델링하는 과정을 담은 타임랩스입니다.", "A timelapse of MellowCloud being modeled in Fusion 360."),
+             video="mc/fusion"),
         dict(h=L("서포트 없이 출력", "Printed without supports"),
              body=L("내부에 오버행이 없도록 형태를 잡아 서포트 없이 출력했습니다.",
                     "The inside is shaped with no overhangs, so the enclosure prints without supports."),

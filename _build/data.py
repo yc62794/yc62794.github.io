@@ -649,6 +649,25 @@ dict(id="hyangmong", sort="2024-10", date=L("2024.08 – 10", "Aug – Oct 2024"
      ]),
 
 # ───────────────────────── speakers
+dict(id="braille-kit", sort="2023-09", date=L("2023.09", "Sep 2023"), cat="product", status="proposal",
+     org=L("셀센코리아", "Selsen Korea"), cover="bk/cover",
+     title=L("점자키트", "Braille Kit"),
+     sub=L("만들 수 있는 형태로", "Made manufacturable"),
+     intro=L("점자를 쓰기 위한 점자판과 점필 키트입니다. 분홍색 버전을 먼저 디자인했는데 생산이 어렵다는 피드백을 받아, 생산 가능하도록 라벤더 버전으로 다시 디자인했습니다. 선임 디자이너가 자신의 디자인을 클라이언트에게 제안했고, 이후 진행은 알지 못합니다.",
+             "A braille writing kit: a slate and a stylus. I designed the pink version first. I was told it couldn’t be manufactured, so I redesigned it as the lavender version, made to be manufacturable. The senior designer took his own design to the client, and I don’t know what happened after that."),
+     meta=[(M_TOOLS, L("Fusion 360, KeyShot", "Fusion 360, KeyShot")),
+           (M_CONTRIB, L("100% — 두 버전의 디자인, CAD, 렌더링", "100% — Design, CAD and 3D rendering of both versions"))],
+     sections=[
+        dict(h=L("첫 번째 버전", "First version"),
+             body=L("처음 디자인한 분홍색 버전. 생산이 어렵다는 피드백을 받았습니다.",
+                    "The pink version I designed first. I was told it couldn’t be manufactured."),
+             imgs=["bk/p-a", "bk/p-b", "bk/p-c", "bk/p-d"]),
+        dict(h=L("생산 가능한 버전", "Made manufacturable"),
+             body=L("생산 가능하도록 다시 디자인한 라벤더 버전.",
+                    "The lavender version, redesigned so it could be manufactured."),
+             imgs=["bk/l-a", "bk/l-b", "bk/l-c", "bk/l-d", "bk/l-e"]),
+     ]),
+
 dict(id="magsafe-charger", sort="2023-08", date=L("2023.08 – 10", "Aug – Oct 2023"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="ms/cover",
      title=L("차량용 MagSafe 무선충전기", "In-Car MagSafe Wireless Charger"),

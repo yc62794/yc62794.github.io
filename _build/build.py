@@ -103,7 +103,7 @@ def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"
 # ---------- home
 def build_home():
     hello = f"""<section class="hello"><div class="wrap">
-<h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">hello,<br><em>I’m Ye-Chan.</em></span></h1>
+<h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">Hello, stranger.<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
 </div></section>"""

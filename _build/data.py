@@ -975,7 +975,7 @@ dict(id="blitzwatt", sort="2024-03", date=L("2023.08 – 2024.03", "Aug 2023 –
         dict(h=L("도어가드", "Door guards"),
              body=L("상세페이지용 도어가드 렌더링입니다.",
                     "Door guard renders for the product pages."),
-             imgs=["bw/d-a", "bw/d-b", "bw/d-c", "bw/d-d", "bw/d-e", "bw/d-g"]),
+             imgs=["bw/d-a", "bw/d-h", "bw/d-c", "bw/d-d", "bw/d-i", "bw/d-g"]),
         dict(h=L("마운트", "Mounts"),
              body=L("세 가지 타입의 마운트입니다. 송풍구 마운트 두 가지와 흡착식 대시보드 마운트입니다. 기존 제품을 바탕으로 모델링하고 렌더링했습니다.",
                     "Three different types: two vent mounts and a suction dashboard mount. I modeled them from the existing products and rendered them."),

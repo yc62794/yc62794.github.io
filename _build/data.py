@@ -663,7 +663,7 @@ dict(id="popshot-snowboard", sort="2024-10", date=L("2024.08–10", "Aug–Oct 2
         dict(h=L("사각 패드", "Square pads"),
              body=L("시중에서 이런 모양의 패드를 사서 잘라 디보싱된 자리에 붙일 수 있도록 만들었습니다. 위는 데크, 아래는 보드 바닥입니다.",
                     "The square pads were made so we could buy a pad like this, cut it, and stick it into the debossed areas. The top of the deck, and the base below."),
-             imgs=["ps/s-a", "ps/s-b", "ps/s-c", "ps/s-d", "ps/s-e", "ps/s-f", "ps/s-g"]),
+             imgs=["ps/s-a", "ps/s-c", "ps/s-d", "ps/s-e", "ps/s-f", "ps/s-g"]),
         dict(h=L("플라스틱 보드", "The plastic board"),
              body=L("플라스틱 보드에는 동심원 패턴의 원형 패드를 하나씩 넣었습니다. 한쪽 면은 다른 모양이어도 된다는 제 아이디어였고, 동심원 패턴도 듀얼락 같은 돌기 패턴에 걸릴 수 있다고 생각했습니다.",
                     "On the plastic board I put a single round pad with a concentric pattern. That was my own idea: one side could be a different shape, and a concentric pattern could still catch on a bump pattern like Dual Lock’s."),
@@ -671,7 +671,7 @@ dict(id="popshot-snowboard", sort="2024-10", date=L("2024.08–10", "Aug–Oct 2
         dict(h=L("네 개의 원형 패드", "Four round pads"),
              body=L("사각 패드의 패턴이 항상 체결되지는 않아서, 작은 원형 패드 네 개로 바꿨습니다. 원형 패드도 시중에서 사서 붙일 수 있는 종류입니다.",
                     "The pattern on the square pads didn’t always lock, so we switched to four smaller round pads, another type we could buy and stick on."),
-             imgs=["ps/cover", "ps/r-b", "ps/r-c", "ps/r-d", "ps/r-e", "ps/r-f", "ps/r-g", "ps/r-h", "ps/r-i"]),
+             imgs=["ps/cover", "ps/r-h", "ps/r-i", "ps/r-b", "ps/r-c", "ps/r-d", "ps/r-e", "ps/r-f", "ps/r-g"]),
      ]),
 
 dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="proposal",

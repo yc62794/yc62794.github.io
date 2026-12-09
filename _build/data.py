@@ -681,7 +681,7 @@ dict(id="sonicdutch", sort="2024-09", date=L("2024.09", "Sep 2024"), cat="produc
      intro=L("콜드브루는 보통 12–24시간 우려내야 하는데, 소닉더치는 초음파로 이 추출을 빠르게 합니다. 클라이언트가 초음파 장치의 CAD 파일을 주었고, 이 장치는 커피 서버가 올라가는 받침 안에 숨어 있습니다. 나머지는 사실상 정수기로, 온수와 상온수를 내립니다. 여기 있는 두 디자인은 모두 제 작업입니다. 2024 디자인-온라인제조 플랫폼 사업으로 진행한 제안입니다.",
              "Cold brew usually steeps for 12 to 24 hours; SonicDutch uses ultrasound to speed up the extraction. The client gave us a CAD file of their ultrasonic unit, which is hidden in the platform the carafe sits on. The rest is essentially a water dispenser, for hot and room-temperature water. Both designs here are mine. It was a proposal under the 2024 디자인-온라인제조 플랫폼 (a government design and online manufacturing program)."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot, Illustrator", "Fusion 360, KeyShot, Illustrator")),
-           (M_CONTRIB, L("100% — 디자인, CAD, 렌더링, UI·아이콘", "100% — Design, CAD, 3D rendering, UI and icons"))],
+           (M_CONTRIB, L("100% — 디자인, CAD, 렌더링, 화면 UI", "100% — Design, CAD, 3D rendering, screen UI"))],
      sections=[
         dict(h=L("디자인 A", "Design A"),
              body=L("둥근 타워에서 내려온 노즐이 커피 서버 위에 있습니다. 옆면의 패널은 물탱크로, 슬롯 모양의 구멍이 손잡이가 되어 당겨서 빼낼 수 있습니다.",
@@ -691,10 +691,10 @@ dict(id="sonicdutch", sort="2024-09", date=L("2024.09", "Sep 2024"), cat="produc
              body=L("계단형 본체에 조작부를 받침 앞면에 두었습니다. 옆면의 물탱크는 같습니다.",
                     "A stepped body, with the controls on the front of the base. The same pull-out water tank sits on the side."),
              imgs=["sd/b-a", "sd/b-c", "sd/b-d", "sd/b-e"]),
-        dict(h=L("UI와 아이콘", "UI and icons"),
-             body=L("조작부의 아이콘과 게이지는 일러스트레이터로 직접 디자인했습니다. 시간·주파수·강도 다이얼, 버튼 아이콘, 세그먼트 디스플레이, 온도 게이지입니다.",
-                    "I designed the control icons and gauges in Illustrator: time, frequency and intensity dials, button icons, a segment display and a temperature gauge."),
-             imgs=["sd/ui-b", "sd/ui-a", "sd/ui-c"]),
+        dict(h=L("화면", "The screen"),
+             body=L("화면은 일러스트레이터로 직접 디자인했습니다. 시간·주파수·강도 다이얼과 온도를 표시하는 세그먼트 디스플레이입니다. 버튼 아이콘은 무료 에셋입니다.",
+                    "I designed the screen in Illustrator: the time, frequency and intensity dials, and the segment display for the temperature. The button icons are free assets."),
+             imgs=["sd/ui-b", "sd/ui-a"]),
      ]),
 
 dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="proposal",

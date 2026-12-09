@@ -690,7 +690,7 @@ dict(id="sonicdutch", sort="2024-09", date=L("2024.09", "Sep 2024"), cat="produc
         dict(h=L("디자인 B", "Design B"),
              body=L("계단형 본체에 조작부를 받침 앞면에 두었습니다. 옆면의 물탱크는 같습니다.",
                     "A stepped body, with the controls on the front of the base. The same pull-out water tank sits on the side."),
-             imgs=["sd/b-a", "sd/b-b", "sd/b-c", "sd/b-d", "sd/b-e"]),
+             imgs=["sd/b-a", "sd/b-c", "sd/b-d", "sd/b-e"]),
         dict(h=L("UI와 아이콘", "UI and icons"),
              body=L("조작부의 아이콘과 게이지는 일러스트레이터로 직접 디자인했습니다. 시간·주파수·강도 다이얼, 버튼 아이콘, 세그먼트 디스플레이, 온도 게이지입니다.",
                     "I designed the control icons and gauges in Illustrator: time, frequency and intensity dials, button icons, a segment display and a temperature gauge."),

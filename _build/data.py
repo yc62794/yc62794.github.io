@@ -26,6 +26,7 @@ STATUS = {
     "school": ("학교 과제", "School project"),
     "filed": ("디자인 출원 · 샘플", "Design filed · samples"),
     "mockup": ("목업 · 중단", "Mockup · cancelled"),
+    "sample": ("목업 샘플", "Mockup sample"),
 }
 
 def L(ko, en): return (ko, en)
@@ -649,6 +650,30 @@ dict(id="hyangmong", sort="2024-10", date=L("2024.08 – 10", "Aug – Oct 2024"
      ]),
 
 # ───────────────────────── speakers
+dict(id="popshot-snowboard", sort="2024-10", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="sample",
+     org=L("셀센코리아", "Selsen Korea"), cover="ps/cover",
+     title=L("팝샷 바인딩 없는 스노우보드", "PopShot Binding-Free Snowboard"),
+     sub=L("폼과 플라스틱, 두 가지 보드", "Two boards: foam and plastic"),
+     intro=L("팝샷은 바인딩 없이 타는 스노우보드 데크의 특허를 가진 회사입니다. 부츠 바닥이 데크 윗면의 패드에 붙어 고정되고, 보드 아래쪽은 초보자도 쉽게 방향을 바꾸고 멈출 수 있는 형태입니다. 크기와 전체적인 형태는 클라이언트의 디자인을 바탕으로 했지만, 형태는 모두 제가 다시 만들었습니다. 스노우보드를 잘 몰라서 주변에 물어보며 진행했고, 수석 엔지니어에게도 조언을 받았습니다. 클라이언트는 고밀도 폼 보드와 플라스틱 보드, 두 가지를 원했습니다. 2024 디자인-온라인제조 플랫폼 사업으로 진행했고, 폼 보드는 목업 샘플까지 만들었습니다.",
+             "PopShot holds patents for a snowboard deck you ride without bindings. Your boot soles lock onto pads on top of the deck, and the base is shaped so beginners can turn and stop easily. The size and overall shape are based on the client’s design, but I redid the whole shape. I didn’t know much about snowboards, so I asked people around me, and the senior engineer gave me input too. The client wanted two types: one in thick, dense foam and one in plastic. This was under the 2024 디자인-온라인제조 플랫폼 (a government design and online manufacturing program), and we made a mockup sample of the foam board."),
+     meta=[(M_TOOLS, L("Fusion 360, KeyShot", "Fusion 360, KeyShot")),
+           (M_MFG, L("고밀도 폼, 플라스틱", "Dense foam, plastic")),
+           (M_CONTRIB, L("100% — 디자인(클라이언트의 크기·형태 기반), CAD, 렌더링", "100% — Design (from the client’s size and overall shape), CAD, 3D rendering"))],
+     sections=[
+        dict(h=L("사각 패드", "Square pads"),
+             body=L("시중에서 이런 모양의 패드를 사서 잘라 디보싱된 자리에 붙일 수 있도록 만들었습니다. 위는 데크, 아래는 보드 바닥입니다.",
+                    "The square pads were made so we could buy a pad like this, cut it, and stick it into the debossed areas. The top of the deck, and the base below."),
+             imgs=["ps/s-a", "ps/s-b", "ps/s-c", "ps/s-d", "ps/s-e", "ps/s-f", "ps/s-g"]),
+        dict(h=L("플라스틱 보드", "The plastic board"),
+             body=L("플라스틱 보드에는 동심원 패턴의 원형 패드를 하나씩 넣었습니다. 한쪽 면은 다른 모양이어도 된다는 제 아이디어였고, 동심원 패턴도 듀얼락 같은 돌기 패턴에 걸릴 수 있다고 생각했습니다.",
+                    "On the plastic board I put a single round pad with a concentric pattern. That was my own idea: one side could be a different shape, and a concentric pattern could still catch on a bump pattern like Dual Lock’s."),
+             imgs=["ps/p-a", "ps/p-b", "ps/p-c", "ps/p-d"]),
+        dict(h=L("네 개의 원형 패드", "Four round pads"),
+             body=L("사각 패드의 패턴이 항상 체결되지는 않아서, 작은 원형 패드 네 개로 바꿨습니다. 원형 패드도 시중에서 사서 붙일 수 있는 종류입니다.",
+                    "The pattern on the square pads didn’t always lock, so we switched to four smaller round pads, another type we could buy and stick on."),
+             imgs=["ps/cover", "ps/r-b", "ps/r-c", "ps/r-d", "ps/r-e", "ps/r-f", "ps/r-g", "ps/r-h", "ps/r-i"]),
+     ]),
+
 dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="arm/cover",
      title=L("슬라이드 무빙 모니터암 포지션", "POSITION Sliding Monitor Arm"),

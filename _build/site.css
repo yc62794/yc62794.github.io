@@ -39,5 +39,5 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wr
 .tag.built::before{background:#4a8dff}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.tag.proposal::before,.tag.filed::before,.tag.sample::before{background:#a477f2}
+.tag.proposal::before,.tag.filed::before,.tag.sample::before,.tag.inhouse::before{background:#a477f2}
 .tag.mockup::before{background:#ef4f4f}

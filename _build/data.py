@@ -679,8 +679,8 @@ dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oc
                     "I made a USB dock part of the clamp base, so the ports sit right on the desk."),
              imgs=["arm/u-a", "arm/u-b", "arm/u-c"]),
         dict(h=L("액추에이터", "The actuator"),
-             body=L("컬럼용으로 고른 볼스크류 리니어 액추에이터(스트로크 400 mm, 스테퍼 모터 구동)와 스테퍼 모터 드라이버입니다.",
-                    "The ball-screw linear actuator I picked for the column (400 mm stroke, driven by a stepper motor), with its stepper motor driver."),
+             body=L("컬럼용으로 고른 볼스크류 리니어 액추에이터(스트로크 400 mm, 스테퍼 모터 구동)입니다. 왼쪽 위는 스테퍼 모터 드라이버, 가운데의 파란 부품은 유도형 리밋 센서입니다. 스위치로 모터를 움직이는 컨트롤러 보드는 사진 밖에 있습니다.",
+                    "The ball-screw linear actuator I picked for the column (400 mm stroke, driven by a stepper motor). Top left is the stepper motor driver, and the blue part near the center is an inductive limit sensor. The controller board with switches to move the motor is just out of frame."),
              imgs=["arm/act"]),
      ]),
 

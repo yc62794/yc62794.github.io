@@ -669,7 +669,7 @@ dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oc
         dict(h=L("두 번째 라운드", "Second round"),
              body=L("두 번째 라운드에서는 세 가지 타입을 더 완성된 디자인으로 다듬었습니다. 컬럼의 제작 방식은 세 가지입니다. 판금을 접어 만든 것, 더 넓고 두꺼운 알루미늄 압출, 그리고 그 형태를 최소화한 알루미늄 압출입니다. 아래 두 이미지는 판금 타입의 서로 다른 두 버전입니다.",
                     "In the second round, I took the three types to more finalized designs. Each type has its own way of making the column: folded sheet metal; a wider, thicker aluminum extrusion; and a slimmer extrusion, where I minimized the form of the wide one. The bottom two images are two different versions of the sheet-metal type."),
-             imgs=["arm/r2-f", "arm/r2-b", "arm/r2-c", "arm/r2-d", "arm/r2-g", "arm/cover", "arm/r2-e"]),
+             imgs=["arm/r2-f", "arm/r2-b", "arm/r2-h", "arm/r2-d", "arm/r2-g", "arm/r2-a", "arm/r2-e"]),
         dict(h=L("디테일", "Details"),
              body=L("책상 뒤 모서리를 잡는 클램프와 암, 그리고 컬럼의 아래쪽 끝입니다.",
                     "The clamp that grips the back edge of the desk, the arm, and the foot of the column."),

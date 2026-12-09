@@ -165,13 +165,13 @@ def build_project(i, p):
         keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
         if s.get("left"):
             from math import lcm
-            L_, R_ = s["left"], s["right"]; rows = lcm(len(L_), len(R_))
+            L_, R_ = s["left"], s["right"]; nrows = lcm(len(L_), len(R_))
             cells = []
             for col, arr, cls in ((1, L_, "ct"), (2, R_, "")):
                 for k in arr:
                     sw, sh, tw, th = img(k)
-                    cells.append(f'<a class="{cls}" style="grid-column:{col};grid-row:span {rows // len(arr)}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
-            colsmedia = f'<div class="gal cols" style="grid-template-rows:repeat({rows},1fr)">{"".join(cells)}</div>'
+                    cells.append(f'<a class="{cls}" style="grid-column:{col};grid-row:span {nrows // len(arr)}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
+            colsmedia = f'<div class="gal cols" style="grid-template-rows:repeat({nrows},1fr)">{"".join(cells)}</div>'
         else:
             colsmedia = ""
         media = colsmedia
@@ -181,7 +181,7 @@ def build_project(i, p):
             pw, ph, _, _ = img(v + "-poster")
             media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>'
         if s.get("videos"):
-            rows = []
+            vrows = []
             vs = s["videos"]
             for r in range(0, len(vs), 2):
                 cells = []
@@ -190,8 +190,8 @@ def build_project(i, p):
                     shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
                     pw, ph, _, _ = img(v + "-poster")
                     cells.append(f'<div class="vc" style="flex:{pw / ph:.4f} 1 0"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>')
-                rows.append(f'<div class="vrow">{"".join(cells)}</div>')
-            media += f'<div class="vgal">{"".join(rows)}</div>'
+                vrows.append(f'<div class="vrow">{"".join(cells)}</div>')
+            media += f'<div class="vgal">{"".join(vrows)}</div>'
         if len(keys) == 1:
             sw, sh, _, _ = img(keys[0])
             media += f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'

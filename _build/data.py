@@ -675,7 +675,7 @@ dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–09", "Aug–Se
                     "The clamp that grips the back edge of the desk, the arm, and the foot of the column."),
              imgs=["arm/d-a", "arm/d-b", "arm/d-c", "arm/d-d", "arm/d-e", "arm/d-f", "arm/d-g"]),
         dict(h=L("클램프 베이스의 USB 독", "A USB dock in the clamp base"),
-             body=L("클램프 베이스의 일부로 USB 독을 넣었습니다. 모니터가 내려가 있어도 책상 위에서 바로 쓸 수 있는 포트입니다.",
+             body=L("클램프 베이스의 일부로 USB 독을 넣어, 포트가 책상 위에 바로 있도록 했습니다.",
                     "I made a USB dock part of the clamp base, so the ports sit right on the desk."),
              imgs=["arm/u-a", "arm/u-b", "arm/u-c"]),
      ]),

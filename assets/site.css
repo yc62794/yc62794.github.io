@@ -183,3 +183,9 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .hello{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;z-index:1}
 .sec.contact,.pattern,footer{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .sec.contact+.pattern{padding-top:0}
+
+.step .vgal{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vgal .vrow{display:flex;gap:8px}
+.vgal .vc{min-width:0;border-radius:12px;overflow:hidden;background:#000}
+.vgal video{display:block;width:100%;height:auto}
+@media(max-width:700px){.vgal .vrow{flex-direction:column}.vgal .vc{flex:none!important}}

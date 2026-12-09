@@ -180,6 +180,18 @@ def build_project(i, p):
             shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
             pw, ph, _, _ = img(v + "-poster")
             media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>'
+        if s.get("videos"):
+            rows = []
+            vs = s["videos"]
+            for r in range(0, len(vs), 2):
+                cells = []
+                for v in vs[r:r + 2]:
+                    os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
+                    shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
+                    pw, ph, _, _ = img(v + "-poster")
+                    cells.append(f'<div class="vc" style="flex:{pw / ph:.4f} 1 0"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" controls muted loop playsinline preload="none"></video></div>')
+                rows.append(f'<div class="vrow">{"".join(cells)}</div>')
+            media += f'<div class="vgal">{"".join(rows)}</div>'
         if len(keys) == 1:
             sw, sh, _, _ = img(keys[0])
             media += f'<div class="im"><a href="../img/{keys[0]}.webp" data-lb><img src="../img/{keys[0]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>'

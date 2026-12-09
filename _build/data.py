@@ -686,8 +686,8 @@ dict(id="galvanic-skincare", sort="2024-07", date=L("2024.07", "Jul 2024"), cat=
            (M_CONTRIB, L("100% — 디자인, CAD, 렌더링, 렌더링용 화면 그래픽", "100% — Design, CAD, 3D rendering, screen graphics for the renders"))],
      sections=[
         dict(h=L("세 가지 형태", "Three shapes"),
-             body=L("꺾인 L자형, 곧은 막대형, 둥근 헤드형. 처음에는 베이지와 흰색으로 형태를 잡았습니다.",
-                    "An angled L-shape, a straight wand and a round head. I worked out the forms first in beige and white."),
+             body=L("꺾인 L자형, 곧은 막대형, 둥근 헤드형. 처음에는 베이지와 흰색으로 형태를 잡았습니다. 뒷면의 메쉬 그릴은 내부의 펠티어 소자(TEC)를 위한 통풍구로, 펠티어 소자가 피부에 닿는 부분을 따뜻하게 또는 차갑게 만듭니다.",
+                    "An angled L-shape, a straight wand and a round head. I worked out the forms first in beige and white. The mesh grille on the back vents a Peltier TEC inside, which heats or cools the part that touches the skin."),
              imgs=["gal/a-a", "gal/a-b", "gal/a-c", "gal/a-d", "gal/a-e"]),
         dict(h=L("색상", "Colors"),
              body=L("같은 세 가지 형태를 흰색, 핑크, 블루로, 버튼 색도 바꿔가며 만들어봤습니다.",

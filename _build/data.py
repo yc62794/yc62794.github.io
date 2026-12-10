@@ -1626,7 +1626,7 @@ NOTE_CREDIT = L("예시 이미지는 각 제조사의 제품 사진 등으로, �
                 "Example images are mostly product photos from their makers, collected for the class assignment.")
 NOTES = [
 dict(id="flexibility-tradeoffs", date=L("2017.10.22", "Oct 22, 2017"), cover="upd/flex-a",
-     title=L("유연성의 트레이드오프", "Flexibility Trade-offs"), sub=_S(1),
+     title=L("유연성과 사용성의 상충 관계", "Flexibility Trade-offs"), sub=_S(1),
      intro=L("하나의 디자인이 너무 많은 것을 하려고 하면 실패할 확률이 높아집니다. 여러 기능을 하나로 합칠수록 각각의 기능은 덜 좋아지기 쉽습니다. 그래서 사용성과 유연성 사이의 균형이 중요합니다.",
              "If a design tries to do too much, it’s more likely to fail. The more things you combine into one, the worse each one tends to get. That’s why the balance between usability and flexibility matters."),
      sections=[
@@ -1634,7 +1634,7 @@ dict(id="flexibility-tradeoffs", date=L("2017.10.22", "Oct 22, 2017"), cover="up
              body=L("유연성을 더하기 전에 물어볼 다섯 가지입니다. 하나라도 ‘아니오’라면 그만한 가치가 없을 수 있습니다.\n1. 최적이 아니어도 충분한가?\n2. 사용 환경이 안정적인가?\n3. 성능 요구와 사용자 요구가 비슷한가?\n4. 기능을 모듈로 나눌 수 있는가?\n5. 유연성의 가치가 성능을 잃는 만큼의 가치가 있는가?\n“만능은 하나도 제대로 못 한다는 말은 단순한 속담이 아니라 법칙이다.” — Universal Principles of Design",
                     "Five questions to ask before adding flexibility. If any answer is no, it might not be worth it.\n1. Is suboptimal good enough?\n2. Is the performance environment stable?\n3. Are the performance and user requirements similar?\n4. Can the functions be modularized?\n5. Is the value of flexibility worth the performance trade-off?\n“The idiom ‘jack of all trades, master of none’ is not just true, it’s the law.” — Universal Principles of Design")),
         dict(h=L("스포크", "Sporks"),
-             body=L("첫 번째는 런던의 디자인 스튜디오 Map이 Fortnum & Mason을 위해 만든 Tritensil로, 1914년 군 장교용 크리스마스 카탈로그의 식기에서 출발했습니다. 숟가락, 포크, 나이프가 모두 한쪽 끝에 있어 손이 더러워지지 않지만, 숟가락으로는 국물을 뜨기 어렵습니다.\n초록색 스포크는 한쪽은 숟가락, 다른 쪽은 포크와 나이프입니다. 모든 걸 다 하면서 각각만큼 잘하려 했지만, 양쪽을 번갈아 쓰다 보면 손이 더러워지기 쉬워 더 나쁜 트레이드오프라고 생각합니다.\n마지막은 제가 군대에서 쓰던 보급품 스포크입니다. 최고의 숟가락도, 최고의 포크도 아니지만 제 역할은 하고, 날카롭지 않아 주머니나 가방에 넣고 다녀도 걱정이 없습니다. 첫 번째 스포크 한쪽 가장자리에 톱니 날이 있었다면 완벽했을지도 모릅니다.",
+             body=L("첫 번째는 런던의 디자인 스튜디오 Map이 Fortnum & Mason을 위해 만든 Tritensil로, 1914년 군 장교용 크리스마스 카탈로그의 식기에서 출발했습니다. 숟가락, 포크, 나이프가 모두 한쪽 끝에 있어 손이 더러워지지 않지만, 숟가락으로는 국물을 뜨기 어렵습니다.\n초록색 스포크는 한쪽은 숟가락, 다른 쪽은 포크와 나이프입니다. 모든 걸 다 하면서 각각만큼 잘하려 했지만, 양쪽을 번갈아 쓰다 보면 손이 더러워지기 쉬워 더 나쁜 절충이라고 생각합니다.\n마지막은 제가 군대에서 쓰던 보급품 스포크입니다. 최고의 숟가락도, 최고의 포크도 아니지만 제 역할은 하고, 날카롭지 않아 주머니나 가방에 넣고 다녀도 걱정이 없습니다. 첫 번째 스포크 한쪽 가장자리에 톱니 날이 있었다면 완벽했을지도 모릅니다.",
                     "The first is the Tritensil, made by the London studio Map for Fortnum & Mason, based on a utensil from the store’s 1914 Christmas catalogue for army officers. All three tools are on one end, so your hand stays clean, but the spoon isn’t great for liquids.\nThe green spork has a spoon on one end and a fork and knife on the other. It tries to do everything as well as the separate tools, but switching ends is an easy way to get your hand dirty, so I’d call it the worse trade-off.\nThe last two are the standard-issue sporks I used in the ROK Army. Not the best spoon or the best fork, but they do the job, and they aren’t sharp, so you never worry about them in a pocket or a backpack. If the first spork had a serrated edge on one side, it might just be perfect."),
              imgs=["upd/flex-a", "upd/flex-b", "upd/flex-c"]),
         dict(h=L("스마트 냉장고", "Smart refrigerators"),

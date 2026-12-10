@@ -197,7 +197,7 @@ def render_steps(sections):
             alltall = all(d[1] > d[0] for d in dims)
             for j, k in enumerate(keys):
                 sw, sh, tw, th = dims[j]
-                big = (j == 0 and len(keys) % 2 == 1)
+                big = (j == 0 and len(keys) % 2 == 1 and s.get("layout") != "three")
                 cls = ("big " if big else "") + ("tall" if sh > sw and not alltall else "")
                 src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
                 cells.append(f'<a class="{cls.strip()}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
@@ -214,7 +214,7 @@ def render_steps(sections):
                     cells.append(f'<a href="../img/{k}.webp" data-lb><img src="../img/{k}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a>')
                 media += f'<div class="gal rows">{"".join(cells)}</div>'
             else:
-                media += f'<div class="gal{" tall" if alltall else ""}">{"".join(cells)}</div>'
+                media += f'<div class="gal{" tall" if alltall else ""}{" three" if s.get("layout") == "three" else ""}">{"".join(cells)}</div>'
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""

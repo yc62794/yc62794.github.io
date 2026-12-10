@@ -1797,8 +1797,8 @@ dict(id="storytelling", date=L("2018.02.09", "Feb 9, 2018"), cover="upd/story-a"
              imgs=["upd/story-d", "upd/story-f", "upd/story-e", "upd/story-c"], layout="rows"),
      ]),
 dict(id="affordances", date=L("2018.02.16", "Feb 16, 2018"), cover="upd/afford-e",
-     title=L("어포던스", "Affordances"), sub=_S(11),
-     intro=L("어포던스는 물건이 어떻게 작동하고 사람이 어떻게 쓸지에 영향을 주는 물리적 특성입니다. 생긴 대로 작동하면 좋은 어포던스, 생긴 것과 다르게 작동하면 나쁜 어포던스입니다. 어포던스는 무의식에서 작동해서, 우리는 생각하지 않고 행동합니다. 그래서 당기는 손잡이 옆에 ‘미세요’라고 써 붙여도 사람들은 대개 손잡이를 당깁니다.\nUI 디자인에는 ‘지각된 어포던스’가 있습니다. 화면 유리 아래의 평평한 것에 시각적 특징을 주어, 글자나 아이콘 테두리가 아니라 버튼이라는 걸 알려줍니다.\n어포던스는 가장 기본적이면서도 가장 많이 어겨지는 원칙입니다. “좋은 디자이너는 인터랙션 디자인의 밀고 당기기를 다룰 줄 안다.” — Universal Principles of Design",
+     title=L("어포던스 (행동유도성)", "Affordances"), sub=_S(11),
+     intro=L("어포던스(행동유도성)는 물건이 어떻게 작동하고 사람이 어떻게 쓸지에 영향을 주는 물리적 특성입니다. 생긴 대로 작동하면 좋은 어포던스, 생긴 것과 다르게 작동하면 나쁜 어포던스입니다. 어포던스는 무의식에서 작동해서, 우리는 생각하지 않고 행동합니다. 그래서 당기는 손잡이 옆에 ‘미세요’라고 써 붙여도 사람들은 대개 손잡이를 당깁니다.\nUI 디자인에는 ‘지각된 어포던스’가 있습니다. 화면 유리 아래의 평평한 것에 시각적 특징을 주어, 글자나 아이콘 테두리가 아니라 버튼이라는 걸 알려줍니다.\n어포던스는 가장 기본적이면서도 가장 많이 어겨지는 원칙입니다. “좋은 디자이너는 인터랙션 디자인의 밀고 당기기를 다룰 줄 안다.” — Universal Principles of Design",
              "Affordances are the physical characteristics of an object that influence how it works and how people use it. When something works the way it looks like it would, it has good affordance; when it works differently, bad. Affordances work below conscious thought, so we act without thinking. That’s why a “Push” sign beside a pull handle doesn’t help much: people pull the handle anyway.\nUI design has “perceived affordances”: visual cues that tell you a flat thing under the glass is a button, not just a border around text or an icon.\nIt’s the most basic principle of design, and the most violated. “Good designers master the push and pull of interaction design.” — Universal Principles of Design"),
      sections=[
         dict(h=L("노먼 도어", "Norman doors"),

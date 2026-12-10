@@ -1533,7 +1533,7 @@ ABOUT = dict(
     edu=[
         (L("2013.08 – 2019.05", "Aug 2013 – May 2019"), L("시더빌 대학교 (미국 오하이오)", "Cedarville University (Ohio, US)"), L("Industrial & Innovative Design 학사, 부전공 Studio Art · GPA 3.8 / 4.0", "B.A. Industrial & Innovative Design, minor in Studio Art · GPA 3.8 / 4.0")),
         (L("2014.11 – 2016.08", "Nov 2014 – Aug 2016"), L("대한민국 육군", "ROK Army"), L("병장 만기전역 · 2015 세계군인체육대회 통역병", "Sergeant · interpreter, 2015 CISM World Military Games")),
-        (L("2013.06", "Jun 2013"), L("헤리티지 고등학교 (미국 버지니아 린치버그)", "Heritage High School (Lynchburg, VA, US)"), L("졸업", "High school diploma")),
+        (L("2009.08 – 2013.06", "Aug 2009 – Jun 2013"), L("헤리티지 고등학교 (미국 버지니아 린치버그)", "Heritage High School (Lynchburg, VA, US)"), L("졸업", "High school diploma")),
     ],
     tools=L("Fusion 360 (주력) · Rhino · SolidWorks · KeyShot · Blender · Photoshop · Illustrator · InDesign · Affinity · FDM·SLA·SLS·MJF 3D 프린팅",
             "Fusion 360 (main) · Rhino · SolidWorks · KeyShot · Blender · Photoshop · Illustrator · InDesign · Affinity · FDM, SLA, SLS and MJF 3D printing"),

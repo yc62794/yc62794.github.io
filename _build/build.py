@@ -8,9 +8,9 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import SITE, CATS, STATUS, PROJECTS, ABOUT
 try:
-    from data import NOTES
+    from data import NOTES, NOTE_CREDIT
 except ImportError:
-    NOTES = []
+    NOTES = []; NOTE_CREDIT = ('','')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "out")
@@ -266,7 +266,8 @@ def build_notes():
         cards.append(f'<a class="note" href="{n["id"]}.html">{im_}<div class="nt"><small>{T(n["date"])}</small><b>{T(n["title"])}</b>{T(n["sub"],"span","ns")}</div></a>')
     empty = f'<p class="lead">{T(("준비 중입니다.","Coming soon."))}</p>' if not NOTES else ""
     body = f"""<main><div class="wrap">
-<div class="p-head"><h1>{T(("노트","Notes"))}</h1>{T(("디자인 원칙, 작업 과정, 만들면서 배운 것들.","Design principles, process, and things I learned making things."),'p','sub')}</div>
+<div class="p-head"><h1>{T(("노트","Notes"))}</h1>{T(("디자인 원칙, 작업 과정, 만들면서 배운 것들.","Design principles, process, and things I learned making things."),'p','sub')}
+{T(("첫 시리즈는 시더빌 대학교에서 매주 했던 과제입니다(2017–2018). 『Universal Principles of Design』의 원칙 하나를 정리하고, 제가 고른 예시로 설명했습니다.","The first series comes from a weekly assignment at Cedarville University (2017–2018): one principle from Universal Principles of Design, summarized and explained with examples I picked."),'p','lead n-lead')}</div>
 {empty}<div class="notes">{''.join(cards)}</div>
 </div></main>"""
     page = head("노트 · Notes — 정예찬 Ye-Chan Jeoung", "Notes by Ye-Chan Jeoung, industrial designer: design principles, process, and making.", "../", BASE_URL + "img/a15.webp", BASE_URL + "notes/") + bar("../", "notes") + body + foot("../")
@@ -274,13 +275,13 @@ def build_notes():
     for i, n in enumerate(NOTES):
         steps = render_steps(n.get("sections", []))
         hero = ""
-        if n.get("cover") and not n.get("no_hero"):
+        if n.get("cover") and n.get("hero"):
             w, h, _, _ = img(n["cover"])
             hero = f'<figure class="hero" style="margin:0"><a href="../img/{n["cover"]}.webp" data-lb><img src="../img/{n["cover"]}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>'
         def pn(q, label, cls):
             if not q: return ""
             return f'<a class="{cls}" href="{q["id"]}.html"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
-        nav = f'<nav class="pn">{pn(NOTES[i-1] if i > 0 else None, ("← 이전","← Newer"), "pv")}{pn(NOTES[i+1] if i < len(NOTES)-1 else None, ("다음 →","Older →"), "nx")}</nav>'
+        nav = f'<nav class="pn">{pn(NOTES[i-1] if i > 0 else None, ("← 이전","← Previous"), "pv")}{pn(NOTES[i+1] if i < len(NOTES)-1 else None, ("다음 →","Next →"), "nx")}</nav>'
         intro = f'<div class="p-intro n-intro"><div>{T(n["intro"],"p","lead")}</div></div>' if n.get("intro") else ""
         body = f"""<main><div class="wrap">
 <div class="p-head"><a class="back" href="index.html">← {T(('전체 노트','All notes'))}</a>
@@ -288,6 +289,7 @@ def build_notes():
 <div class="p-meta"><span>{T(n['date'])}</span></div></div>
 {hero}{intro}
 {''.join(steps)}
+{T(NOTE_CREDIT,'p','credit')}
 {nav}
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""

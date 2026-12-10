@@ -89,8 +89,8 @@ def head(title, desc, rel, img_url, url):
 
 def bar(rel, here):
     home = f"{rel}index.html"
-    links = [("work", ("작업", "Work"), f"{home}#work"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html"),
-             ("about", ("소개", "About"), f"{home}#about"), ("contact", ("연락", "Contact"), f"{home}#contact")]
+    links = [("work", ("작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
+             ("contact", ("연락", "Contact"), f"{home}#contact"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html")]
     nav = "".join(f'<a href="{h}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v, h in links)
     return f"""<header class="bar"><div class="wrap">
 <a class="brand" href="{home}"><img src="{rel}assets/logo.png" alt="" width="34" height="34"><span class="nm">{T(SITE['name'])}</span><small>{T(SITE['role'])}</small></a>

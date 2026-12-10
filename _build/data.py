@@ -1521,8 +1521,8 @@ dict(id="school-additional", sort="school-6", date=L("2013 – 2019", "2013 – 
 ABOUT = dict(
     intro=L("산업디자인 전문회사 세 곳에서 3년 넘게 클라이언트 제품을 컨셉부터 양산 설계까지 진행했습니다. 담당한 제품 중 3종이 현재 판매 중이고, 1종은 금형 제작과 샘플 사출까지 마쳤습니다. 사출·알루미늄 압출·CNC·판금까지 고려한 형상을 설계하고, 3D 프린팅으로 시제품을 직접 출력해 조립성과 사용성을 검증합니다.",
             "For over three years at three industrial design studios, I’ve taken client products from concept to production-ready design. Three of them are on sale today, and one has been through tooling and sample molding. I design for injection molding, aluminum extrusion, CNC and sheet metal, and I print my own prototypes to check assembly and use."),
-    intro2=L("미국에서 12년, 필리핀·호주·선교선에서 자라 영어는 원어민 수준입니다. 디자인 외에도 스피커를 직접 설계하고 출력해 만드는 것을 좋아합니다.",
-             "I grew up in the US (12 years), the Philippines, Australia and on a mission ship, and speak English at a native level. Outside of client work, I design and 3D print my own speakers."),
+    intro2=L("미국에서 12년, 필리핀에서 4년 반, 그리고 호주와 선교선에서 자라 영어는 원어민 수준입니다. 회사 일 밖에서도 제 손으로 무언가를 설계하고, 3D 프린팅하고, 직접 만들어 보는 것을 좋아합니다.",
+             "I grew up in the US (12 years), the Philippines (4.5 years), Australia and on a mission ship, and speak English at a native level. Outside of client work, I keep designing, 3D printing and building things of my own."),
     exp=[
         (L("2025.08 – 2026.08", "Aug 2025 – Aug 2026"), L("아트핸즈", "ARTHANDS"), L("산업디자이너 · 주임 · 부산", "Industrial Designer · Busan")),
         (L("2023.08 – 2024.11", "Aug 2023 – Nov 2024"), L("셀센코리아", "Selsen Korea"), L("산업디자이너 · 주임 · 대전", "Industrial Designer · Daejeon")),

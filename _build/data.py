@@ -1833,6 +1833,6 @@ dict(id="maya", date=L("2018.02.23", "Feb 23, 2018"), cover="upd/maya-a",
         dict(h=L("구글 글래스", "Google Glass"),
              body=L("구글의 초기 웨어러블 기기로, 공상과학 영화에서 막 나온 듯한 모습이었고 가격도 매우 비쌌습니다. 잘 작동했고 사람들이 일을 더 잘하도록 여러모로 도왔지만, 대부분의 사람에게는 받아들여지지 않았습니다. 글래스를 쓰고 걷는 사람에게 누군가 “글래스홀!”이라고 소리친 일도 있었습니다.",
                     "One of Google’s early wearables. It looked straight out of a sci-fi movie, and it was very expensive. It worked well and could help people work better in many ways, but most people didn’t accept it. There was even an incident where someone shouted “Glasshole!” at a person walking down the street wearing one."),
-             imgs=["upd/maya-i", "upd/maya-j"]),
+             imgs=["upd/maya-i", "upd/maya-j"], layout="rows"),
      ]),
 ]

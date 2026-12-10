@@ -1189,7 +1189,7 @@ dict(id="natural-dental-arts", sort="2020-06", date=L("2019.07 – 2020.06", "Ju
         dict(h=L("밀링 후", "Out of the mill"),
              body=L("밀링이 끝나면 디스크를 꺼내 회전 공구로 서포트를 잘라 크라운을 떼어 내고, 색상 메모에 맞춰 스테인을 칠한 뒤 소결할 수 있게 준비해 두었습니다. 소결 프로그램은 마스터 기공사가 설정했습니다.",
                     "When the mill was done, I took the disc out, cut the crowns free of their supports with a rotary tool, stained them following the color notes, and left them ready for sintering. The master technician set the firing program."),
-             imgs=["nda/ou-a", "nda/ou-b", "nda/ou-c", "nda/ou-d", "nda/ou-f", "nda/ou-g", "nda/ou-h"]),
+             imgs=["nda/ou-a", "nda/ou-c", "nda/ou-i", "nda/ou-f", "nda/ou-g"]),
         dict(h=L("소결과 마무리", "Sintering and finishing"),
              body=L("벌집 모양의 베이지 받침은 소결용 받침입니다. 마스터 기공사가 소결과 이후 작업을 하고 나면, 제가 마지막으로 세척하고 포장해 배송을 준비했습니다.",
                     "The beige honeycomb base is a sintering tray. After the master technician sintered and finished the crowns, I gave them a last clean, packed them and set them up for delivery."),

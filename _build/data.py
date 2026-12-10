@@ -1197,7 +1197,7 @@ dict(id="natural-dental-arts", sort="2020-06", date=L("2019.07 – 2020.06", "Ju
         dict(h=L("모델과 다른 케이스", "Models and other cases"),
              body=L("교합기에 올린 모델들입니다. 금속 프레임워크는 제 디자인이 아닙니다. 셋업을 하고 마스터 기공사가 디자인한 뒤, 왁스 모델을 만들어 외부 업체에 금속 제작을 맡겼고, 돌아온 금속을 왁스 모델과 비교했습니다.",
                     "Models on articulators. The metal framework isn’t my design: I set the case up, the master technician designed it, and we made a wax version and sent the metal work out to another lab, then compared the metal against the wax."),
-             imgs=["nda/mo-a", "nda/mo-b", "nda/mo-d", "nda/mo-e", "nda/mo-f", "nda/mo-g", "nda/mo-h"]),
+             imgs=["nda/mo-a", "nda/mo-d", "nda/mo-e", "nda/mo-f"]),
         dict(h=L("임플란트 케이스", "An implant case"),
              body=L("임플란트 브릿지 케이스입니다. 모델 위의 분홍색 잇몸은 실리콘으로, 임플란트 자리에 구멍이 나 있습니다. 홍보용으로 이 케이스를 정리해 촬영했고, 환자에게 사진 촬영에 대해 직접 이야기하기도 했습니다.",
                     "An implant bridge case. The pink gum on the model is silicone, with access holes for the implants. I put this case together and photographed it for the lab’s posts, and talked with the patient myself about the photos."),

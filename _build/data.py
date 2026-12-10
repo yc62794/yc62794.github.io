@@ -1751,7 +1751,7 @@ dict(id="redundancy", date=L("2018.01.19", "Jan 19, 2018"), cover="upd/redund-a"
         dict(h=L("네 가지 중복성", "Four kinds of redundancy"),
              body=L("가산적 중복성: 다리를 붙잡는 수직 케이블처럼, 하나가 아니라 여러 개를, 그러나 지나치지 않게 둡니다.\n다양한 중복성: 수직 케이블, 그것을 잡는 현수 케이블, 옆면의 트러스, 높은 주탑처럼 서로 다른 요소가 함께 다리를 지탱합니다.\n능동적 중복성: 이 요소들이 계속 제 역할을 하며 서로를 붙잡는 것입니다. 이런 요소가 여럿이면 하나가 고장 나도 시스템에 거의 지장 없이 바꿀 수 있습니다.\n수동적 중복성: 평소에는 쉬다가 필요할 때 대신하는 예비 부품입니다. 차에서 어깨와 골반을 가로지르는 안전벨트는 능동적 중복성이고, 에어백은 사고가 나 터지기 전까지 수동적 중복성입니다.",
                     "Additive: like the vertical cables holding up a bridge. Several, not one, and not too many.\nDiverse: different elements together, like the vertical cables, the suspension cables holding them, the trusses on the sides and the tall towers, all keeping the bridge up.\nActive: those elements constantly doing their job and holding each other up. With several of them, if one fails, it can be replaced with little or no disturbance to the system.\nPassive: a spare that takes over an active element’s job. In a car, the seat belt across your shoulder and hips is active redundancy, and the airbags are passive until a crash, when they deploy and become active."),
-             img="upd/redund-a"),
+             imgs=["upd/redund-a", "upd/redund-h"]),
         dict(h=L("UI의 중복 신호", "Redundant cues in UI"),
              body=L("중복성은 안전만을 위한 게 아닙니다. ‘온라인, 자리 비움, 오프라인’이라는 글자에 더해 색이 다른 원, 때로는 모양까지 다른 표시로 상태를 알려줍니다. 그래서 더 빨리 알아볼 수 있습니다.",
                     "Redundancy isn’t only for safety. Besides the words “Online”, “Idle” and “Offline”, each state gets a colored dot, sometimes in a different shape too. That makes states faster to recognize."),

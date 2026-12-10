@@ -1287,8 +1287,8 @@ dict(id="4th-factory-concepts", sort="2021-07", date=L("2021.05 – 2021.12", "M
      org=L("포스팩토리", "4th Factory"), cover="4f/uvr-b",
      title=L("포스팩토리 컨셉 디자인", "4th Factory Concepts"),
      sub=L("8개월 동안의 제품 컨셉 14가지", "Fourteen product concepts in eight months"),
-     intro=L("첫 산업디자인 직장이었습니다. 산업디자이너는 저 혼자였고, 대부분 정부 지원 사업으로 보였습니다. 고객사나 브리프 없이 제품 이름만 받는 경우가 많았고, 거의 모두 렌더링으로 끝났습니다. 따로 정리한 프로젝트 외의 작업을 시간순으로 모았습니다.",
-             "My first industrial design job. I was the only industrial designer, and most projects seemed to be government-funded. Usually I got just a product name, with no client or brief, and almost everything stayed as renders. Here is the rest of that work, in order, apart from the projects with their own pages."),
+     intro=L("포스팩토리는 스타트업을 위한 브랜딩, 마케팅 디자인, 제품 디자인을 하는 작은 디자인 회사로, 제 첫 산업디자인 직장이었습니다. 산업디자이너는 저 혼자였고, 대부분 정부 지원 사업으로 보였습니다. 고객사나 브리프 없이 제품 이름만 받는 경우가 많았고, 거의 모두 렌더링으로 끝났습니다. 따로 정리한 프로젝트 외의 작업을 시간순으로 모았습니다.",
+             "4th Factory is a small design firm that does branding, marketing design and product design for startups, and it was my first industrial design job. I was the only industrial designer there, and most projects seemed to be government-funded. Usually I got just a product name, with no client or brief, and almost everything stayed as renders. Here is the rest of that work, in order, apart from the projects with their own pages."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot, Photoshop, InDesign", "Fusion 360, KeyShot, Photoshop, InDesign")),
            (M_CONTRIB, L("100% — 디자인, CAD, 렌더링\nUV 소독 로봇 — 고객사 모델에서 시작", "100% — Design, CAD, rendering\nUV sanitizer robot — started from the client’s model"))],
      sections=[
@@ -1508,7 +1508,7 @@ ABOUT = dict(
         (L("2025.08 – 2026.08", "Aug 2025 – Aug 2026"), L("아트핸즈", "ARTHANDS"), L("산업디자이너 · 주임 · 부산", "Industrial Designer · Busan")),
         (L("2023.08 – 2024.11", "Aug 2023 – Nov 2024"), L("셀센코리아", "Selsen Korea"), L("산업디자이너 · 주임 · 대전", "Industrial Designer · Daejeon")),
         (L("2022.03 – 2022.09", "Mar – Sep 2022"), L("프리랜서", "Freelance"), L("3D 프린팅 스피커 인클로저", "3D-printed speaker enclosures")),
-        (L("2021.05 – 2022.01", "May 2021 – Jan 2022"), L("포스팩토리", "4th Factory"), L("산업디자이너 · 주임 · 부산", "Industrial Designer · Busan")),
+        (L("2021.05 – 2022.01", "May 2021 – Jan 2022"), L("포스팩토리", "4th Factory"), L("산업디자이너 · 주임 · 김해·부산", "Industrial Designer · Gimhae & Busan")),
         (L("2019.07 – 2020.06", "Jul 2019 – Jun 2020"), L("Natural Dental Arts", "Natural Dental Arts"), L("CAD/CAM 테크니션 · 미국 신시내티", "CAD/CAM Technician · Cincinnati, US")),
     ],
     edu=[

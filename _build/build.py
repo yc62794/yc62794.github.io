@@ -7,6 +7,10 @@ VER = _h.md5(b"".join(open(__import__("os").path.join(_HERE0, f), "rb").read() f
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import SITE, CATS, STATUS, PROJECTS, ABOUT
+try:
+    from data import NOTES
+except ImportError:
+    NOTES = []
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "out")
@@ -85,8 +89,9 @@ def head(title, desc, rel, img_url, url):
 
 def bar(rel, here):
     home = f"{rel}index.html"
-    links = [("work", ("작업", "Work")), ("about", ("소개", "About")), ("contact", ("연락", "Contact"))]
-    nav = "".join(f'<a href="{home}#{k}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v in links)
+    links = [("work", ("작업", "Work"), f"{home}#work"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html"),
+             ("about", ("소개", "About"), f"{home}#about"), ("contact", ("연락", "Contact"), f"{home}#contact")]
+    nav = "".join(f'<a href="{h}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v, h in links)
     return f"""<header class="bar"><div class="wrap">
 <a class="brand" href="{home}"><img src="{rel}assets/logo.png" alt="" width="34" height="34"><span class="nm">{T(SITE['name'])}</span><small>{T(SITE['role'])}</small></a>
 <nav class="nav" aria-label="Main">{nav}</nav>
@@ -151,17 +156,9 @@ def build_home():
         f"<main>{hello}{filters}{timeline}{about}{contact}</main>" + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
-# ---------- project pages
-def build_project(i, p):
-    w, h, tw, th = img(p["cover"])
-    rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in
-                   [(("연도", "Year"), p["date"]), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
-    link = ""
-    if p.get("link"):
-        lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
-        link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
+def render_steps(sections):
     steps = []
-    for n, s in enumerate(p.get("sections", []), 1):
+    for n, s in enumerate(sections, 1):
         keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
         if s.get("left"):
             from math import lcm
@@ -223,6 +220,18 @@ def build_project(i, p):
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
         steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")
+    return steps
+
+# ---------- project pages
+def build_project(i, p):
+    w, h, tw, th = img(p["cover"])
+    rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in
+                   [(("연도", "Year"), p["date"]), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
+    link = ""
+    if p.get("link"):
+        lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
+        link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
+    steps = render_steps(p.get("sections", []))
     cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
     prev_p = ORDER[i - 1] if i > 0 else None
     next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None
@@ -245,9 +254,50 @@ def build_project(i, p):
     page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html") + bar("../", "") + body + foot("../")
     open(f"{OUT}/work/{p['id']}.html", "w").write(page)
 
+# ---------- notes
+def build_notes():
+    os.makedirs(f"{OUT}/notes", exist_ok=True)
+    cards = []
+    for n in NOTES:
+        im_ = ""
+        if n.get("cover"):
+            w, h, tw, th = img(n["cover"])
+            im_ = f'<div class="im"><img src="../img/t/{n["cover"]}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>'
+        cards.append(f'<a class="note" href="{n["id"]}.html">{im_}<div class="nt"><small>{T(n["date"])}</small><b>{T(n["title"])}</b>{T(n["sub"],"span","ns")}</div></a>')
+    empty = f'<p class="lead">{T(("준비 중입니다.","Coming soon."))}</p>' if not NOTES else ""
+    body = f"""<main><div class="wrap">
+<div class="p-head"><h1>{T(("노트","Notes"))}</h1>{T(("디자인 원칙, 작업 과정, 만들면서 배운 것들.","Design principles, process, and things I learned making things."),'p','sub')}</div>
+{empty}<div class="notes">{''.join(cards)}</div>
+</div></main>"""
+    page = head("노트 · Notes — 정예찬 Ye-Chan Jeoung", "Notes by Ye-Chan Jeoung, industrial designer: design principles, process, and making.", "../", BASE_URL + "img/a15.webp", BASE_URL + "notes/") + bar("../", "notes") + body + foot("../")
+    open(f"{OUT}/notes/index.html", "w").write(page)
+    for i, n in enumerate(NOTES):
+        steps = render_steps(n.get("sections", []))
+        hero = ""
+        if n.get("cover") and not n.get("no_hero"):
+            w, h, _, _ = img(n["cover"])
+            hero = f'<figure class="hero" style="margin:0"><a href="../img/{n["cover"]}.webp" data-lb><img src="../img/{n["cover"]}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>'
+        def pn(q, label, cls):
+            if not q: return ""
+            return f'<a class="{cls}" href="{q["id"]}.html"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
+        nav = f'<nav class="pn">{pn(NOTES[i-1] if i > 0 else None, ("← 이전","← Newer"), "pv")}{pn(NOTES[i+1] if i < len(NOTES)-1 else None, ("다음 →","Older →"), "nx")}</nav>'
+        intro = f'<div class="p-intro n-intro"><div>{T(n["intro"],"p","lead")}</div></div>' if n.get("intro") else ""
+        body = f"""<main><div class="wrap">
+<div class="p-head"><a class="back" href="index.html">← {T(('전체 노트','All notes'))}</a>
+<h1>{T(n['title'])}</h1>{T(n['sub'],'p','sub')}
+<div class="p-meta"><span>{T(n['date'])}</span></div></div>
+{hero}{intro}
+{''.join(steps)}
+{nav}
+</div></main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
+        title = f"{n['title'][0]} · {n['title'][1]} — 정예찬 Ye-Chan Jeoung"
+        page = head(title, (n.get("intro") or n["sub"])[1][:200], "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "img/a15.webp"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
+        open(f"{OUT}/notes/{n['id']}.html", "w").write(page)
+
 def main():
     os.makedirs(f"{OUT}/work", exist_ok=True); os.makedirs(f"{OUT}/assets", exist_ok=True)
-    for old in ("img", "work"):
+    for old in ("img", "work", "notes"):
         shutil.rmtree(f"{OUT}/{old}", ignore_errors=True)
     os.makedirs(f"{OUT}/work", exist_ok=True)
     css = open(os.path.join(HERE, "site.css")).read() + open(os.path.join(HERE, "site2.css")).read()
@@ -257,6 +307,7 @@ def main():
         shutil.copyfile(os.path.join(HERE, "assets", a), f"{OUT}/assets/{b}")
     build_home()
     for i, p in enumerate(ORDER): build_project(i, p)
+    build_notes()
     open(f"{OUT}/.nojekyll", "w").write("")
     print("built", len(ORDER), "projects,", len(SIZES), "images")
 

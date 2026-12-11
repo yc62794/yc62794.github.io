@@ -163,3 +163,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 
 .gal.five{grid-template-columns:repeat(5,1fr)}
 @media(max-width:700px){.gal.five{grid-template-columns:repeat(2,1fr)}}
+.part{padding:clamp(40px,5vw,72px) 0 18px;border-top:1px solid var(--line)}
+.part h3{font-size:clamp(15px,1.3vw,18px);font-weight:600;color:var(--mute);letter-spacing:.02em;margin:0}
+.part+.step{border-top:0;padding-top:8px}
+.p-head .authors{color:#cfcfcb;font-size:clamp(15px,1.3vw,18px);margin:10px 0 0}

@@ -218,7 +218,8 @@ def render_steps(sections):
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
-        steps.append(f"""<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
+        part = f'<div class="part">{T(s["part"],"h3")}</div>' if s.get("part") else ""
+        steps.append(f"""{part}<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")
     return steps
 
@@ -285,7 +286,7 @@ def build_notes():
         intro = f'<div class="p-intro n-intro"><div>{T(n["intro"],"p","lead")}</div></div>' if n.get("intro") else ""
         body = f"""<main><div class="wrap">
 <div class="p-head"><a class="back" href="index.html">← {T(('전체 노트','All notes'))}</a>
-<h1>{T(n['title'])}</h1>{T(n['sub'],'p','sub')}
+<h1>{T(n['title'])}</h1>{T(n['sub'],'p','sub')}{T(n['authors'],'p','authors') if n.get('authors') else ''}
 <div class="p-meta"><span>{T(n['date'])}</span></div></div>
 {hero}{intro}
 {''.join(steps)}

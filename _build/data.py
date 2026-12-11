@@ -1599,7 +1599,7 @@ dict(id="nerf-blaster", sort="2018-02", date=L("2018.01 – 02 · 3D 컴포지�
              "Design a Nerf blaster from an existing product line (Nerf Rival) that can be used with one hand. The idea, a sniper rifle, was chosen as a group; the sketches, sketch models, 3D modeling and renders here are all my own work. The others in the group made the marketing material and the final physical model. After I posted it on Instagram, a YouTuber featured the project on his channel, showing how I modeled it in 3D."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot 7, Photoshop", "Fusion 360, KeyShot 7, Photoshop")),
            (M_MFG, L("스케치 모델", "Sketch models")),
-           (M_CONTRIB, L("그룹 — 아이디어 / 100% — 스케치, 스케치 모델, 3D 모델링, 렌더링", "Group — ideation / 100% — sketches, sketch models, 3D modeling, rendering"))],
+           (M_CONTRIB, L("그룹 과제 — 아이디어, 마케팅 자료, 최종 실물 모형\n100% — 스케치, 스케치 모델, 3D 모델링, 렌더링", "Group project — ideation, marketing material, final physical model\n100% — sketches, sketch models, 3D modeling, rendering"))],
      sections=[
         dict(h=L("아이디어 스케치", "Ideation sketches"),
              body=L("저격총은 두 손으로 쓰는 물건이라, 한 손 조건을 맞추기 위해 저격총 아래에 한 손으로 쏘는 완전 자동 블래스터를 더했습니다.", "A sniper rifle is a two-handed thing, so to meet the one-hand requirement I added a fully automatic blaster under the sniper that you fire with one hand."),

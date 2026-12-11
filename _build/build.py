@@ -283,6 +283,10 @@ def build_notes():
             if not q: return ""
             return f'<a class="{cls}" href="{q["id"]}.html"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
         nav = f'<nav class="pn">{pn(NOTES[i-1] if i > 0 else None, ("← 이전","← Previous"), "pv")}{pn(NOTES[i+1] if i < len(NOTES)-1 else None, ("다음 →","Next →"), "nx")}</nav>'
+        cited = ""
+        if n.get("cited"):
+            lis = "".join(f"<li>{e(c)}</li>" for c in n["cited"])
+            cited = f'<details class="cited"><summary>{T(("참고 문헌", "Works cited"))} ({len(n["cited"])})</summary><ul>{lis}</ul></details>'
         intro = f'<div class="p-intro n-intro"><div>{T(n["intro"],"p","lead")}</div></div>' if n.get("intro") else ""
         body = f"""<main><div class="wrap">
 <div class="p-head"><a class="back" href="index.html">← {T(('전체 노트','All notes'))}</a>
@@ -290,7 +294,7 @@ def build_notes():
 <div class="p-meta"><span>{T(n['date'])}</span></div></div>
 {hero}{intro}
 {''.join(steps)}
-{T(NOTE_CREDIT,'p','credit')}
+{cited}{T(NOTE_CREDIT,'p','credit')}
 {nav}
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""

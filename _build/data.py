@@ -655,7 +655,7 @@ dict(id="hyangmong", sort="2024-10", date=L("2024.08 – 10", "Aug – Oct 2024"
 # ───────────────────────── speakers
 dict(id="naeil-folding-helmet", sort="2024-10", date=L("2024.10", "Oct 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="nh/cover",
-     title=L("내일 IoT 접이식 헬멧", "Naeil IoT Folding Helmet"),
+     title=L("내일 — IoT 접이식 헬멧", "Naeil — IoT Folding Helmet"),
      sub=L("하나의 접이 구조, 세 가지 헬멧", "One fold, three helmets"),
      intro=L("전동킥보드 같은 개인형 이동수단(PM) 이용자를 위한 IoT 접이식 헬멧으로, 내일코퍼레이션과 2024 디자인-온라인제조 플랫폼 사업으로 진행했습니다. 클라이언트의 파일에는 기본적인 헬멧 형태와 그들의 접이 구조가 들어 있었고, 이를 바탕으로 산업안전용, 스포츠용, 오토바이용 세 가지 버전을 만들었습니다. 위쪽 쉘이 힌지로 30도쯤 열린 뒤 회전해서, 둥근 윗부분이 아래쪽 부분의 공간 안으로 들어가는 방식으로 접힙니다. 윗면의 슬롯은 센서와 카메라가 들어갈 자리입니다. 클라이언트와 회사로부터 충분한 정보를 받지 못해 렌더링에서는 비워 두었고, 열려 있는 그대로 통풍구 역할도 합니다.",
              "An IoT folding helmet for riders of e-scooters and other personal mobility, for 내일코퍼레이션 (Naeil Corporation) under the 2024 디자인-온라인제조 플랫폼 (a government design and online manufacturing program). The client’s file had a basic helmet shape with their folding mechanism inside; from it, I made three versions: industrial safety, sports and motorcycle. To fold it, the top shell opens on a hinge, about 30°, then rotates so its dome tucks into the space of the lower part. The slot on top is where the sensors and camera would go. I didn’t have enough details from the client or Selsen to fill it in, so I left it open in the renders, where it also works as a vent."),
@@ -678,7 +678,7 @@ dict(id="naeil-folding-helmet", sort="2024-10", date=L("2024.10", "Oct 2024"), c
 
 dict(id="popshot-snowboard", sort="2024-10", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="sample",
      org=L("셀센코리아", "Selsen Korea"), cover="ps/cover",
-     title=L("팝샷 바인딩 없는 스노우보드", "PopShot Binding-Free Snowboard"),
+     title=L("팝샷 — 바인딩 없는 스노우보드", "PopShot — Binding-Free Snowboard"),
      sub=L("폼과 플라스틱, 두 가지 보드", "Two boards: foam and plastic"),
      intro=L("팝샷은 바인딩 없이 타는 스노우보드 데크의 특허를 가진 회사입니다. 부츠 바닥이 데크 윗면의 패드에 붙어 고정되고, 보드 아래쪽은 초보자도 쉽게 방향을 바꾸고 멈출 수 있는 형태입니다. 크기와 전체적인 형태는 클라이언트의 디자인을 바탕으로 했지만, 형태는 모두 제가 다시 만들었습니다. 스노우보드를 잘 몰라서 주변에 물어보며 진행했고, 수석 엔지니어에게도 조언을 받았습니다. 클라이언트는 고밀도 폼 보드와 플라스틱 보드, 두 가지를 원했습니다. 2024 디자인-온라인제조 플랫폼 사업으로 진행했고, 폼 보드는 목업 샘플까지 만들었습니다.",
              "PopShot holds patents for a snowboard deck you ride without bindings. Your boot soles lock onto pads on top of the deck, and the base is shaped so beginners can turn and stop easily. The size and overall shape are based on the client’s design, but I redid the whole shape. I didn’t know much about snowboards, so I asked people around me, and the senior engineer gave me input too. The client wanted two types: one in thick, dense foam and one in plastic. This was under the 2024 디자인-온라인제조 플랫폼 (a government design and online manufacturing program), and we made a mockup sample of the foam board."),
@@ -702,7 +702,7 @@ dict(id="popshot-snowboard", sort="2024-10", date=L("2024.08–10", "Aug–Oct 2
 
 dict(id="sonicdutch", sort="2024-09", date=L("2024.09", "Sep 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="sd/cover",
-     title=L("소닉더치 초음파 커피메이커", "SonicDutch Ultrasonic Coffee Maker"),
+     title=L("소닉더치 — 초음파 커피메이커", "SonicDutch — Ultrasonic Coffee Maker"),
      sub=L("더 빠른 콜드브루", "Faster cold brew"),
      intro=L("콜드브루는 보통 12–24시간 우려내야 하는데, 소닉더치는 초음파로 이 추출을 빠르게 합니다. 클라이언트가 초음파 장치의 CAD 파일을 주었고, 이 장치는 커피 서버가 올라가는 받침 안에 숨어 있습니다. 나머지는 사실상 정수기로, 온수와 상온수를 내립니다. 여기 있는 두 디자인은 모두 제 작업입니다. 2024 디자인-온라인제조 플랫폼 사업으로 진행한 제안입니다.",
              "Cold brew usually steeps for 12 to 24 hours; SonicDutch uses ultrasound to speed up the extraction. The client gave us a CAD file of their ultrasonic unit, which is hidden in the platform the carafe sits on. The rest is essentially a water dispenser, for hot and room-temperature water. Both designs here are mine. It was a proposal under the 2024 디자인-온라인제조 플랫폼 (a government design and online manufacturing program)."),
@@ -725,7 +725,7 @@ dict(id="sonicdutch", sort="2024-09", date=L("2024.09", "Sep 2024"), cat="produc
 
 dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oct 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="arm/cover",
-     title=L("슬라이드 무빙 모니터암 포지션", "POSITION Sliding Monitor Arm"),
+     title=L("포지션 — 슬라이드 무빙 모니터암", "POSITION — Sliding Monitor Arm"),
      sub=L("쓰지 않을 때는 책상 아래로", "Down under the desk when you’re not using it"),
      intro=L("드림에듀팝의 아이디어는 모니터를 책상 뒤로, 아래로 내려주는 장치였습니다. 일할 때는 모니터를 올리고, 쉴 때는 내려서 책상을 넓게 쓰고 앞이 트이게 하는 것입니다. 클라이언트가 가져온 것은 이 아이디어뿐이었고, 형태, 클램프, 컬럼, 모터 배치, 리니어 액추에이터 선정까지 모두 제가 했습니다. ‘포지션’은 클라이언트가 사용하라고 한 브랜드명입니다.",
              "드림에듀팝 (Dream Edupop) came to us with an idea: a device that takes the monitor behind and under the desk. Up when you’re working; down when you’re not, so you get the desk back and a clear view. The idea was all the client brought. I did everything else: the form, the clamp, the column and the motor layout, and I picked the linear actuator too. POSITION was the client’s branding."),
@@ -760,7 +760,7 @@ dict(id="position-monitor-arm", sort="2024-09", date=L("2024.08–10", "Aug–Oc
 
 dict(id="gmc-wasteo", sort="2024-08", date=L("2024.08", "Aug 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="gw/cover",
-     title=L("GMC WasteO PET 수거함", "GMC WasteO PET Collection Box"),
+     title=L("GMC WasteO — PET 수거함", "GMC WasteO — PET Collection Box"),
      sub=L("두 가지 투입구", "Two ways in"),
      intro=L("GMC의 WasteO를 위한 PET병 수거함으로, 2024년 디자인애로해결지원사업으로 제안했습니다. GMC는 병 종류를 분류하는 자체 기술을 가지고 있었고, 디자인은 그들의 요구사항에 맞췄습니다. 셀센이 클라이언트에게 판금으로 제작하겠다고 했기 때문에, 디자인도 판금 제작에 맞춘 형태가 되었습니다. 이동할 수 있도록 바퀴는 달되, 밀고 다니는 손잡이는 넣지 말라는 요청이었습니다. 초록색 측면 패널이 크고 둥근 아치를 그리며 윗면까지 이어집니다. 그래픽은 GMC의 브랜드 웹페이지에서 가져왔고, 렌더링은 모두 제 작업입니다.",
              "A PET bottle collection box for GMC’s WasteO, proposed under the 2024 디자인애로해결지원사업 (a government program that supports companies with design problems). GMC has its own technology for sorting bottle types; we designed around their requirements. Selsen had told the client it would be made in sheet metal, so the designs are shaped by that. They wanted wheels so it could be moved, but specifically asked for no handles for pushing it around. The green side panels curve up over the top in a big, rounded arc. The graphics come from GMC’s brand webpage; the renders are all mine."),
@@ -788,7 +788,7 @@ dict(id="gmc-wasteo", sort="2024-08", date=L("2024.08", "Aug 2024"), cat="produc
 
 dict(id="induras", sort="2024-08", date=L("2024.07–08", "Jul–Aug 2024"), cat="product", status="proposal",
      org=L("셀센코리아", "Selsen Korea"), cover="ind/cover",
-     title=L("인더라스 차량용 자동 안전삼각대", "INDURAS Automatic Safety Triangle"),
+     title=L("인더라스 — 차량용 자동 안전삼각대", "INDURAS — Automatic Safety Triangle"),
      sub=L("실제로 작동하게", "Making it work"),
      intro=L("인더라스는 차량용 자동 안전삼각대를 만드는 회사입니다. 트렁크 내부 벽면에 장착되어 2초 안에 전개되고, KS 규격 삼각대보다 4배 크게 펼쳐집니다. 클라이언트는 특허와 시험용 제품을 가지고 있었고, 셀센의 일은 양산용 제품의 디자인이었습니다. 디자인 외에도 실제로 작동하게 하기 위한 구조 아이디어를 직접 내야 했습니다. 전선을 숨기는 구조, 모터까지 넣었을 때 레일의 폭, 전개할 때 삼각대가 걸리지 않게 하는 방법입니다. 여기 있는 렌더링과 구조 설명은 모두 제 작업입니다.",
              "INDURAS makes an automatic safety triangle for cars. Mounted on an inside wall of the trunk, it deploys in under two seconds and opens to four times the size of a standard KS triangle. The client held the patents and had a working test version; Selsen’s job was to design the version for mass production. Besides the design, I had to come up with real engineering ideas to make it work: how to hide the wiring, how wide the rail would have to be with the motor inside, and how to stop the triangle catching as it deploys. The renders and structure explanations here are all mine."),
@@ -924,7 +924,7 @@ dict(id="id-card-holder", sort="2024-04", date=L("2024.04", "Apr 2024"), cat="pr
 
 dict(id="duraas", sort="2024-05", date=L("2024.05", "May 2024"), cat="product", status="delivered",
      org=L("셀센코리아", "Selsen Korea"), cover="dur/cover",
-     title=L("듀라스 3D 광고 애니메이션", "DURAAS 3D Ad Animation"),
+     title=L("듀라스 — 3D 광고 애니메이션", "DURAAS — 3D Ad Animation"),
      sub=L("헬멧 장착형 보조배터리", "For a helmet-mounted power bank"),
      intro=L("듀라스는 (주)셀코의 헬멧 장착형 보조배터리 브랜드로, 제품 디자인은 셀코가 했습니다. 셀센은 2024 3D콘텐츠제작지원 사업으로 1세대 제품의 3D 홍보 영상을 만들었습니다. 키샷 애니메이션과 렌더링은 모두 제가 했고, 음악도 제가 골랐습니다. 최종 편집과 자막은 그래픽 디자이너가 했습니다. 1세대 제품 당시 듀라스의 유튜브 채널에 올라가 있던 영상입니다.",
              "DURAAS is a helmet-mounted power bank brand from 셀코 (CELKOR), who designed the product. Selsen made a 3D promotional video for the first generation under the 2024 3D콘텐츠제작지원 (a government program supporting 3D content production). I did all the KeyShot animation and rendering, and picked the music; the graphic designer did the final edit and the text. It was on the DURAAS YouTube channel for the first-generation product."),
@@ -951,7 +951,7 @@ dict(id="duraas", sort="2024-05", date=L("2024.05", "May 2024"), cat="product", 
 
 dict(id="blitzwatt", sort="2024-03", date=L("2023.08 – 2024.03", "Aug 2023 – Mar 2024"), cat="product", status="inhouse",
      org=L("셀센코리아", "Selsen Korea"), cover="bw/cover",
-     title=L("블리츠와트와 셀센 자체 제품", "BLITZWATT and Selsen’s Own Products"),
+     title=L("셀센코리아 — 블리츠와트와 자체 제품", "Selsen Korea — BLITZWATT and In-House Products"),
      sub=L("네이밍, 렌더링, 카탈로그, 매대", "Naming, renders, catalog and retail displays"),
      intro=L("셀센은 자체 차량용 액세서리도 판매했고, 무선충전기는 ‘daniel’이라는 이름으로 팔고 있었습니다. 새로 만들어 판매할 무선충전기 제품군을 리브랜딩하자고 제안했고, 대표가 동의해 새 브랜드 이름 BLITZWATT를 지었습니다. 그 밖에도 기존 제품을 모델링해 상세페이지용으로 렌더링하고, 카탈로그 레이아웃, 일본 유통 제안용 매대 렌더링과 도면을 작업했습니다.",
              "Selsen also sold its own car accessories, and its wireless chargers were sold as “daniel”. For the new wireless chargers Selsen was about to make and sell, I suggested a rebrand. Selsen’s boss agreed, and I named the new brand BLITZWATT. I also modeled their existing products and rendered them for the product pages, laid out the catalog, and worked on retail displays for a pitch to Japanese retail."),
@@ -1163,7 +1163,7 @@ dict(id="dodecahedron", sort="2022-04", date=L("2022.04 – 05", "Apr – May 20
 
 dict(id="natural-dental-arts", sort="2020-06", date=L("2019.07 – 2020.06", "Jul 2019 – Jun 2020"), cat="dental", status="delivered",
      org=L("Natural Dental Arts", "Natural Dental Arts"), cover="nda/cover",
-     title=L("치과 CAD/CAM — 크라운과 브릿지", "Dental CAD/CAM: Crowns and Bridges"),
+     title=L("치과 CAD/CAM — 크라운과 브릿지", "Dental CAD/CAM — Crowns and Bridges"),
      sub=L("미국 치과기공소에서 스캔부터 지르코니아 밀링까지", "From scan to milled zirconia at a dental lab in Ohio"),
      intro=L("미국 오하이오주 신시내티의 작은 가족 운영 치과기공소 Natural Dental Arts에서 CAD/CAM 테크니션으로 일했습니다. 기공소 대표인 마스터 기공사가 인상을 받아 석고 모델을 만들고, 크라운을 해부학적으로 맞게 디자인했습니다. 저는 그 사이의 디지털 작업을 맡았습니다. 모델 스캔과 셋업, 네스팅과 밀링, 서포트 제거와 스테인, 그리고 마지막 세척과 포장까지 했고, 때로는 직접 배송도 했습니다. 마스터 기공사에게 크라운 디자인도 일부 배웠지만, 디자인은 대부분 그가 했습니다.",
              "I worked as a CAD/CAM technician at Natural Dental Arts, a small family-owned dental lab in Cincinnati, Ohio. The owner, a master dental technician, took the impressions, poured the gypsum models and did the crown design, making each one anatomically correct. I handled the digital work around that: scanning and setting up the models, nesting and milling, cutting off supports and staining, then the final cleaning and packing. Sometimes I made the deliveries too. He taught me to design some crowns, but most of the design was his."),
@@ -1510,7 +1510,7 @@ dict(id="wall-body-sanitizer", sort="2021-06b", date=L("2021.06", "Jun 2021"), c
      ]),
 dict(id="smartphone", sort="school-1", date=L("졸업 작품", "Capstone"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="b13",
-     title=L("스마트폰 — 분해를 위한 디자인", "Smartphone: Designed for Disassembly"),
+     title=L("스마트폰 — 분해를 위한 디자인", "Smartphone — Designed for Disassembly"),
      sub=L("고쳐 쓸 수 있는 프리미엄 스마트폰", "A premium phone you can repair"),
      intro=L("오래 쓰는 만큼 고급스럽고, 쉽게 정비하고 수리할 수 있는 스마트폰을 디자인하는 졸업 작품입니다. 당시 잘 알려진 플래그십 스마트폰은 모두 접착제로 조립되어 있었습니다.",
              "Capstone project: design a smartphone that is easily maintainable and repairable but still elegant and premium, since it should last longer. The best-known flagship phones of the time were all held together with adhesives."),

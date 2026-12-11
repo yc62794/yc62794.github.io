@@ -244,7 +244,7 @@ def render_steps(sections):
 # ---------- project pages
 def build_project(i, p):
     w, h, tw, th = img(p["cover"])
-    rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in
+    rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v).replace(chr(10), '<br>')}</dd></div>" for k, v in
                    [(("연도", "Year"), p["date"]), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
     link = ""
     if p.get("link"):

@@ -1669,7 +1669,7 @@ dict(id="wireless-earphone", sort="2017-12", date=L("2017.10 – 12", "Oct – D
              "“Make a headphone and case for a brand that does not make headphones.” My group’s brand was Outdoor Voices, a company that makes “technical apparel for recreation.” Their customers are in their 20s and 30s, live in cities and suburbs, and are active but not extreme. The question was how to make headphones for people who like to listen to music while being active, or while relaxing. It was a group project, but everything here is my own work unless noted."),
      meta=[(M_TOOLS, L("Inventor, Fusion 360, KeyShot 7, Photoshop", "Inventor, Fusion 360, KeyShot 7, Photoshop")),
            (M_MFG, L("프로토타입", "Prototypes")),
-           (M_CONTRIB, L("그룹 과제 / 100% — 스케치, 디지털 스케치, 3D 모델링, 렌더링", "Group project / 100% — sketches, digital sketches, 3D modeling, rendering"))],
+           (M_CONTRIB, L("그룹 과제 — 아이디어, 프로토타입, CMF\n100% — 스케치, 디지털 스케치, 3D 모델링, 렌더링", "Group project — ideation, prototypes, CMF\n100% — sketches, digital sketches, 3D modeling, rendering"))],
      sections=[
         dict(h=L("빠지지 않는 이어폰", "Earphones that stay in"),
              body=L("그룹으로 활동적인 사람에게는 선이 없는 것이 가장 좋다고 정했고, 완전 무선 이어폰을 조사했습니다. 그러면서 새로운 문제를 발견했습니다. 운동하다 보면 이어폰이 빠지기 쉽습니다. 작은 이어폰은 귀에 고정할 장치가 없고, 귀 안쪽 걸이는 귀 모양에 따라 맞지 않을 수 있고, 귀 바깥 걸이는 이어폰을 필요 이상으로 크게 만듭니다.\n그래서 Outdoor Voices 레깅스 같은 신축성 있는 원단으로 이어폰과 귀를 함께 감싸는 고리(Loop)를 생각했습니다. 활동할 때는 귀에 걸고, 아닐 때는 이어폰에 감아 둡니다.",

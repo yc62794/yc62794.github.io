@@ -1556,12 +1556,12 @@ dict(id="smartphone", sort="school-1", date=L("2018.11 – 2019.04 · 졸업 작
              imgs=["sp/f-117", "sp/f-112", "sp/f-113", "sp/f-114", "sp/f-111", "sp/f-115", "sp/f-116", "sp/f-118"], wide=True),
      ]),
 
-dict(id="wooden-e-bike", sort="school-2", date=L("2018 봄 · 서피스 디벨롭먼트 2", "Spring 2018 · Surface Development 2"), cat="school", status="school",
+dict(id="wooden-e-bike", sort="school-2", date=L("2018.03 – 04 · 서피스 디벨롭먼트 2", "Mar – Apr 2018 · Surface Development 2"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="eb/f-wall2",
      title=L("나무 전기자전거", "Wooden E-Bike"),
      sub=L("새 프레임과 그에 맞는 배터리", "A new frame, and a battery to fit it"),
-     intro=L("먼저 지금 쓰는 배터리를 그대로 쓰는 조건으로 나무 전기자전거의 새 프레임을 디자인하고, 그다음 새 프레임에 더 잘 맞는 배터리를 디자인하는 과제였습니다. 기준이 된 것은 이미 판매되고 있던 나무 전기자전거와, 다운튜브에 붙는 사각 배터리였습니다.",
-             "The brief: design a new frame for a wooden e-bike, first within the limits of the battery it already used, then design a battery that fits the new frame better. The starting point was an existing wooden e-bike with a boxy battery mounted on its down tube."),
+     intro=L("나무 자전거를 직접 만드는 공대 교수님이 산업디자인 학생들에게 디자인을 맡긴 과제였습니다. 교수님의 나무 전기자전거를 바탕으로, 먼저 다운튜브에 붙는 기존 사각 배터리를 그대로 쓰는 조건에서 새 프레임을 디자인하고, 그다음 새 프레임에 더 잘 맞는 배터리를 디자인했습니다. 우리 수업의 디자인이 최종으로 채택되지는 않았습니다.",
+             "An engineering professor at Cedarville who builds wooden bikes wanted industrial design students to design his next wooden e-bike. Starting from his current bike, we first designed a new frame around the boxy battery it already used on the down tube, then designed a battery that fits the new frame better. In the end, our class’s designs weren’t the ones picked."),
      meta=[(M_TOOLS, L("Illustrator, Photoshop, Inventor, Fusion 360", "Illustrator, Photoshop, Inventor, Fusion 360")),
            (M_CONTRIB, L("프레임과 배터리 — 개인 과제", "Frame and battery — solo project"))],
      sections=[

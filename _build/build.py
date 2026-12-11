@@ -207,6 +207,14 @@ def render_steps(sections):
                     sw, sh, tw, th = dims[j]
                     cells.append(f'<a class="{"tl" if j == len(keys) - 1 else ""}" href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></a>')
                 media += f'<div class="gal lt">{"".join(cells)}</div>'
+            elif s.get("layout") == "col":
+                cells = []
+                caps = s.get("caps") or [None] * len(keys)
+                for j, k in enumerate(keys):
+                    sw, sh, tw, th = dims[j]
+                    cap = f'<figcaption>{T(caps[j])}</figcaption>' if caps[j] else ""
+                    cells.append(f'<figure><a href="../img/{k}.webp" data-lb><img src="../img/{k}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a>{cap}</figure>')
+                media += f'<div class="gal col">{"".join(cells)}</div>'
             elif s.get("layout") == "rows":
                 cells = []
                 for j, k in enumerate(keys):
@@ -257,19 +265,33 @@ def build_project(i, p):
 
 # ---------- notes
 def build_notes():
+    global NOTES
+    _o = {"upd": 0, "hid": 1}
+    NOTES = sorted(NOTES, key=lambda n: _o.get(n.get("series", "upd"), 9))
     os.makedirs(f"{OUT}/notes", exist_ok=True)
     cards = []
+    SERIES = [
+        ("upd", ("Universal Principles of Design", "Universal Principles of Design"),
+         ("시더빌 대학교에서 매주 했던 과제입니다(2017–2018). 『Universal Principles of Design』의 원칙 하나를 정리하고, 제가 고른 예시로 설명했습니다.",
+          "A weekly assignment at Cedarville University (2017–2018): one principle from Universal Principles of Design, summarized and explained with examples I picked.")),
+        ("hid", ("디자인의 역사와 영향", "History and Influences of Design"),
+         ("시더빌 대학교 ‘디자인의 역사와 영향’ 수업에서 쓴 리포트입니다(2014).",
+          "Papers from History and Influences of Design at Cedarville University (2014).")),
+    ]
+    groups = {k: [] for k, _, _ in SERIES}
     for n in NOTES:
+        cards = groups[n.get("series", "upd")]
         im_ = ""
         if n.get("cover"):
             w, h, tw, th = img(n["cover"])
             im_ = f'<div class="im"><img src="../img/t/{n["cover"]}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>'
         cards.append(f'<a class="note" href="{n["id"]}.html">{im_}<div class="nt"><small>{T(n["date"])}</small><b>{T(n["title"])}</b>{T(n["sub"],"span","ns")}</div></a>')
+    secs = "".join(f'<section class="nser"><h2>{T(t)}</h2>{T(d,"p","n-lead")}<div class="notes">{"".join(groups[k])}</div></section>' for k, t, d in SERIES if groups[k])
     empty = f'<p class="lead">{T(("준비 중입니다.","Coming soon."))}</p>' if not NOTES else ""
     body = f"""<main><div class="wrap">
 <div class="p-head"><h1>{T(("노트","Notes"))}</h1>{T(("디자인 원칙, 작업 과정, 만들면서 배운 것들.","Design principles, process, and things I learned making things."),'p','sub')}
-{T(("대부분 시더빌 대학교 수업에서 나온 글입니다. 브라운과 애플을 비교한 2014년 그룹 리포트, 그리고 『Universal Principles of Design』의 원칙 하나를 정리하고 제가 고른 예시로 설명한 주간 과제(2017–2018)입니다.","Most of these come from my classes at Cedarville University: a 2014 group paper comparing Braun and Apple, and a weekly assignment (2017–2018) where I summarized one principle from Universal Principles of Design and explained it with examples I picked."),'p','lead n-lead')}</div>
-{empty}<div class="notes">{''.join(cards)}</div>
+</div>
+{empty}{secs}
 </div></main>"""
     page = head("노트 · Notes — 정예찬 Ye-Chan Jeoung", "Notes by Ye-Chan Jeoung, industrial designer: design principles, process, and making.", "../", BASE_URL + "img/a15.webp", BASE_URL + "notes/") + bar("../", "notes") + body + foot("../")
     open(f"{OUT}/notes/index.html", "w").write(page)

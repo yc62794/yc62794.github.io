@@ -215,3 +215,11 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .cited summary:hover{color:#cfcfcb}
 .cited ul{list-style:none;margin:16px 0 0;padding:0;max-width:80ch}
 .cited li{font-size:13.5px;color:#a9a9a4;line-height:1.55;margin:0 0 8px;padding-left:2em;text-indent:-2em}
+.gal.col{display:flex;flex-direction:column;gap:14px}
+.gal.col figure{margin:0;display:flex;align-items:center;gap:22px}
+.gal.col figure a{flex:none;width:min(240px,45%);border-radius:10px;overflow:hidden}
+.gal.col figure img{width:100%;height:auto;display:block}
+.gal.col figcaption{color:#cfcfcb;font-size:15px;line-height:1.45}
+.nser{margin:clamp(36px,5vw,64px) 0 0}
+.nser h2{font-size:clamp(22px,2.2vw,30px);font-weight:700;margin:0 0 8px}
+.nser .n-lead{color:var(--mute);margin:0 0 22px;max-width:70ch}

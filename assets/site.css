@@ -223,3 +223,5 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .nser{margin:clamp(36px,5vw,64px) 0 0}
 .nser h2{font-size:clamp(22px,2.2vw,30px);font-weight:700;margin:0 0 8px}
 .nser .n-lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.gal.wide a{aspect-ratio:16/9}
+.gal.wide a.big{aspect-ratio:16/9}

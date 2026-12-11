@@ -1669,7 +1669,7 @@ dict(id="wireless-earphone", sort="2017-12", date=L("2017.10 – 12", "Oct – D
              "“Make a headphone and case for a brand that does not make headphones.” My group’s brand was Outdoor Voices, a company that makes “technical apparel for recreation.” Their customers are in their 20s and 30s, live in cities and suburbs, and are active but not extreme. The question was how to make headphones for people who like to listen to music while being active, or while relaxing. It was a group project, but everything here is my own work unless noted."),
      meta=[(M_TOOLS, L("Inventor, Fusion 360, KeyShot 7, Photoshop", "Inventor, Fusion 360, KeyShot 7, Photoshop")),
            (M_MFG, L("프로토타입", "Prototypes")),
-           (M_CONTRIB, L("그룹 과제 — 표시한 것 외에는 제 작업", "Group project — my own work unless noted"))],
+           (M_CONTRIB, L("그룹 과제 / 100% — 스케치, 디지털 스케치, 3D 모델링, 렌더링", "Group project / 100% — sketches, digital sketches, 3D modeling, rendering"))],
      sections=[
         dict(h=L("빠지지 않는 이어폰", "Earphones that stay in"),
              body=L("그룹으로 활동적인 사람에게는 선이 없는 것이 가장 좋다고 정했고, 완전 무선 이어폰을 조사했습니다. 그러면서 새로운 문제를 발견했습니다. 운동하다 보면 이어폰이 빠지기 쉽습니다. 작은 이어폰은 귀에 고정할 장치가 없고, 귀 안쪽 걸이는 귀 모양에 따라 맞지 않을 수 있고, 귀 바깥 걸이는 이어폰을 필요 이상으로 크게 만듭니다.\n그래서 Outdoor Voices 레깅스 같은 신축성 있는 원단으로 이어폰과 귀를 함께 감싸는 고리(Loop)를 생각했습니다. 활동할 때는 귀에 걸고, 아닐 때는 이어폰에 감아 둡니다.",
@@ -1689,7 +1689,7 @@ dict(id="wireless-earphone", sort="2017-12", date=L("2017.10 – 12", "Oct – D
              imgs=["ep/case-a", "ep/case-c", "ep/case-b", "ep/e-0", "ep/e-1", "ep/e-4", "ep/e-5", "ep/e-6"], wide=True),
         dict(h=L("안쪽 구조", "Inside"),
              body=L("위쪽 몸체, PCB(블루투스 5.0 모듈, 안테나 모듈 등), 배터리, 10mm 드라이버, 아래쪽 몸체, 이어팁 순서로 쌓입니다. 고리는 떼어서 세탁기에 빨 수 있습니다.", "From the top: the top half of the body; the PCB with a Bluetooth 5.0 module, antenna module and so on; the battery; a 10mm driver; the bottom half of the body; and the ear tip. The loop comes off and is machine washable."),
-             imgs=["ep/ex-a", "ep/ex-b"], wide=True),
+             imgs=["ep/ex-a", "ep/ex-b"]),
         dict(h=L("색상", "Colors"),
              body=L("Outdoor Voices의 색 조합에 맞춘 색상입니다. 애시 & 도브, 투톤 버건디, 차콜 & 네이비, 데저트 & 오트밀, 헌터 & 그린 올리브, 메리골드 & 블루그래스, 플럼 & 오키드. 두 번째 이미지는 KeyShot 7로 렌더링한 버전으로, 이어폰 몸체는 흰색이고 고리 색상(애시, 모브, 발틱, 휘트)과 재질은 팀원이 골랐습니다.",
                     "Colors matched to Outdoor Voices’ color pairings: Ash & Dove, Two-Tone Burgundy, Charcoal & Navy, Desert & Oatmeal, Hunter & Green Olive, Marigold & Bluegrass, and Plum & Orchid. The second image is a KeyShot 7 version with a white body, where the loop colors (Ash, Mauve, Baltic and Wheat) and materials were chosen by a teammate."),

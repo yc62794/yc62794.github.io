@@ -225,3 +225,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .nser .n-lead{color:var(--mute);margin:0 0 22px;max-width:70ch}
 .gal.wide a{aspect-ratio:16/9}
 .gal.wide a.big{aspect-ratio:16/9}
+.step p.ph{color:#f2f2ee;font-weight:600;margin:22px 0 4px}
+.step p.pm{color:var(--mute);font-size:14px;margin:4px 0 0}
+.step.flow .txt{position:static}
+.gal.col figcaption.num{font-variant-numeric:tabular-nums}

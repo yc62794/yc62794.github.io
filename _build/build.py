@@ -29,7 +29,11 @@ def T(pair, tag="span", cls=""):
 def paras(pair):
     out = []
     for lang, txt in zip(("ko", "en"), pair):
-        ps = "".join(f"<p>{e(x)}</p>" for x in txt.split("\n") if x.strip())
+        def _p(x):
+            if x.startswith("## "): return f'<p class="ph">{e(x[3:])}</p>'
+            if x.startswith("@ "): return f'<p class="pm">{e(x[2:])}</p>'
+            return f"<p>{e(x)}</p>"
+        ps = "".join(_p(x) for x in txt.split("\n") if x.strip())
         out.append(f'<div class="{lang}" lang="{lang}">{ps}</div>')
     return "".join(out)
 
@@ -227,7 +231,7 @@ def render_steps(sections):
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
         part = f'<div class="part">{T(s["part"],"h3")}</div>' if s.get("part") else ""
-        steps.append(f"""{part}<section class="step"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
+        steps.append(f"""{part}<section class="step{' flow' if s.get('flow') else ''}"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")
     return steps
 

@@ -229,3 +229,11 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .step p.pm{color:var(--mute);font-size:14px;margin:4px 0 0}
 .step.flow .txt{position:static}
 .gal.col figcaption.num{font-variant-numeric:tabular-nums}
+.pairs{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pair a{display:block;width:min(220px,60%);border-radius:10px;overflow:hidden;cursor:zoom-in}
+.pair img{width:100%;height:auto;display:block}
+.pair .pt p{margin:0 0 6px;color:#cfcfcb;font-size:15.5px;max-width:52ch}
+.pair .pt p.ph{color:#f2f2ee;font-weight:600;margin:0 0 4px}
+.pair .pt p.pm{color:var(--mute);font-size:14px;margin:4px 0 0}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}

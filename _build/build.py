@@ -231,6 +231,12 @@ def render_steps(sections):
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
         part = f'<div class="part">{T(s["part"],"h3")}</div>' if s.get("part") else ""
+        if s.get("pairs"):
+            prs = []
+            for q in s["pairs"]:
+                sw, sh, tw, th = img(q["img"])
+                prs.append(f'<div class="pair"><div class="pt">{paras(q["t"])}</div><a href="../img/{q["img"]}.webp" data-lb><img src="../img/{q["img"]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>')
+            media += f'<div class="pairs">{"".join(prs)}</div>'
         steps.append(f"""{part}<section class="step{' flow' if s.get('flow') else ''}"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
 {media}</section>""")
     return steps

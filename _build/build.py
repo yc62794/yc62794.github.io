@@ -227,6 +227,12 @@ def render_steps(sections):
                 media += f'<div class="gal rows">{"".join(cells)}</div>'
             else:
                 media += f'<div class="gal{" tall" if alltall else ""}{(" " + s["layout"]) if s.get("layout") in ("three", "five") else ""}{" wide" if s.get("wide") else ""}">{"".join(cells)}</div>'
+        if s.get("imgs2"):
+            k2 = s["imgs2"]; d2 = [img(k) for k in k2]
+            at2 = all(d[1] > d[0] for d in d2)
+            c2 = [f'<a href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{d[2]}" height="{d[3]}" loading="lazy" decoding="async"></a>' for k, d in zip(k2, d2)]
+            media += f'<div class="gal three{" tall" if at2 else ""} g2">{"".join(c2)}</div>'
+            media = f'<div class="gstack">{media}</div>'
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""

@@ -237,3 +237,5 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .pair .pt p.ph{color:#f2f2ee;font-weight:600;margin:0 0 4px}
 .pair .pt p.pm{color:var(--mute);font-size:14px;margin:4px 0 0}
 @media(max-width:800px){.pair{grid-template-columns:1fr}}
+.gal.g2{margin-top:8px}
+.gstack{display:flex;flex-direction:column;align-self:start;min-width:0}

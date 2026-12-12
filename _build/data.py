@@ -2033,6 +2033,10 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
              body=L("평소에는 둥근 침대 옆 조명의 받침에 꽂혀 있다가, 정전 같은 비상시에는 뽑아서 손전등으로 쓰는 제품입니다. 세 명의 페르소나와 경쟁 제품(손전등, 침대 옆 조명, 둘을 합친 제품, 비상 조명)을 정리한 뒤 스케치했습니다. 선 스케치와 명암을 넣은 스케치입니다.\n@ 2017년 가을",
                     "A flashlight that sits docked in the stand of a round bedside lamp, and comes out to use as a flashlight in an emergency, like when the power goes out. I started with three personas and a competitive set (flashlights, bedside lamps, products that are both, and emergency lighting), then sketched it. A line sketch, and the same sketch with highlights and shadows.\n@ Fall 2017"),
              imgs=["fl/line", "fl/tone"]),
+        dict(h=L("KeyShot 실습", "KeyShot activity"),
+             body=L("처음으로 KeyShot을 써 본 수업 실습입니다. 교수님이 KeyShot에서 화면을 다루는 법, 재질을 입히는 법, 렌더링하는 법을 가르쳐 주셨고, 마지막으로 KeyShot 렌더링을 실제 사진에 Photoshop으로 합성했습니다. 주어진 형태를 백신 보관 장치(Arktek)의 단열 캡으로 상상해 렌더링하고, 분해도와 여러 색 버전도 만들었습니다.\n@ 2017년 가을",
+                    "My first time using KeyShot, in a class activity. The professor taught us how to navigate in KeyShot, apply materials and render, and then how to Photoshop a KeyShot render into a real photo. I imagined the object as the insulation cap of an Arktek vaccine storage unit, rendered it in a few colorways and as exploded views, and composited it into a photo of the real unit.\n@ Fall 2017"),
+             imgs=["ks/r1", "ks/r2", "ks/r4", "ks/teal", "ks/four", "ks/exp1", "ks/exp2", "ks/comp"]),
      ]),
 ]
 

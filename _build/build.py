@@ -231,7 +231,8 @@ def render_steps(sections):
             k2 = s["imgs2"]; d2 = [img(k) for k in k2]
             at2 = all(d[1] > d[0] for d in d2)
             c2 = [f'<a href="../img/{k}.webp" data-lb><img src="../img/t/{k}.webp" alt="" width="{d[2]}" height="{d[3]}" loading="lazy" decoding="async"></a>' for k, d in zip(k2, d2)]
-            media += f'<div class="gal three{" tall" if at2 else ""} g2">{"".join(c2)}</div>'
+            g2c = s.get("layout2") or ("three" if len(k2) == 3 else "rows")
+            media += f'<div class="gal {g2c}{" tall" if at2 and g2c == "three" else ""} g2">{"".join(c2)}</div>'
             media = f'<div class="gstack">{media}</div>'
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'

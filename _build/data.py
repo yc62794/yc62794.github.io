@@ -1759,9 +1759,9 @@ dict(id="sculpture-foundations", sort="2017-04", date=L("2017.01 – 04 · Sculp
                     "I modeled the head in clay, divided it with metal shims and covered it in plaster to make a waste mold. Then I opened the mold, dug out the clay, poured plaster in, and chipped the mold away to free the plaster head.\n@ Jan – Mar 2017"),
              imgs=["af/sc-h1", "af/sc-h2", "af/sc-h3", "af/sc-h4", "af/sc-h5", "af/sc-h6", "af/sc-h7", "af/sc-h8", "af/sc-h9", "af/sc-h10"]),
         dict(h=L("청동 — 로스트 왁스 주조", "Bronze — lost-wax casting"),
-             body=L("로스트 왁스 방식으로 청동을 주조하는 과제였습니다. 크기는 한쪽 길이 약 1피트 이내, 청동은 최대 2,500g이었고, 탕구와 배기구도 직접 계획했습니다. 원형과 틀, 왁스와 탕구, 매몰재 틀, 소성로에서의 탈랍, 주입, 그리고 다듬은 청동까지의 과정입니다.\n@ 2017년 2–4월",
-                    "A bronze cast by the lost-wax process: no larger than about a foot, up to 2,500 g of bronze, with a sprue and vent system I planned myself. From the model and mold, through the investment, burnout in the kiln and the pour, to the finished, polished bronze.\n@ Feb – Apr 2017"),
-             imgs=["af/sc-b8", "af/sc-b1", "af/sc-b2", "af/sc-b3", "af/sc-b4", "af/sc-b5", "af/sc-b6", "af/sc-b7", "af/sc-b9", "af/sc-b10"]),
+             body=L("로스트 왁스 방식으로 청동을 주조하는 과제였습니다. 크기는 한쪽 길이 약 1피트 이내, 청동은 최대 2,500g이었고, 탕구와 배기구도 직접 계획했습니다. 원형과 틀, 탕구를 단 왁스 모델, 매몰재 틀, 소성로에서의 탈랍, 주입, 그리고 다듬은 청동까지의 과정입니다.\n@ 2017년 2–4월",
+                    "A bronze cast by the lost-wax process: no larger than about a foot, up to 2,500 g of bronze, with a sprue and vent system I planned myself. From the model and mold, through the wax models with their sprues, the investment, burnout in the kiln and the pour, to the finished, polished bronze.\n@ Feb – Apr 2017"),
+             imgs=["af/sc-b8", "af/sc-b1", "af/sc-b2", "af/sc-w1", "af/sc-w2", "af/sc-b3", "af/sc-b4", "af/sc-b5", "af/sc-b6", "af/sc-b7", "af/sc-b9", "af/sc-b10"]),
      ]),
 
 dict(id="ceramics", sort="2017-05", date=L("2017.01 – 05 · Ceramics", "Jan – May 2017 · Ceramics"), cat="school", status="school",

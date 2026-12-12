@@ -1758,8 +1758,8 @@ dict(id="sculpture-foundations", sort="2017-04", date=L("2017.01 – 04 · Sculp
            (M_CONTRIB, L("100% — 개인 과제", "100% — Solo class work"))],
      sections=[
         dict(h=L("두상 — 점토에서 석고로", "Portrait head — from clay to plaster"),
-             body=L("점토로 두상을 빚은 뒤, 금속판으로 경계를 나누고 석고를 덮어 폐형을 만들었습니다. 틀을 열어 점토를 걷어 내고, 석고를 부어 굳힌 다음 틀을 깨서 석고 두상을 꺼냈습니다.\n@ 2017년 1–3월",
-                    "I modeled the head in clay, divided it with metal shims and covered it in plaster to make a waste mold. Then I opened the mold, dug out the clay, poured plaster in, and chipped the mold away to free the plaster head.\n@ Jan – Mar 2017"),
+             body=L("점토로 두상을 빚은 뒤, 금속판으로 경계를 나누고 석고를 덮어 폐형을 만들었습니다. 틀을 열어 점토를 걷어 내고, 석고를 부어 굳힌 다음 틀을 깨서 석고 두상을 꺼냈습니다. 마지막 사진들에서 석고 두상 옆에 있는 테라코타 얼굴은 이 석고 두상의 원형이었던 점토입니다. 틀에서 걷어 낸 얼굴 부분을 남겨 두었다가 구웠습니다.\n@ 2017년 1–3월",
+                    "I modeled the head in clay, divided it with metal shims and covered it in plaster to make a waste mold. Then I opened the mold, dug out the clay, poured plaster in, and chipped the mold away to free the plaster head. The terracotta face next to the plaster head in the last photos is the original clay the plaster was cast from: I kept the face section after digging it out of the mold, then fired it.\n@ Jan – Mar 2017"),
              imgs=["af/sc-h1", "af/sc-h2", "af/sc-h3", "af/sc-h4", "af/sc-h5", "af/sc-h6", "af/sc-h7", "af/sc-h8", "af/sc-h9", "af/sc-h10"]),
         dict(h=L("청동 — 로스트 왁스 주조", "Bronze — lost-wax casting"),
              body=L("로스트 왁스 방식으로 청동을 주조하는 과제였습니다. 크기는 한쪽 길이 약 1피트 이내, 청동은 최대 2,500g이었고, 탕구와 배기구도 직접 계획했습니다. 원형과 틀, 탕구를 단 왁스 모델, 매몰재 틀, 소성로에서의 탈랍, 주입, 그리고 다듬은 청동까지의 과정입니다.\n@ 2017년 2–4월",

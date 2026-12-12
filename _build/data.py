@@ -1900,7 +1900,7 @@ dict(id="smart-clock", sort="2018-08a", date=L("2018.08 · 수업 개인 과제"
              body=L("둥글고 유기적인 형태를 유지하면서, 탁상용부터 벽걸이, 세워 두는 형태까지 그려 봤습니다.", "Keeping it round and organic, I sketched tabletop, wall-mounted and standing versions."),
              imgs=["ck/sk-1", "ck/sk-2", "ck/sk-3", "ck/sk-4", "ck/sk-5", "ck/sk-6"]),
         dict(h=L("화면", "Screens"),
-             body=L("시계와 실내 온도, 날씨, 그리고 현관 카메라를 보여 주는 화면입니다.\n@ 현관 카메라 화면의 사진은 쓰임새를 보여 주려고 넣은 웹 이미지라 흐리게 처리했습니다.", "Screens for the time and indoor temperature, the weather, and the front-door camera.\n@ The camera view used a photo from the web to show the idea, so it is blurred here."),
+             body=L("시계와 실내 온도, 날씨, 그리고 현관 카메라를 보여 주는 화면입니다.", "Screens for the time and indoor temperature, the weather, and the front-door camera."),
              imgs=["ck/ui-1", "ck/ui-2", "ck/ui-3"], layout="three"),
         dict(h=L("출발점 — 벽시계", "Starting point — a wall clock"),
              body=L("처음 안은 벽에 거는 둥근 스마트 시계였습니다.", "The first version was a round smart clock that hangs on the wall."),

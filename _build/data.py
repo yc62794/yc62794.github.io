@@ -2112,7 +2112,7 @@ ABOUT = dict(
         (L("2019.07 – 2020.06", "Jul 2019 – Jun 2020"), L("Natural Dental Arts", "Natural Dental Arts"), L("CAD/CAM 테크니션 · 미국 신시내티", "CAD/CAM Technician · Cincinnati, US")),
     ],
     edu=[
-        (L("2013.08 – 2019.05", "Aug 2013 – May 2019"), L("시더빌 대학교 (미국 오하이오)", "Cedarville University (Ohio, US)"), L("Industrial & Innovative Design 학사, 부전공 Studio Art · GPA 3.8 / 4.0", "B.A. Industrial & Innovative Design, minor in Studio Art · GPA 3.8 / 4.0")),
+        (L("2013.08 – 2019.05", "Aug 2013 – May 2019"), L("시더빌 대학교 (미국 오하이오)", "Cedarville University (Ohio, US)"), L("Industrial & Innovative Design 학사, 부전공 Studio Art · GPA 3.8 / 4.0 · High Honors 졸업", "B.A. Industrial & Innovative Design, minor in Studio Art · GPA 3.8 / 4.0 · High Honors")),
         (L("2014.11 – 2016.08", "Nov 2014 – Aug 2016"), L("대한민국 육군", "ROK Army"), L("병장 만기전역 · 2015 세계군인체육대회 통역병", "Sergeant · interpreter, 2015 CISM World Military Games")),
         (L("2009.08 – 2013.06", "Aug 2009 – Jun 2013"), L("헤리티지 고등학교 (미국 버지니아 린치버그)", "Heritage High School (Lynchburg, VA, US)"), L("졸업 · 미국 고등학교는 4년제", "High school diploma")),
     ],

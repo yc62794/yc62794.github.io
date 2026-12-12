@@ -1659,7 +1659,7 @@ dict(id="speed-form", sort="2018-03a", date=L("2018.01 – 03 · 서피스 디�
              img="sf/hd-0587"),
      ]),
 
-dict(id="drawing-foundations", sort="2013-12", date=L("2013.08 – 12 · ART 1110 Drawing Foundations", "Aug – Dec 2013 · ART 1110 Drawing Foundations"), cat="school", status="school",
+dict(id="drawing-foundations", sort="2013-12", date=L("2013.08 – 12 · Drawing Foundations", "Aug – Dec 2013 · Drawing Foundations"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="af/dr-pastel",
      title=L("드로잉 기초", "Drawing Foundations"),
      sub=L("1학년 첫 학기의 드로잉 수업", "My first-semester drawing class"),
@@ -1683,7 +1683,7 @@ dict(id="drawing-foundations", sort="2013-12", date=L("2013.08 – 12 · ART 111
              imgs=["af/dr-mosaic", "af/dr-pastel", "af/dr-ref", "af/dr-wip1", "af/dr-wip2", "af/dr-wip3"]),
      ]),
 
-dict(id="two-d-design", sort="2014-04", date=L("2014.01 – 04 · ART 1230 Two-Dimensional Design", "Jan – Apr 2014 · ART 1230 Two-Dimensional Design"), cat="school", status="school",
+dict(id="two-d-design", sort="2014-04", date=L("2014.01 – 04 · Two-Dimensional Design", "Jan – Apr 2014 · Two-Dimensional Design"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="af/d2-color",
      title=L("평면 디자인", "Two-Dimensional Design"),
      sub=L("선, 형태, 색, 그리고 변형", "Line, shape, color and transformation"),
@@ -1710,7 +1710,7 @@ dict(id="two-d-design", sort="2014-04", date=L("2014.01 – 04 · ART 1230 Two-D
              imgs=["af/d2-m1", "af/d2-m2", "af/d2-m3", "af/d2-m5"]),
      ]),
 
-dict(id="three-d-design", sort="2016-12", date=L("2016.08 – 12 · ART 2230 Three-Dimensional Design", "Aug – Dec 2016 · ART 2230 Three-Dimensional Design"), cat="school", status="school",
+dict(id="three-d-design", sort="2016-12", date=L("2016.08 – 12 · Three-Dimensional Design", "Aug – Dec 2016 · Three-Dimensional Design"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="af/d3-ped1",
      title=L("입체 디자인", "Three-Dimensional Design"),
      sub=L("선, 면, 덩어리 — 그리고 조명, 받침대, 의자", "Line, plane, volume — then a light, a pedestal and a chair"),
@@ -1745,7 +1745,7 @@ dict(id="three-d-design", sort="2016-12", date=L("2016.08 – 12 · ART 2230 Thr
              imgs=["af/d3-c1", "af/d3-c2", "af/d3-c3", "af/d3-c4", "af/d3-c5", "af/d3-c6", "af/d3-c7"]),
      ]),
 
-dict(id="sculpture-foundations", sort="2017-04", date=L("2017.01 – 04 · ART 2160 Sculpture Foundations", "Jan – Apr 2017 · ART 2160 Sculpture Foundations"), cat="school", status="school",
+dict(id="sculpture-foundations", sort="2017-04", date=L("2017.01 – 04 · Sculpture Foundations", "Jan – Apr 2017 · Sculpture Foundations"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="af/sc-b8",
      title=L("조각 기초", "Sculpture Foundations"),
      sub=L("점토 두상, 석고 캐스팅, 청동 주조", "A clay portrait head, a plaster cast and a bronze"),
@@ -1764,7 +1764,7 @@ dict(id="sculpture-foundations", sort="2017-04", date=L("2017.01 – 04 · ART 2
              imgs=["af/sc-b8", "af/sc-b1", "af/sc-b2", "af/sc-b3", "af/sc-b4", "af/sc-b5", "af/sc-b6", "af/sc-b7", "af/sc-b9", "af/sc-b10"]),
      ]),
 
-dict(id="ceramics", sort="2017-05", date=L("2017.01 – 05 · ART 3150 Ceramics", "Jan – May 2017 · ART 3150 Ceramics"), cat="school", status="school",
+dict(id="ceramics", sort="2017-05", date=L("2017.01 – 05 · Ceramics", "Jan – May 2017 · Ceramics"), cat="school", status="school",
      org=L("시더빌 대학교", "Cedarville University"), cover="af/ce-f1",
      title=L("도자", "Ceramics"),
      sub=L("물레 성형, 핸드빌딩, 유약", "Wheel throwing, hand-building and glazing"),
@@ -2196,8 +2196,8 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
            (M_CONTRIB, L("100% — 개인 과제", "100% — Solo work"))],
      sections=[
         dict(h=L("포토샵 3D — 한글 자모", "Photoshop 3D — Korean letters"),
-             body=L("디지털 이미지·사진 수업에서 포토샵으로 해 보고 싶은 것을 골라 시도하는 과제였습니다. 포토샵에 3D 기능이 있다는 걸 알고, 한글 자모를 입체로 만들어 렌더링했습니다.\n@ 2013년 11월 · GDES 1200 Digital Image / Photography",
-                    "The assignment was to find something interesting I wanted to try in Photoshop. I found out it had 3D features, so I used them to build and render Korean letters in 3D.\n@ Nov 2013 · GDES 1200 Digital Image / Photography"),
+             body=L("디지털 이미지·사진 수업에서 포토샵으로 해 보고 싶은 것을 골라 시도하는 과제였습니다. 포토샵에 3D 기능이 있다는 걸 알고, 한글 자모를 입체로 만들어 렌더링했습니다.\n@ 2013년 11월 · Digital Image / Photography",
+                    "The assignment was to find something interesting I wanted to try in Photoshop. I found out it had 3D features, so I used them to build and render Korean letters in 3D.\n@ Nov 2013 · Digital Image / Photography"),
              img="sa/korean3d"),
         dict(h=L("스케치 — 제품", "Sketches — products"),
              body=L("스케치북과 스케치 수업에서 그린 연필·색연필 스케치를 스캔한 것입니다. AED 키트, 헤어드라이어, 카메라, 스피커, 백팩 등입니다.\n@ 2017년 가을 – 2018년 봄",
@@ -2231,8 +2231,8 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
                     "A reverse engineering project (REP), where the school checked that we could really use SolidWorks. I modeled an X-Acto knife part by part in SolidWorks, made a 2D drawing of each part and an exploded view with a parts list, and rendered it in KeyShot.\n@ Spring 2018"),
              imgs=["sa/xacto2", "sa/xacto1"], wide=True, imgs2=["sa/dr-exploded", "sa/dr-blade", "sa/dr-cap", "sa/dr-handle", "sa/dr-pin", "sa/dr-sleeve"], layout2="three"),
         dict(h=L("케이스 스터디용 렌더링 — 면도기", "Renderings for a case study — razor"),
-             body=L("제 안전면도기 디자인을 한 브랜드에 맞게 바꾼 케이스 스터디용 렌더링입니다(가상의 회사였던 것 같습니다). Fusion 360으로 모델링하고 KeyShot으로 렌더링했습니다.\n@ 2019년 봄 · IDES 4200",
-                    "Renderings for a case study, where I modified my safety razor design for a brand (I think it was a theoretical company). Modeled in Fusion 360 and rendered in KeyShot.\n@ Spring 2019 · IDES 4200"),
+             body=L("제 안전면도기 디자인을 한 브랜드에 맞게 바꾼 케이스 스터디용 렌더링입니다(가상의 회사였던 것 같습니다). Fusion 360으로 모델링하고 KeyShot으로 렌더링했습니다.\n@ 2019년 봄 · Professional & Ethical Practices",
+                    "Renderings for a case study, where I modified my safety razor design for a brand (I think it was a theoretical company). Modeled in Fusion 360 and rendered in KeyShot.\n@ Spring 2019 · Professional & Ethical Practices"),
              imgs=["sa/rz30", "sa/rz25", "sa/rz27", "sa/rz28", "sa/rz31", "sa/rz33", "sa/rz34"], wide=True),
      ]),
 ]

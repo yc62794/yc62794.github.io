@@ -2088,7 +2088,7 @@ dict(id="school-additional", sort="2019-03", date=L("2017 – 2019", "2017 – 2
         dict(h=L("X-Acto 나이프 — 리버스 엔지니어링", "X-Acto knife — reverse engineering"),
              body=L("리버스 엔지니어링 프로젝트(REP)로, 학교에서 학생들이 SolidWorks를 제대로 다룰 수 있는지 확인하는 과제였습니다. X-Acto 나이프를 부품 하나하나 SolidWorks로 모델링하고, 부품별 2D 도면과 부품 목록이 있는 분해도를 만들었습니다. 렌더링은 KeyShot입니다.\n@ 2018년 봄",
                     "A reverse engineering project (REP), where the school checked that we could really use SolidWorks. I modeled an X-Acto knife part by part in SolidWorks, made a 2D drawing of each part and an exploded view with a parts list, and rendered it in KeyShot.\n@ Spring 2018"),
-             img="sa/xacto", imgs2=["sa/dr-exploded", "sa/dr-blade", "sa/dr-cap", "sa/dr-handle", "sa/dr-pin", "sa/dr-sleeve"], layout2="three"),
+             imgs=["sa/xacto2", "sa/xacto1"], wide=True, imgs2=["sa/dr-exploded", "sa/dr-blade", "sa/dr-cap", "sa/dr-handle", "sa/dr-pin", "sa/dr-sleeve"], layout2="three"),
         dict(h=L("케이스 스터디용 렌더링 — 면도기", "Renderings for a case study — razor"),
              body=L("제 안전면도기 디자인을 한 브랜드에 맞게 바꾼 케이스 스터디용 렌더링입니다(가상의 회사였던 것 같습니다). Fusion 360으로 모델링하고 KeyShot으로 렌더링했습니다.\n@ 2019년 봄 · IDES 4200",
                     "Renderings for a case study, where I modified my safety razor design for a brand (I think it was a theoretical company). Modeled in Fusion 360 and rendered in KeyShot.\n@ Spring 2019 · IDES 4200"),

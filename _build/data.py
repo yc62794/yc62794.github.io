@@ -1991,8 +1991,8 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
      org=L("시더빌 대학교", "Cedarville University"), cover="b34",
      title=L("그 외 학교 작업", "Additional School Work"),
      sub=L("스케치, 제품, 자동차, 건축", "Sketches, products, automotive, architecture"),
-     intro=L("학교에서 한 그 밖의 작업들입니다. 각 프로젝트는 하나씩 정리해 따로 올릴 예정입니다.",
-             "More of the work I did at school. Each of these will get its own page as I write them up."),
+     intro=L("학교에서 한 그 밖의 작업들입니다. 따로 페이지를 만들 만큼 크지 않은 작은 과제들도 여기에 모았습니다.",
+             "More of the work I did at school, including smaller assignments that don’t have a page of their own."),
      meta=[(M_TOOLS, L("Fusion 360, SolidWorks, Inventor, Revit, Enscape, KeyShot, Photoshop", "Fusion 360, SolidWorks, Inventor, Revit, Enscape, KeyShot, Photoshop"))],
      sections=[
         dict(h=L("스케치", "Sketches"), body=L("", ""), img="b32"),
@@ -2000,6 +2000,10 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
         dict(h=L("자동차", "Automotive"), body=L("손과 수공구로 조각한 클레이 모델에 3D 프린트 부품. Fusion 360 모델링, KeyShot 7 렌더링.", "Clay sculpted by hand and hand tools, with 3D-printed parts. Modeled and assembled in Fusion 360, rendered in KeyShot 7."), img="b34"),
         dict(h=L("건축", "Architectural"), body=L("Revit 모델링, Revit·Enscape 렌더링.", "Modeled in Revit, rendered in Revit and Enscape."), img="b35"),
         dict(h=L("그 외", "More"), body=L("SolidWorks 모델링·분해, Inventor 조립, Fusion 360 모델링 — KeyShot 렌더링.", "Modeled and disassembled in SolidWorks; assembled in Inventor; modeled in Fusion 360 — rendered in KeyShot."), img="b36"),
+        dict(h=L("손전등 — 침대 옆 조명 겸 손전등", "Flashlight — a bedside lamp and flashlight"),
+             body=L("평소에는 둥근 침대 옆 조명의 받침에 꽂혀 있다가, 정전 같은 비상시에는 뽑아서 손전등으로 쓰는 제품입니다. 세 명의 페르소나와 경쟁 제품(손전등, 침대 옆 조명, 둘을 합친 제품, 비상 조명)을 정리한 뒤 스케치했습니다. 선 스케치와 명암을 넣은 스케치입니다.\n@ 2017년 가을",
+                    "A flashlight that sits docked in the stand of a round bedside lamp, and comes out to use as a flashlight in an emergency, like when the power goes out. I started with three personas and a competitive set (flashlights, bedside lamps, products that are both, and emergency lighting), then sketched it. A line sketch, and the same sketch with highlights and shadows.\n@ Fall 2017"),
+             imgs=["fl/line", "fl/tone"]),
      ]),
 ]
 

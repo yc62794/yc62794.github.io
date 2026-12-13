@@ -2626,3 +2626,13 @@ dict(id="maya", date=L("2018.02.23", "Feb 23, 2018"), cover="upd/maya-a",
              imgs=["upd/maya-i", "upd/maya-j"], layout="rows"),
      ]),
 ]
+
+# Highlights shown at the top of the home page, in this order: (project id, short line).
+HIGHLIGHTS = [
+    ("airworks", L("클라이언트가 제 컨셉을 선택 · 알루미늄 바디", "The client chose my concept · full aluminum body")),
+    ("cozyme", L("단독 디자이너, 아이디어부터 최종 샘플까지", "Sole designer, from idea to final samples")),
+    ("scinco", L("NanoVelox라는 이름으로 판매", "Sold as the NanoVelox")),
+    ("flowork", L("지금은 LMapper Handy로 소개 중", "Now presented as LMapper Handy")),
+    ("moinee", L("컨셉부터 금형용 CAD까지", "Concept to mold-ready CAD")),
+    ("data-tablet", L("컨셉, 힌지 구조, 목업까지 전부 직접", "Concept, hinge structure and mockup, all mine")),
+]

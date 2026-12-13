@@ -8,6 +8,10 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import SITE, CATS, STATUS, PROJECTS, ABOUT
 try:
+    from data import HIGHLIGHTS
+except ImportError:
+    HIGHLIGHTS = []
+try:
     from data import NOTES, NOTE_CREDIT
 except ImportError:
     NOTES = []; NOTE_CREDIT = ('','')
@@ -120,7 +124,20 @@ def build_home():
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
     fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span>{len(PROJECTS)}</span></button>'
     fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span>{counts[k]}</span></button>' for k, v in CATS.items())
-    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
+    BY_ID = {p["id"]: p for p in PROJECTS}
+    hcards = []
+    for pid, line in HIGHLIGHTS:
+        p = BY_ID[pid]
+        w, h, tw, th = img(p["cover"])
+        hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
+<div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
+<div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}<span class="hm">{status_tag(p)}<span>{T(p['org'])}</span></span></div></a>""")
+    highlights = f"""<div id="work" class="anchor"></div><section class="hls" aria-labelledby="hl-h"><div class="wrap">
+<div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
+<div class="hgrid">{''.join(hcards)}</div>
+<p class="hl-all">{T(('아래는 학교 과제부터 지금까지의 전체 작업입니다.','Below is all my work, from school to now.'))}</p>
+</div></section>""" if hcards else '<div id="work" class="anchor"></div>'
+    filters = f'<div class="filters"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
 
     groups = []
     for g, ps in GROUPS:
@@ -157,7 +174,7 @@ def build_home():
 
     desc = "정예찬 Ye-Chan Jeoung — 산업디자이너 Industrial Designer. 컨셉부터 양산까지 — CAD, 시제품, DFM. Concept to production — CAD, prototyping, DFM."
     page = head("정예찬 Ye-Chan Jeoung — 산업디자이너 · Industrial Designer", desc, "", BASE_URL + "img/a15.webp", BASE_URL) + bar("", "work") + \
-        f"<main>{hello}{filters}{timeline}{about}{contact}</main>" + foot("")
+        f"<main>{hello}{highlights}{filters}{timeline}{about}{contact}</main>" + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
 def render_steps(sections):

@@ -42,3 +42,5 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .tag.proposal::before,.tag.filed::before,.tag.sample::before,.tag.inhouse::before{background:#a477f2}
 .tag.mockup::before{background:var(--mute)}
 .tag.school::before{background:#f2c230}
+
+.links.dl{margin-top:12px}

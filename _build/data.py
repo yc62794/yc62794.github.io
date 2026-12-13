@@ -224,7 +224,7 @@ dict(id="data-tablet", sort="2026-05", date=L("2026.04 – 06", "Apr – Jun 202
              imgs=["data-tablet/clip-cable", "data-tablet/clip-open", "data-tablet/clip-closed", "data-tablet/clip-prints"]),
      ]),
 
-dict(id="jungsan", sort="2026-04", date=L("2026.02 – 04", "Feb – Apr 2026"), cat="model", status="exhibit",
+dict(id="jungsan", sort="2026-04", date=L("2026.02 – 04 (2월 고객 협의, 3–4월 제작)", "Feb – Apr 2026 (client talks in Feb, built Mar – Apr)"), cat="model", status="exhibit",
      org=L("아트핸즈", "ARTHANDS"), cover="jungsan/cover",
      title=L("중산기업 — 볼트·너트 전시모형", "Jungsan — Nuts and Bolts Diorama"),
      sub=L("모든 산업에 들어가는 볼트와 너트", "Nuts and bolts go into everything"),

@@ -362,6 +362,17 @@ def build_notes():
         page = head(title, (n.get("intro") or n["sub"])[1][:200], "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "img/a15.webp"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
         open(f"{OUT}/notes/{n['id']}.html", "w").write(page)
 
+# ---------- 404
+def build_404():
+    body = f"""<section class="nf"><div class="wrap">
+<div class="nf-num" aria-hidden="true">404</div>
+<h1>{T(('페이지를 찾을 수 없어요.', 'This page doesn’t exist.'))}</h1>
+<p>{T(('주소가 바뀌었거나 잘못 입력되었을 수 있습니다.', 'The link may be out of date, or the address mistyped.'))}</p>
+<div class="links"><a class="btn solid" href="/index.html">{T(('홈으로', 'Back home'))}</a><a class="btn" href="/index.html#work">{T(('작업 보기', 'See the work'))}</a></div>
+</div></section>"""
+    page = head("404 — 정예찬 Ye-Chan Jeoung", "Page not found", "/", BASE_URL + "img/a15.webp", BASE_URL) + bar("/", "") + f"<main>{body}</main>" + foot("/")
+    open(f"{OUT}/404.html", "w").write(page)
+
 def main():
     os.makedirs(f"{OUT}/work", exist_ok=True); os.makedirs(f"{OUT}/assets", exist_ok=True)
     for old in ("img", "work", "notes"):
@@ -375,6 +386,7 @@ def main():
     build_home()
     for i, p in enumerate(ORDER): build_project(i, p)
     build_notes()
+    build_404()
     open(f"{OUT}/.nojekyll", "w").write("")
     print("built", len(ORDER), "projects,", len(SIZES), "images")
 

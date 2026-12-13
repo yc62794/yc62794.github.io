@@ -259,3 +259,8 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .hl-all{margin:clamp(22px,3vw,36px) 0 0;color:var(--mute);font-size:15px}
 @media(max-width:960px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hgrid{grid-template-columns:1fr}}
+
+.nf{padding:clamp(48px,12vh,140px) 0 clamp(64px,14vh,160px)}
+.nf-num{font-size:clamp(140px,26vw,320px);font-weight:800;line-height:.85;letter-spacing:-.02em;background:radial-gradient(circle,var(--ink) 38%,transparent 42%) 0 0/9px 9px;-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
+.nf h1{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.nf p{color:var(--mute);margin:14px 0 28px;font-size:17px}

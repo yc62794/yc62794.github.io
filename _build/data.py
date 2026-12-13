@@ -2389,7 +2389,7 @@ ABOUT = dict(
     exp=[
         (L("2025.08 – 2026.08", "Aug 2025 – Aug 2026"), L("아트핸즈", "ARTHANDS"), L("산업디자이너 · 주임 · 부산", "Industrial Designer · Busan")),
         (L("2023.08 – 2024.11", "Aug 2023 – Nov 2024"), L("셀센코리아", "Selsen Korea"), L("산업디자이너 · 주임 · 대전", "Industrial Designer · Daejeon")),
-        (L("2022.03 – 2022.09", "Mar – Sep 2022"), L("프리랜서", "Freelance"), L("3D 프린팅 스피커 인클로저", "3D-printed speaker enclosures")),
+        (L("2022.04 – 2023.05", "Apr 2022 – May 2023"), L("프리랜서", "Freelance"), L("3D 프린팅 스피커 인클로저", "3D-printed speaker enclosures")),
         (L("2021.05 – 2022.01", "May 2021 – Jan 2022"), L("포스팩토리", "4th Factory"), L("산업디자이너 · 주임 · 김해·부산", "Industrial Designer · Gimhae & Busan")),
         (L("2019.07 – 2020.06", "Jul 2019 – Jun 2020"), L("Natural Dental Arts", "Natural Dental Arts"), L("CAD/CAM 테크니션 · 미국 신시내티", "CAD/CAM Technician · Cincinnati, US")),
     ],

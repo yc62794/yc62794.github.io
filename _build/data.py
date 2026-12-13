@@ -80,7 +80,7 @@ dict(id="pebble-watchfaces", sort="2026-11", date=L("2018 · 2023 – 2026", "20
         dict(h=L("YC Round 2 Watchface — 원형 레이아웃", "YC Round 2 Watchface — a round layout"),
              body=L("페블 라운드 2(260 × 260, 컬러)를 위한 워치페이스로, 위의 갤럭시 워치 4 워치페이스를 바탕으로 했습니다. 도트 매트릭스와 둥근 글꼴 두 가지 스타일이 있습니다. 왼쪽부터 도트 스타일, 둥근 스타일, 밝은 테마입니다.\n@ 2026년 11월 · 페블 라운드 2",
                     "A face for the Pebble Round 2 (260 × 260, color), based on my Galaxy Watch 4 face above. It comes in two styles, dot matrix and rounded type. From left: dot style, rounded style, light theme.\n@ Nov 2026 · Pebble Round 2"),
-             img="pb/r2-styles", store="https://apps.repebble.com/yc-round-face_e4878fd6a7d349a190c39779"),
+             img="pb/r2-styles", store="https://apps.repebble.com/yc-round-2-watchface_e4878fd6a7d349a190c39779"),
         dict(h=L("YC Round 2 Watchface — 기능", "YC Round 2 Watchface — features"),
              body=L("초록에서 노랑, 빨강으로 서서히 바뀌는 배터리 링, 일출, 해, 일몰, 그날의 달 위상으로 바뀌는 시 표시, 두 번째 시간대 시계, 걸음 수, 날씨, 날짜, 그리고 점으로 된 초침 혜성이 있습니다. 시계가 없어 에뮬레이터로 확인하며 다듬었습니다.",
                     "A battery ring that fades from green to yellow to red, an hour marker that shows sunrise, the sun, sunset or the moon in its current phase, a second time zone clock, steps, weather, date and a dotted seconds comet. I don’t own a Round 2, so I refined it in the emulator."),

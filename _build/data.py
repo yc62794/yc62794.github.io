@@ -2127,7 +2127,7 @@ dict(id="summer-2018", sort="2018-08c", date=L("2018.05 – 08 · 여름 과제"
      ]),
 
 dict(id="summer-2018-product", sort="2018-08b", date=L("2018.05 – 08 · 여름 과제", "May – Aug 2018 · Summer assignments"), cat="school", status="school",
-     org=L("시더빌 대학교", "Cedarville University"), cover="su/lt-01",
+     org=L("시더빌 대학교", "Cedarville University"), cover="su/wt-03",
      title=L("2018 여름 과제 — 제품", "Summer 2018 — Product Design"),
      sub=L("가방, 가구, 전자 제품", "A backpack, furniture and electronics"),
      intro=L("2018년 여름 방학 동안 교수님들이 실력을 다지라고 내 준 과제입니다. 여름 동안 네 번(6월 2일, 6월 30일, 7월 28일, 8월 18일) 제출했고, 매번 건축·인테리어, 제품, 운송 디자인 작업을 함께 냈습니다. 분야별로 세 페이지로 나눴고, 이 페이지는 제품 디자인입니다. 모두 Fusion 360으로 모델링하고 렌더링한 제 개인 작업입니다.", "Assignments our professors gave us over the summer break of 2018, so we could hone our skills. We handed work in four times (June 2, June 30, July 28 and August 18), each time with architecture and interior, product and transportation work. I split them into three pages by category; this one is product design. All of it is my own work, modeled and rendered in Fusion 360."),
@@ -2145,15 +2145,14 @@ dict(id="summer-2018-product", sort="2018-08b", date=L("2018.05 – 08 · 여름
      ]),
 
 dict(id="summer-2018-transportation", sort="2018-08a", date=L("2018.05 – 08 · 여름 과제", "May – Aug 2018 · Summer assignments"), cat="school", status="school",
-     org=L("시더빌 대학교", "Cedarville University"), cover="su/car-01",
+     org=L("시더빌 대학교", "Cedarville University"), cover="su/yt-04",
      title=L("2018 여름 과제 — 운송 디자인", "Summer 2018 — Transportation Design"),
-     sub=L("콘셉트카, 클레이 카 두 대, 요트", "A concept car, two clay cars and a yacht"),
-     intro=L("2018년 여름 방학 동안 교수님들이 실력을 다지라고 내 준 과제입니다. 여름 동안 네 번(6월 2일, 6월 30일, 7월 28일, 8월 18일) 제출했고, 매번 건축·인테리어, 제품, 운송 디자인 작업을 함께 냈습니다. 분야별로 세 페이지로 나눴고, 이 페이지는 운송 디자인입니다. 모두 제 개인 작업으로, 콘셉트카와 요트는 Fusion 360으로 모델링·렌더링했고 두 대의 차는 클레이로 만들었습니다.", "Assignments our professors gave us over the summer break of 2018, so we could hone our skills. We handed work in four times (June 2, June 30, July 28 and August 18), each time with architecture and interior, product and transportation work. I split them into three pages by category; this one is transportation design. All of it is my own work: the concept car and the yacht were modeled and rendered in Fusion 360, and two cars were sculpted in clay."),
+     sub=L("클레이 카 두 대와 요트", "Two clay cars and a yacht"),
+     intro=L("2018년 여름 방학 동안 교수님들이 실력을 다지라고 내 준 과제입니다. 여름 동안 네 번(6월 2일, 6월 30일, 7월 28일, 8월 18일) 제출했고, 매번 건축·인테리어, 제품, 운송 디자인 작업을 함께 냈습니다. 분야별로 세 페이지로 나눴고, 이 페이지는 운송 디자인입니다. 모두 제 개인 작업으로, 요트는 Fusion 360으로 모델링·렌더링했고 두 대의 차는 클레이로 만들었습니다.", "Assignments our professors gave us over the summer break of 2018, so we could hone our skills. We handed work in four times (June 2, June 30, July 28 and August 18), each time with architecture and interior, product and transportation work. I split them into three pages by category; this one is transportation design. All of it is my own work: the yacht was modeled and rendered in Fusion 360, and two cars were sculpted in clay."),
      meta=[(M_TOOLS, L("Fusion 360", "Fusion 360")),
            (M_MFG, L("클레이 모델", "Clay models")),
            (M_CONTRIB, L("100% — 개인 과제", "100% — Solo work"))],
      sections=[
-        dict(h=L("콘셉트카", "Concept car"), body=L("@ 6월 2일 제출", "@ Handed in June 2"), imgs=["su/car-01", "su/car-02", "su/car-03", "su/car-04"]),
         dict(h=L("클레이 카", "Clay car"), body=L("@ 6월 30일 제출", "@ Handed in June 30"), imgs=["su/clay-01", "su/clay-02", "su/clay-03", "su/clay-04"]),
         dict(h=L("SUV가 되려다 해치백이 된 차", "A hatchback that was supposed to be an SUV"), body=L("클레이로 만든 차입니다.\n@ 8월 18일 제출", "Sculpted in clay.\n@ Handed in August 18"), imgs=["su/hb-01", "su/hb-02", "su/hb-03", "su/hb-04", "su/hb-05"]),
         dict(h=L("요트", "Yacht"), body=L("@ 2018년 7월", "@ July 2018"), imgs=["su/yt-01", "su/yt-02", "su/yt-03", "su/yt-04", "su/yt-05"]),

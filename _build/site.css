@@ -41,6 +41,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .tag.proposal::before,.tag.filed::before,.tag.sample::before,.tag.inhouse::before{background:#a477f2}
 .tag.mockup::before{background:var(--mute)}
+.tag.modelstudy::before{background:#4a8dff}
 .tag.school::before{background:#f2c230}
 
 .links.dl{margin-top:12px}

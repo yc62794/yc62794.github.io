@@ -368,7 +368,7 @@ def build_404():
 <div class="nf-num" aria-hidden="true">404</div>
 <h1>{T(('페이지를 찾을 수 없어요.', 'This page doesn’t exist.'))}</h1>
 <p>{T(('주소가 바뀌었거나 잘못 입력되었을 수 있습니다.', 'The link may be out of date, or the address mistyped.'))}</p>
-<div class="links"><a class="btn solid" href="/index.html">{T(('홈으로', 'Back home'))}</a><a class="btn" href="/index.html#work">{T(('작업 보기', 'See the work'))}</a></div>
+<div class="links"><a class="btn solid" href="/index.html">{T(('홈으로', 'Back home'))}</a><a class="btn" href="/index.html#contact">{T(('연락하기', 'Get in touch'))}</a></div>
 </div></section>"""
     page = head("404 — 정예찬 Ye-Chan Jeoung", "Page not found", "/", BASE_URL + "img/a15.webp", BASE_URL) + bar("/", "") + f"<main>{body}</main>" + foot("/")
     open(f"{OUT}/404.html", "w").write(page)

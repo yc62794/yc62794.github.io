@@ -57,6 +57,10 @@ dict(id="pebble-watchfaces", sort="2026-11", date=L("2018 · 2023 – 2026", "20
            (L("시계 일러스트", "Watch illustrations"), L("Rebble 개발자 사이트(developer.rebble.io), Apache 2.0 라이선스", "From the Rebble developer site (developer.rebble.io), Apache License 2.0")),
            (L("글꼴", "Fonts"), L("도트 숫자: mcer12의 PixelFonts 기반(MIT 라이선스)\n둥근 스타일: 나눔스퀘어라운드", "Dot digits: based on PixelFonts by mcer12 (MIT license)\nRounded style: NanumSquareRound"))],
      sections=[
+        dict(h=L("움직이는 모습", "In motion"),
+             body=L("두 워치페이스가 1분 동안 움직이는 모습입니다. 초침 혜성이 한 바퀴 돌고, 배터리 링이 10%까지 내려갔다 돌아오며, 날씨 아이콘, 컴플리케이션, 두 번째 시계의 도시, 달의 위상이 차례로 바뀝니다.\n@ 실제 워치페이스 코드로 그린 화면 · 값은 예시",
+                    "One minute of both faces running: the seconds comet makes a full lap, the battery ring drains to 10% and comes back, and the weather icons, complications, second-clock cities and moon phases change one by one.\n@ Drawn by the faces’ own code · sample values"),
+             video="pb/motion", autoplay=True),
         dict(h=L("시작 — 2018년 여름 과제의 스마트워치", "Where it started — the 2018 summer smartwatch"),
              body=L("2018년 여름 과제로 디자인한 스마트워치입니다. 위아래로 쌓은 큰 시와 분, 양옆의 작은 정보(심박, 걸음 수, 기온, 날짜)로 이루어진 화면 레이아웃이 이후 모든 워치페이스의 출발점이 되었습니다.\n@ 2018년 8월 · Fusion 360, Illustrator",
                     "A smartwatch I designed for a summer assignment in 2018. Its screen layout, with big hours and minutes stacked on top of each other and small readouts (heart rate, steps, temperature, date) on either side, became the starting point for every watchface after it.\n@ Aug 2018 · Fusion 360, Illustrator"),

@@ -169,7 +169,7 @@ def build_home():
     contact = f"""<section class="sec contact" id="contact"><div class="wrap">
 <div class="ct"><div><h2>{T(('함께 만들어요.','Let’s make something real.'))}</h2>
 <div class="links"><a class="btn solid" href="mailto:{SITE['email']}">{e(SITE['email'])}</a><a class="btn" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-<div class="links dl"><a class="btn" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF ↓','Portfolio PDF ↓'))}</a><a class="btn" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">{T(('이력서 PDF ↓','Résumé PDF (Korean) ↓'))}</a><a class="btn" href="files/YeChan-Jeoung-Career-Description-KR.pdf" download="정예찬_경력기술서_산업디자이너.pdf">{T(('경력기술서 PDF ↓','Career description PDF (Korean) ↓'))}</a></div></div>
+<div class="links dl"><a class="btn" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF ↓','Portfolio PDF ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Career-Description-KR.pdf" download="정예찬_경력기술서_산업디자이너.pdf">경력기술서 PDF ↓</a></div></div>
 <img class="seal" src="assets/seal.png" alt="정예찬 seal" width="240" height="240" loading="lazy"></div>
 </div></section>"""
 

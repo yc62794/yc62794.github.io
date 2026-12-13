@@ -58,8 +58,8 @@ dict(id="pebble-watchfaces", sort="2026-11", date=L("2018 · 2023 – 2026", "20
            (L("글꼴", "Fonts"), L("도트 숫자: mcer12의 PixelFonts 기반(MIT 라이선스)\n둥근 스타일: 나눔스퀘어라운드", "Dot digits: based on PixelFonts by mcer12 (MIT license)\nRounded style: NanumSquareRound"))],
      sections=[
         dict(h=L("움직이는 모습", "In motion"),
-             body=L("하루 24시간을 1분으로 줄인 타임랩스입니다. 시 표시가 두 바퀴 돌며 일출, 해, 일몰 아이콘과 밤마다 모든 달의 위상을 보여 주고, 배터리 링이 10%까지 내려갔다 돌아오며, 날씨 아이콘, 컴플리케이션, 두 번째 시계의 도시가 차례로 바뀝니다.\n@ 실제 워치페이스 코드(v1.7.0)로 그린 화면 · 값은 예시",
-                    "A full day squeezed into one minute: the hour marker goes around twice, through the sunrise, sun and sunset icons and every moon phase each night, the battery ring drains to 10% and comes back, and the weather icons, complications and second-clock cities change one by one.\n@ Drawn by the faces’ own code (v1.7.0) · sample values"),
+             body=L("하루 24시간을 1분으로 줄인 타임랩스입니다. 시 표시가 두 바퀴 돌며 일출, 해, 일몰 아이콘과 밤마다 모든 달의 위상을 보여 주고, 배터리 링이 10%까지 내려갔다 돌아오며, 날씨가 모든 상태의 아이콘과 기온으로 차례로 바뀝니다.\n@ 실제 워치페이스 코드(v1.7.0)로 그린 화면 · 값은 예시",
+                    "A full day squeezed into one minute: the hour marker goes around twice, through the sunrise, sun and sunset icons and every moon phase each night, the battery ring drains to 10% and comes back, and the weather runs through every condition with its icon and temperature.\n@ Drawn by the faces’ own code (v1.7.0) · sample values"),
              video="pb/motion", autoplay=True),
         dict(h=L("시작 — 2018년 여름 과제의 스마트워치", "Where it started — the 2018 summer smartwatch"),
              body=L("2018년 여름 과제로 디자인한 스마트워치입니다. 위아래로 쌓은 큰 시와 분, 양옆의 작은 정보(심박, 걸음 수, 기온, 날짜)로 이루어진 화면 레이아웃이 이후 모든 워치페이스의 출발점이 되었습니다.\n@ 2018년 8월 · Fusion 360, Illustrator",

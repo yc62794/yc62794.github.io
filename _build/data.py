@@ -56,8 +56,8 @@ dict(id="pebble-watchfaces", sort="2026-11", date=L("2018 · 2023 – 2026", "20
            (L("글꼴", "Fonts"), L("도트 숫자: mcer12의 PixelFonts 기반(MIT 라이선스)\n둥근 스타일: 나눔스퀘어라운드", "Dot digits: based on PixelFonts by mcer12 (MIT license)\nRounded style: NanumSquareRound"))],
      sections=[
         dict(h=L("시작 — 2018년 여름 과제의 스마트워치", "Where it started — the 2018 summer smartwatch"),
-             body=L("2018년 여름 과제로 디자인한 스마트워치입니다. 위아래로 쌓은 큰 시와 분, 양옆의 작은 정보(심박, 걸음 수, 기온, 날짜)로 이루어진 화면 레이아웃이 이후 모든 워치페이스의 출발점이 되었습니다.\n@ 2018년 8월 · Fusion 360",
-                    "A smartwatch I designed for a summer assignment in 2018. Its screen layout, with big hours and minutes stacked on top of each other and small readouts (heart rate, steps, temperature, date) on either side, became the starting point for every watchface after it.\n@ Aug 2018 · Fusion 360"),
+             body=L("2018년 여름 과제로 디자인한 스마트워치입니다. 위아래로 쌓은 큰 시와 분, 양옆의 작은 정보(심박, 걸음 수, 기온, 날짜)로 이루어진 화면 레이아웃이 이후 모든 워치페이스의 출발점이 되었습니다.\n@ 2018년 8월 · Fusion 360, Illustrator",
+                    "A smartwatch I designed for a summer assignment in 2018. Its screen layout, with big hours and minutes stacked on top of each other and small readouts (heart rate, steps, temperature, date) on either side, became the starting point for every watchface after it.\n@ Aug 2018 · Fusion 360, Illustrator"),
              img="su/wt-02"),
         dict(h=L("갤럭시 워치 4", "Galaxy Watch 4"),
              body=L("2023년, 그 화면 디자인을 WatchFace Studio로 실제 제 갤럭시 워치 4에서 쓰는 워치페이스로 만들었고, 2024년에 업데이트했습니다. 나눔스퀘어라운드를 쓴 버전(왼쪽)과 도트 숫자 버전(오른쪽)입니다. 배터리, 심박, 걸음 수, 일출·일몰 시각, 날짜, 다음 일정을 보여 줍니다.\n@ 2023년 7월, 2024년 6월 업데이트 · WatchFace Studio",

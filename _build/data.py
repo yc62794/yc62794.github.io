@@ -2285,7 +2285,7 @@ dict(id="chevy-suv", sort="2018-10", date=L("2018.09 – 10 · Transportation De
              body=L("하드 포인트가 들어간 패키지 도면을 스케치의 밑그림으로 썼습니다.", "The package drawing with the hard points, used as an underlay for sketching."),
              img="cv/pkg"),
         dict(h=L("아이디어 스케치", "Ideation sketches"),
-             body=L("제 콘셉트의 아이디어 스케치로, 두 가지 방향입니다. 왼쪽이 첫 번째, 오른쪽이 두 번째 방향이고, 같은 줄은 같은 방향에서 본 모습입니다. 마지막 줄은 앞모습을 더 발전시킨 스케치입니다.", "Ideation sketches of my own concept, in two directions: the first on the left, the second on the right, with each row showing the same view. The last row develops the front further."),
+             body=L("브리프를 두고 경쟁할 때 제출한 제 콘셉트의 아이디어 스케치로, 두 가지 방향입니다. 왼쪽이 첫 번째, 오른쪽이 두 번째 방향이고, 같은 줄은 같은 방향에서 본 모습입니다. 마지막 줄은 앞모습을 더 발전시킨 스케치입니다.", "The ideation sketches I submitted when we competed for the brief, showing my own concept in two directions: the first on the left, the second on the right, with each row showing the same view. The last row develops the front further."),
              imgs=["cv/sk-0", "cv/sk-4", "cv/sk-1", "cv/sk-3", "cv/sk-2", "cv/sk-5", "cv/sk-6", "cv/sk-7"]),
         dict(h=L("정면도와 측면도", "Orthographic views"),
              body=L("팀이 고른 콘셉트의 정면·측면·후면·평면도와, 이를 다듬은 버전입니다. 원래 디자인 리드가 맡을 부분이었지만 제가 그렸습니다.", "Orthographic views of the team’s selected concept, and the edited version. These were meant to be the design lead’s job, but I drew them."),

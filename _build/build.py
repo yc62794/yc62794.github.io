@@ -174,7 +174,7 @@ def build_home():
 </div></section>"""
 
     desc = "정예찬 Ye-Chan Jeoung — 산업디자이너 Industrial Designer. 컨셉부터 양산까지 — CAD, 시제품, DFM. Concept to production — CAD, prototyping, DFM."
-    page = head("정예찬 Ye-Chan Jeoung — 산업디자이너 · Industrial Designer", desc, "", BASE_URL + "img/a15.webp", BASE_URL) + bar("", "work") + \
+    page = head("정예찬 Ye-Chan Jeoung — 산업디자이너 · Industrial Designer", desc, "", BASE_URL + "og.jpg", BASE_URL) + bar("", "work") + \
         f"<main>{hello}{highlights}{filters}{timeline}{about}{contact}</main>" + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
@@ -331,7 +331,7 @@ def build_notes():
 </div>
 {empty}{secs}
 </div></main>"""
-    page = head("노트 · Notes — 정예찬 Ye-Chan Jeoung", "Notes by Ye-Chan Jeoung, industrial designer: design principles, process, and making.", "../", BASE_URL + "img/a15.webp", BASE_URL + "notes/") + bar("../", "notes") + body + foot("../")
+    page = head("노트 · Notes — 정예찬 Ye-Chan Jeoung", "Notes by Ye-Chan Jeoung, industrial designer: design principles, process, and making.", "../", BASE_URL + "og.jpg", BASE_URL + "notes/") + bar("../", "notes") + body + foot("../")
     open(f"{OUT}/notes/index.html", "w").write(page)
     for i, n in enumerate(NOTES):
         steps = render_steps(n.get("sections", []))
@@ -359,7 +359,7 @@ def build_notes():
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
         title = f"{n['title'][0]} · {n['title'][1]} — 정예찬 Ye-Chan Jeoung"
-        page = head(title, (n.get("intro") or n["sub"])[1][:200], "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "img/a15.webp"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
+        page = head(title, (n.get("intro") or n["sub"])[1][:200], "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "og.jpg"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
         open(f"{OUT}/notes/{n['id']}.html", "w").write(page)
 
 # ---------- 404
@@ -370,7 +370,7 @@ def build_404():
 <p>{T(('주소가 바뀌었거나 잘못 입력되었을 수 있습니다.', 'The link may be out of date, or the address mistyped.'))}</p>
 <div class="links"><a class="btn solid" href="/index.html">{T(('홈으로', 'Back home'))}</a><a class="btn" href="/index.html#contact">{T(('연락하기', 'Get in touch'))}</a></div>
 </div></section>"""
-    page = head("404 — 정예찬 Ye-Chan Jeoung", "Page not found", "/", BASE_URL + "img/a15.webp", BASE_URL) + bar("/", "") + f"<main>{body}</main>" + foot("/")
+    page = head("404 — 정예찬 Ye-Chan Jeoung", "Page not found", "/", BASE_URL + "og.jpg", BASE_URL) + bar("/", "") + f"<main>{body}</main>" + foot("/")
     open(f"{OUT}/404.html", "w").write(page)
 
 def main():

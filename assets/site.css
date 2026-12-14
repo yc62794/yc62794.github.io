@@ -264,3 +264,5 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .nf-num{font-size:clamp(140px,26vw,320px);font-weight:800;line-height:.85;letter-spacing:-.02em;background:radial-gradient(circle,var(--ink) 38%,transparent 42%) 0 0/9px 9px;-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:28px}
 .nf h1{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
 .nf p{color:var(--mute);margin:14px 0 28px;font-size:17px}
+
+.filters .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}

@@ -745,7 +745,7 @@ dict(id="hyangmong", sort="2024-10", date=L("2024.08 – 10", "Aug – Oct 2024"
              imgs=["hm/v2-lineup", "hm/v2-purple", "hm/v2-back", "hm/v2-cap-black", "hm/v2-cap-mint", "hm/v2-caps", "hm/v2-diffuser"]),
         dict(h=L("백자 디퓨저", "White porcelain diffuser"),
              body=L("클라이언트는 백자를 원했지만 어떻게 디퓨저로 쓸지 정하지 못했고, 참고한 AI 이미지는 구멍이 너무 많아 주조가 불가능한 형태였습니다. 두 쪽으로 열리는 백자 안에 일반 디퓨저병을 숨겨, 병을 리필하거나 교체할 수 있도록 제안했습니다. 구멍은 태극의 음양 모양입니다. 백자와 청자 버전, 리드나 꽃을 꽂은 모습.",
-                    "The client wanted a 백자 (white porcelain) piece but not how it would work; their AI-generated references were covered in holes that could not be cast. I proposed a two-part vase that splits open to hide a standard reed-diffuser bottle, so the bottle can be refilled or replaced. The holes take the yin-and-yang shapes of the 태극. Shown in white porcelain and celadon, with reeds or flowers."),
+                    "The client wanted a 백자 (white porcelain) piece but had no clear idea of how it would work; their AI-generated references were covered in holes that could not be cast. I proposed a two-part vase that splits open to hide a standard reed-diffuser bottle, so the bottle can be refilled or replaced. The holes take the yin-and-yang shapes of the 태극. Shown in white porcelain and celadon, with reeds or flowers."),
              imgs=["hm/p-lineup", "hm/p-front", "hm/p-top", "hm/p-open", "hm/p-open-b"]),
      ]),
 

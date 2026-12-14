@@ -266,3 +266,5 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .nf p{color:var(--mute);margin:14px 0 28px;font-size:17px}
 
 .filters .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.tile .cap .rl{flex-basis:100%;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:-2px}
+@media(max-width:600px){.tile .cap .rl{font-size:12px}}

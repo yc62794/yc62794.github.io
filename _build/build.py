@@ -6,7 +6,7 @@ _HERE0 = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
 VER = _h.md5(b"".join(open(__import__("os").path.join(_HERE0, f), "rb").read() for f in ("site.css", "site2.css", "site.js"))).hexdigest()[:8]
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import SITE, CATS, STATUS, PROJECTS, ABOUT
+from data import SITE, CATS, STATUS, PROJECTS, ABOUT, ROLE
 try:
     from data import HIGHLIGHTS
 except ImportError:
@@ -147,7 +147,7 @@ def build_home():
             ar = round(w / h, 3)
             tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
-<div class="cap"><b>{T(p['title'])}</b>{status_tag(p)}</div></a>""")
+<div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
         groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
 <div class="row">{''.join(tiles)}</div></section>""")

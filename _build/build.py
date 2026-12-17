@@ -182,9 +182,9 @@ def build_home():
             tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
-        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{p["cover"]}.webp" alt="" width="{sthumb(p["cover"])[0]}" height="{sthumb(p["cover"])[1]}" loading="lazy" decoding="async"></a></td><td class="d">{T(p["date"])}</td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
+        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{p["cover"]}.webp" alt="" width="{sthumb(p["cover"])[0]}" height="{sthumb(p["cover"])[1]}" loading="lazy" decoding="async"></a></td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
                       f'<td class="c">{T(CATS[p["cat"]])}</td><td class="r">{T(ROLE[p["id"]]) if p["id"] in ROLE else ""}</td><td class="s">{status_tag(p)}</td></tr>' for p in ps)
-        lst = (f'<table class="lst"><thead><tr><th class="t"><span class="vh">{T(("사진","Picture"))}</span></th><th class="d">{T(("기간","Date"))}</th><th class="w">{T(("작업","Work"))}</th>'
+        lst = (f'<table class="lst"><thead><tr><th class="d">{T(("기간","Date"))}</th><th class="t"><span class="vh">{T(("사진","Picture"))}</span></th><th class="w">{T(("작업","Work"))}</th>'
                f'<th class="c">{T(("분야","Type"))}</th><th class="r">{T(("역할","Role"))}</th><th class="s">{T(("결과","Outcome"))}</th></tr></thead><tbody>{trs}</tbody></table>')
         groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>

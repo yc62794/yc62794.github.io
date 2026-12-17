@@ -309,5 +309,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .bar.has-pill .nav a.on{border-radius:8px}
 @media (prefers-reduced-motion:reduce){.bar .pill.go{transition:none}}
 /* year rail: Highlights entry at the top; keep the rail clear of the cards */
-.rail{align-items:flex-end}
+/* rail centered in the gap between the cards and the screen edge */
+.rail{align-items:stretch;right:calc(max(max(0px,(100vw - var(--max))/2) + max(4vw,16px),1.2vw + 88px)/2);transform:translate(50%,-50%)}
+.rail a{text-align:center}
 @media(min-width:1101px){.wrap.tl,.hls .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}

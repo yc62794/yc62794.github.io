@@ -2813,8 +2813,8 @@ ROLE = {
 }
 
 # ───────────────────────── home: one-line intro under the hero sentence
-INTRO_LINE = L("주로 클라이언트 기업의 계측 장비와 생활용품을 디자인합니다. 냄새 측정기와 분광광도계부터 빨래 건조대와 샤워 의자 쿠션까지.",
-               "Mostly instruments and everyday products for client companies, from an odor analyzer and a spectrophotometer to a drying rack and a shower-chair cushion.")
+INTRO_LINE = L("모든 디테일에는 이유가 있어야 합니다. 디자인, CAD, 시제품, 제작을 두루 다루며 실제로 만들 수 있는 제품을 디자인합니다.",
+               "Every detail should have a reason. I work across design, CAD, prototyping, and making, so a product holds together when it’s time to build it.")
 
 # ───────────────────────── highlights: short process line for the fact strip (timeline, studio and outcome come from each project)
 HL_PROCESS = {

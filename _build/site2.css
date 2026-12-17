@@ -277,7 +277,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
   .toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:calc(var(--bar) + 28px);padding:clamp(28px,4vw,56px) 0 0;max-height:calc(100vh - var(--bar) - 40px);overflow-y:auto;scrollbar-width:none}
   .toc small{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin:0 0 8px 10px}
   .toc a{display:flex;gap:10px;text-decoration:none;color:var(--mute);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:8px}
-  .toc a i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.7;padding-top:1px}
+  .toc a i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.7;padding-top:1px;flex:none;width:1.5em;white-space:nowrap}
   .toc a:hover{color:var(--ink)}
   .toc a.on{color:var(--ink);background:var(--panel)}
 }

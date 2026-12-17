@@ -362,3 +362,6 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 @media(min-width:1101px){.wrap.tl,.hls .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}
 /* list view: date column only as wide as the longest date, so the picture sits next to it */
 @media(min-width:601px){.lst th.d{width:9.8em}}
+/* year list stays in front of the category bar; the bar's buttons stop at the cards' edge so they never sit under it */
+.rail{z-index:45}
+@media(min-width:1101px){.filters .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}

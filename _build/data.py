@@ -2811,3 +2811,81 @@ ROLE = {
     "chevy-suv": L("팀 과제: 클레이 모델링, 스케치", "Team project: clay modeling, sketches"),
     "wireless-earphone": L("팀 과제: 스케치, CAD, 렌더링 담당", "Team project: my sketches, CAD, renders"),
 }
+
+# ───────────────────────── home: one-line intro under the hero sentence
+INTRO_LINE = L("주로 클라이언트 기업의 계측 장비와 생활용품을 디자인합니다. 냄새 측정기와 분광광도계부터 빨래 건조대와 샤워 의자 쿠션까지.",
+               "Mostly instruments and everyday products for client companies, from an odor analyzer and a spectrophotometer to a drying rack and a shower-chair cushion.")
+
+# ───────────────────────── highlights: short process line for the fact strip (timeline, studio and outcome come from each project)
+HL_PROCESS = {
+    "airworks": L("알루미늄 압출 · CNC · 판금", "Aluminum extrusion · CNC · Sheet metal"),
+    "cozyme": L("3D 프린팅 목업 · 스틸 파이프 밴딩", "3D-printed mock-ups · Bent steel pipe"),
+    "scinco": L("플라스틱 사출 · CNC 알루미늄 · 판금", "Injection molding · CNC aluminum · Sheet metal"),
+    "flowork": L("SLA·SLS 3D 프린팅 · 진공성형 · CNC", "SLA and SLS 3D printing · Vacuum forming · CNC"),
+    "moinee": L("폼·실리콘 사출", "Foam and silicone injection molding"),
+    "data-tablet": L("FDM·SLA 3D 프린팅 목업", "FDM and SLA 3D-printed mockup"),
+}
+
+# ───────────────────────── case studies: one bold point at the top of each step, in step order (None = no point)
+STEP_POINTS = {
+    "airworks": [
+        L("클라이언트가 양 끝 프레임이 있는 제 안을 골랐습니다.", "The client picked my end-frame concept."),
+        L("정면에는 디스플레이만 두고, 포트와 버튼은 측면으로 옮겼습니다.", "Only the display faces the user; the ports and button moved to the sides."),
+        L("45° 모따기로 CNC 시간을 줄이고, 내부가 통째로 밀려 나와 정비가 쉽습니다.", "Simpler 45° chamfers cut CNC time, and the internals slide out for servicing."),
+        L("실제 내부 부품을 넣은 3D 프린트 시제품으로 맞춤을 먼저 확인했습니다.", "A 3D-printed prototype with the real internals checked the fit first."),
+        L("압출 패널, CNC 끝 프레임, 레일에 밀어 넣는 판금 트레이.", "Extruded panels, CNC-machined end frames, and a sheet-metal tray on rails."),
+        L("흑색 아노다이징 알루미늄, 현재 판매 중입니다.", "Black anodized aluminum, now on sale."),
+    ],
+    "cozyme": [
+        L("핵심 아이디어는 클라이언트의 것, 형태와 구조, 작동 방식은 제가 만들었습니다.", "The client had the core idea; I gave it a shape, a structure, and a working mechanism."),
+        L("5월 18일, 아치형 상단, 보강형 걸이개, 3단 접이식 날개로 정해졌습니다.", "On May 18 we settled on the arched top, the reinforced hanger, and tri-fold wings."),
+        L("새 부품은 모두 3D 프린팅해 미팅마다 실제 프레임에서 확인했습니다.", "Every new part was 3D printed and tried on a real frame at each meeting."),
+        L("부츠 모양 발 캡에, 실외에서 쓸 수 있게 물빠짐 구멍을 더했습니다.", "Boot-shaped caps, with drain holes for outdoor use."),
+        L("상단이 45°까지 기울어, 한 자리에서 양쪽에 빨래를 널 수 있습니다.", "The top tilts up to 45°, so you can hang both sides from where you stand."),
+        L("파이프를 직접 구부려 보고 ㄷ자 형태와 파이프 2개 클립으로 정했습니다.", "I bent test pipes myself, then settled on a ㄷ-shape and a two-pipe clip."),
+        L("흰색·검정 샘플 납품, 2026년 7월 20일 디자인 출원.", "White and black samples delivered, and a design application filed on July 20, 2026."),
+        None,
+    ],
+    "scinco": [
+        L("다양한 형태와 어두운 색·실버의 투톤 분할을 탐색했습니다.", "Many forms, and two-tone splits of dark and silver."),
+        L("모따기를 두른 기하학적 형태와 부드럽고 둥근 형태, 두 가지로 좁혔습니다.", "Down to two: a chamfered geometric form or a soft rounded one."),
+        L("필렛으로 다듬은 모따기 모서리, 기존 샘플 암에 맞춘 윗면.", "Chamfered corners softened by a fillet, with the top built around the existing sample arm."),
+        L("로고 명판으로 빛이 새어 나오는 안을 포함해 세 가지 방향을 제안했습니다.", "Three branding directions, including light shining through the logo badge."),
+        L("구배를 넣어 사출할 수 있도록 모서리 곡면을 다시 설계했습니다.", "I reworked the edge surfaces so the shell could be molded with draft."),
+        L("NanoVelox로 출시되었습니다.", "Released as the NanoVelox."),
+    ],
+    "flowork": [
+        L("작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 옮겼습니다.", "Inspectors lifted a heavy cane-type detector every few meters."),
+        L("두 방향 모두, 갈라진 손잡이 대신 링 손잡이 하나.", "Two directions, both with a single ring in place of the forked handles."),
+        L("두 안을 합치고, 모든 전자 부품이 들어가도록 본체를 새로 만들었습니다.", "The two ideas merged, in a body reshaped to fit all the electronics."),
+        L("링을 잡는 위치만 바꾸면 손목이 곧게 유지되고, 테스트 후 슬라이드 손잡이를 더했습니다.", "Move your hand around the ring and the wrist stays straight; a sliding grip came after testing."),
+        L("GPS, 배터리, 스프링으로 눌리는 센서 모듈, 덜그럭거리지 않는 무게추.", "GPS, batteries, a spring-loaded sensor module, and a weight that doesn’t rattle."),
+        L("SLA로 출력해 조립한 첫 작동 시제품.", "SLA-printed and assembled as the first working prototype."),
+        L("스트랩 고리 4개의 견고한 아이패드 케이스, TPU 내부와 ABS CNC 외부 셸.", "A rugged iPad case with four strap points, in TPU with a CNC-machined ABS shell."),
+        L("배 위에서 노트북처럼 열리고 90°에서 멈춥니다.", "It opens like a laptop at the waist and stops at 90°."),
+        L("나일론 PA12 SLS 3D 프린팅, 고시인성 노란색으로 납품했습니다.", "Delivered as SLS-printed units in nylon PA12, in high-visibility yellow."),
+        L("납품용 탐지기와 태블릿 케이스 2D 도면.", "2D drawings of the detector and the tablet case, made for delivery."),
+    ],
+    "moinee": [
+        L("기존 샤워쿠션은 미끄러지고, 맨살에 불편하고, 의료용품처럼 보였습니다.", "Existing shower cushions slide, feel rough on bare skin, and look medical."),
+        L("땅콩 모양부터 레고 블록 같은 윗면까지, 다양한 방향.", "Many directions, from a peanut shape to a LEGO-brick-like top."),
+        L("엉덩이를 닮은 둥근 뒤쪽, 브랜드명 힙비와 어울리는 형태.", "A rounded back that looks like a hip, a nod to the brand name hippih."),
+        L("스트랩 구멍은 형태를 바꾸고 금형을 복잡하게 만듭니다.", "Strap holes would change the form and complicate the mold."),
+        L("두 쿠션 사이를 지나는 실리콘 밴드 하나로 형태를 그대로 지켰습니다.", "One silicone band between the halves keeps the cushion intact."),
+        L("Pantone 네 가지 색상, 접으면 밴드가 쿠션을 묶어 줍니다.", "Four Pantone colors, and the band holds it folded for storage."),
+        L("형태는 실물 크기로 3D 프린팅하고 도색해 확인했습니다.", "Full-size 3D-printed and painted mock-ups for the shape."),
+        L("폼 금형의 구배, 파팅 라인, 주입구 위치를 정했습니다.", "Draft, parting lines, and injection points set for the foam mold."),
+        L("2026년 4월, 두 가지 색상으로 사출한 폼 쿠션.", "Molded foam cushions in two colors, April 2026."),
+    ],
+    "data-tablet": [
+        L("고객사가 준 형태가 왜 현실적이지 않은지 마네킹으로 보여 줬습니다.", "I used a mannequin to show why the client’s shape wouldn’t work."),
+        L("제 제안: 한 면이 몸에 기대도록 세우기.", "My proposal: stand it up so one face rests against the body."),
+        L("힌지 축 두 개, 그중 하나는 Surface Go 4 자체의 킥스탠드 힌지.", "Two hinge points, one of them the Surface Go 4’s own kickstand."),
+        L("킥스탠드 힌지에 새 부품을 결합하고, 본체의 턱으로 화면 각도를 잡았습니다.", "A new part on the kickstand hinge, and stops in the body for set angles."),
+        L("힌지 속 납작한 케이블, 옆으로 옮긴 스트랩 고정부, IP4x~IP53 수준.", "Flat cables through the hinge, strap anchors moved to the sides, and about IP4x to IP53."),
+        L("닫으면 몸에서 수직으로 튀어나오는 것이 요청받은 형태의 가장 큰 문제였습니다.", "Closed, it sticks straight out from the body, the big problem with the requested shape."),
+        L("충전과 배터리 교체 모두 자석 포고핀으로 해결하자고 제안했습니다.", "My idea: magnetic pogo pins for both charging and the swappable battery."),
+        L("2026년 6월 목업 이후 고객사가 프로젝트를 중단했습니다.", "The client pulled out after this June 2026 mockup."),
+        L("센서를 케이블에 끼우는 두 방법: 스냅 클립과 묶는 스트랩.", "Two ways to clip a sensor onto a cable: a snap-on clip or a strap."),
+    ],
+}

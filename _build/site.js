@@ -11,13 +11,15 @@
   setLang(d.dataset.lang || 'ko');
 
   // filters
-  const fb = document.querySelectorAll('.filters button');
+  const fb = document.querySelectorAll('.filters .fb button');
+  const rows = document.querySelectorAll('.lst tbody tr');
   const tiles = document.querySelectorAll('.tile');
   const years = document.querySelectorAll('.yr');
   const rail = document.querySelectorAll('.rail a');
   const applyFilter = (f) => {
     fb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
     tiles.forEach(t => { t.hidden = !(f === 'all' || t.dataset.c === f); });
+    rows.forEach(r => { r.hidden = !(f === 'all' || r.dataset.c === f); });
     years.forEach(y => {
       const any = y.querySelector('.tile:not([hidden])');
       y.hidden = !any;
@@ -66,6 +68,34 @@
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }));
     update();
+  }
+
+  // archive view: grid or list
+  const vb = document.querySelectorAll('.filters .vw button');
+  if (vb.length && tl) {
+    const setView = (v) => {
+      tl.classList.toggle('list', v === 'list');
+      vb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      try { localStorage.setItem('view', v); } catch (e) {}
+    };
+    vb.forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+    let v0 = 'grid'; try { v0 = localStorage.getItem('view') === 'list' ? 'list' : 'grid'; } catch (e) {}
+    setView(v0);
+  }
+
+  // case study: highlight the current step in the side list
+  const toc = document.querySelectorAll('.toc a');
+  if (toc.length) {
+    const secs = [...toc].map(a => document.querySelector(a.getAttribute('href')));
+    const upd = () => {
+      const line = (barEl ? barEl.offsetHeight : 0) + window.innerHeight * 0.3;
+      let cur = 0;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+      toc.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    let r2 = 0;
+    window.addEventListener('scroll', () => { if (!r2) r2 = requestAnimationFrame(() => { r2 = 0; upd(); }); }, { passive: true });
+    upd();
   }
 
   // lightbox

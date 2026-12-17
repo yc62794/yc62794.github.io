@@ -12,6 +12,10 @@ try:
 except ImportError:
     HIGHLIGHTS = []
 try:
+    from data import INTRO_LINE, HL_PROCESS, STEP_POINTS
+except ImportError:
+    INTRO_LINE = None; HL_PROCESS = {}; STEP_POINTS = {}
+try:
     from data import NOTES, NOTE_CREDIT
 except ImportError:
     NOTES = []; NOTE_CREDIT = ('','')
@@ -118,6 +122,8 @@ def build_home():
     hello = f"""<section class="hello"><div class="wrap">
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">Hello, stranger.<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
+{T(INTRO_LINE,'p','say2') if INTRO_LINE else ''}
+<div class="links hdl"><a class="btn solid" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF ↓','Portfolio PDF ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a></div>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
 </div></section>"""
 
@@ -129,15 +135,22 @@ def build_home():
     for pid, line in HIGHLIGHTS:
         p = BY_ID[pid]
         w, h, tw, th = img(p["cover"])
+        fl = [(("제작 방식", "Process"), T(HL_PROCESS[pid])) if pid in HL_PROCESS else None,
+              (("기간", "Timeline"), T(p['date'])), (("소속", "Studio"), T(p['org'])), (("결과", "Outcome"), status_tag(p))]
+        facts = '<dl class="hf">' + "".join(f"<div><dt>{T(k)}</dt><dd>{v}</dd></div>" for k, v in (x for x in fl if x)) + '</dl>'
         hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
-<div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}<span class="hm">{status_tag(p)}<span>{T(p['org'])}</span></span></div></a>""")
+<div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}{facts}</div></a>""")
     highlights = f"""<div id="work" class="anchor"></div><section class="hls" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
 <div class="hgrid">{''.join(hcards)}</div>
 <p class="hl-all">{T(('아래는 학교 과제부터 지금까지의 전체 작업입니다.','Below is all my work, from school to now.'))}</p>
 </div></section>""" if hcards else '<div id="work" class="anchor"></div>'
-    filters = f'<div class="filters"><div class="wrap" role="group" aria-label="Filter">{fbtn}</div></div>'
+    vbtn = (f'<div class="vw" role="group" aria-label="View"><button type="button" data-v="grid" aria-pressed="true" title="Grid">'
+            f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>{T(("격자","Grid"))}</button>'
+            f'<button type="button" data-v="list" aria-pressed="false" title="List">'
+            f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>{T(("목록","List"))}</button></div>')
+    filters = f'<div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{vbtn}</div></div>'
 
     groups = []
     for g, ps in GROUPS:
@@ -148,9 +161,13 @@ def build_home():
             tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
+        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
+                      f'<td class="c">{T(CATS[p["cat"]])}</td><td class="r">{T(ROLE[p["id"]]) if p["id"] in ROLE else ""}</td><td class="s">{status_tag(p)}</td></tr>' for p in ps)
+        lst = (f'<table class="lst"><thead><tr><th class="d">{T(("기간","Date"))}</th><th class="w">{T(("작업","Work"))}</th>'
+               f'<th class="c">{T(("분야","Type"))}</th><th class="r">{T(("역할","Role"))}</th><th class="s">{T(("결과","Outcome"))}</th></tr></thead><tbody>{trs}</tbody></table>')
         groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
-<div class="row">{''.join(tiles)}</div></section>""")
+<div class="row">{''.join(tiles)}</div>{lst}</section>""")
     rail = "".join(f'<a href="#y{g}">{gshort(g)}</a>' for g, _ in GROUPS)
     timeline = f'<div class="wrap tl">{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
 
@@ -178,7 +195,7 @@ def build_home():
         f"<main>{hello}{highlights}{filters}{timeline}{about}{contact}</main>" + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
-def render_steps(sections):
+def render_steps(sections, points=None):
     steps = []
     for n, s in enumerate(sections, 1):
         keys = s.get("imgs") or ([s["img"]] if s.get("img") else [])
@@ -265,7 +282,9 @@ def render_steps(sections):
                 sw, sh, tw, th = img(q["img"])
                 prs.append(f'<div class="pair"><div class="pt">{paras(q["t"])}</div><a href="../img/{q["img"]}.webp" data-lb><img src="../img/{q["img"]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>')
             media += f'<div class="pairs">{"".join(prs)}</div>'
-        steps.append(f"""{part}<section class="step{' flow' if s.get('flow') else ''}"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{paras(s['body'])}{yt}</div>
+        pt = points[n - 1] if points and n - 1 < len(points) and points[n - 1] else None
+        ptl = T(pt, 'p', 'pt1') if pt else ""
+        steps.append(f"""{part}<section class="step{' flow' if s.get('flow') else ''}" id="s{n}"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{ptl}{paras(s['body'])}{yt}</div>
 {media}</section>""")
     return steps
 
@@ -278,7 +297,13 @@ def build_project(i, p):
     if p.get("link"):
         lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
         link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
-    steps = render_steps(p.get("sections", []))
+    secs = p.get("sections", [])
+    steps = render_steps(secs, STEP_POINTS.get(p["id"]))
+    if len(secs) >= 3:
+        toc = "".join(f'<a href="#s{n}"><i>{n:02d}</i>{T(s["h"])}</a>' for n, s in enumerate(secs, 1))
+        stepblock = f'<div class="steps-w"><nav class="toc" aria-label="Steps"><small>{T(("과정","Process"))}</small>{toc}</nav><div class="steps">{"".join(steps)}</div></div>'
+    else:
+        stepblock = "".join(steps)
     cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
     prev_p = ORDER[i - 1] if i > 0 else None
     next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None
@@ -293,7 +318,7 @@ def build_project(i, p):
 <div class="p-meta">{status_tag(p)}<span>{T(p['date'])}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
 <figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
 <div class="p-intro"><div>{T(p['intro'],'p','lead')}{link}</div><dl>{rows}</dl></div>
-{''.join(steps)}
+{stepblock}
 {nav}
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""

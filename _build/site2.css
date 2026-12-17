@@ -221,3 +221,63 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .filters .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .tile .cap .rl{flex-basis:100%;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:-2px}
 @media(max-width:600px){.tile .cap .rl{font-size:12px}}
+
+/* home: one-line intro and PDF links under the hero */
+.say2{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--mute);max-width:56ch;margin:clamp(14px,1.6vw,22px) 0 0;text-wrap:pretty}
+.links.hdl{margin-top:clamp(20px,2.4vw,30px);gap:10px}
+.links.hdl .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+/* highlights: fact strip */
+.hl .hf{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:8px 18px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.hl .hf div{min-width:0}
+.hl .hf dt{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--mute);opacity:.8;margin-bottom:2px}
+.hl .hf dd{margin:0;font-size:13px;line-height:1.35;color:#cfcfcb}
+.hl .hf .tag{font-size:12px;padding:1px 8px}
+@media(max-width:1200px){.hl .hf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* archive: even grid */
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 12px}
+.row::after{display:none}
+.tile{max-width:none}
+.tile .im{aspect-ratio:4/3}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr;gap:12px 8px}.tile .im{aspect-ratio:1}}
+
+/* filters bar: categories scroll, view switch stays on the right */
+.filters .wrap{display:flex;align-items:center;gap:12px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.filters .fb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.filters .vw{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px}
+.filters .vw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--mute)}
+.filters .vw svg{width:12px;height:12px;fill:currentColor}
+.filters .vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.filters .vw button>span{display:none}.filters .vw button{padding:7px 9px}}
+
+/* archive: list view */
+.lst{display:none;width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.tl.list .row{display:none}
+.tl.list .lst{display:table}
+.lst th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+.lst td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.lst td.d{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;width:11em}
+.lst td.w a{font-weight:600;text-decoration:none}
+.lst td.w a:hover{text-decoration:underline;text-underline-offset:3px}
+.lst td.c,.lst td.r{color:var(--mute)}
+.lst td.s{white-space:nowrap}
+.lst tr[hidden]{display:none}
+.lst tbody tr:hover{background:rgba(255,255,255,.03)}
+@media(max-width:860px){.lst .c,.lst .s{display:none}}
+@media(max-width:600px){.lst .r{display:none}.lst td.d{width:auto}}
+
+/* case study: bold point at the top of each step */
+.step p.pt1{color:var(--ink);font-weight:650;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.45;margin:0 0 14px;max-width:40ch}
+
+/* case study: side list of steps (computer screens only) */
+.toc{display:none}
+@media(min-width:1200px){
+  .steps-w{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start}
+  .toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:calc(var(--bar) + 28px);padding:clamp(28px,4vw,56px) 0 0;max-height:calc(100vh - var(--bar) - 40px);overflow-y:auto;scrollbar-width:none}
+  .toc small{font-size:12.5px;font-weight:600;color:var(--mute);letter-spacing:.02em;margin:0 0 8px 10px}
+  .toc a{display:flex;gap:10px;text-decoration:none;color:var(--mute);font-size:14px;line-height:1.35;padding:7px 10px;border-radius:8px}
+  .toc a i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;opacity:.7;padding-top:1px}
+  .toc a:hover{color:var(--ink)}
+  .toc a.on{color:var(--ink);background:var(--panel)}
+}

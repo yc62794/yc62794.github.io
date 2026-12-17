@@ -59,8 +59,29 @@ def img(key):
     SIZES[key] = (im.width, im.height, t.width, t.height)
     return SIZES[key]
 
+STH = {}
+def sthumb(key):
+    """Small thumbnail for the list view (about 240 px wide)."""
+    if key in STH: return STH[key]
+    out = f"{OUT}/img/s/{key}.webp"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    t = Image.open(os.path.join(CROPS, key + ".webp")); t.thumbnail((240, 240), Image.LANCZOS)
+    t.save(out, "WEBP", quality=80, method=5)
+    STH[key] = (t.width, t.height)
+    return STH[key]
+
 # ---------- ordering
+import re as _re
+def _start(p):
+    """Start month from the Korean date (2024.05 – 11 -> 2024-05). A bare year in the same year as the
+    sort key takes the sort key's month; an earlier bare year sorts to the start of that year."""
+    m = _re.match(r"(\d{4})(?:\.(\d{2}))?", p["date"][0])
+    y, mo = m.group(1), m.group(2)
+    if not mo: mo = p["sort"][5:7] if p["sort"][:4] == y else "00"
+    return f"{y}-{mo}"
 dated = sorted([p for p in PROJECTS if not p["sort"].startswith("school")], key=lambda p: p["sort"], reverse=True)
+# within each year, newest start date first (ties keep the old order)
+dated = sorted(dated, key=lambda p: (p["sort"][:4], _start(p), p["sort"]), reverse=True)
 school = sorted([p for p in PROJECTS if p["sort"].startswith("school")], key=lambda p: p["sort"])
 ORDER = dated + school
 def group(p): return "school" if p["sort"].startswith("school") else p["sort"][:4]
@@ -139,7 +160,7 @@ def build_home():
               (("기간", "Timeline"), T(p['date'])), (("소속", "Studio"), T(p['org'])), (("결과", "Outcome"), status_tag(p))]
         facts = '<dl class="hf">' + "".join(f"<div><dt>{T(k)}</dt><dd>{v}</dd></div>" for k, v in (x for x in fl if x)) + '</dl>'
         hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
-<div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
+<div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}{facts}</div></a>""")
     highlights = f"""<div id="work" class="anchor"></div><section class="hls" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
@@ -159,11 +180,11 @@ def build_home():
             w, h, tw, th = img(p["cover"])
             ar = round(w / h, 3)
             tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
-<div class="im"><img src="img/t/{p['cover']}.webp" alt="" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
+<div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
-        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
+        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{p["cover"]}.webp" alt="" width="{sthumb(p["cover"])[0]}" height="{sthumb(p["cover"])[1]}" loading="lazy" decoding="async"></a></td><td class="d">{T(p["date"])}</td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
                       f'<td class="c">{T(CATS[p["cat"]])}</td><td class="r">{T(ROLE[p["id"]]) if p["id"] in ROLE else ""}</td><td class="s">{status_tag(p)}</td></tr>' for p in ps)
-        lst = (f'<table class="lst"><thead><tr><th class="d">{T(("기간","Date"))}</th><th class="w">{T(("작업","Work"))}</th>'
+        lst = (f'<table class="lst"><thead><tr><th class="t"><span class="vh">{T(("사진","Picture"))}</span></th><th class="d">{T(("기간","Date"))}</th><th class="w">{T(("작업","Work"))}</th>'
                f'<th class="c">{T(("분야","Type"))}</th><th class="r">{T(("역할","Role"))}</th><th class="s">{T(("결과","Outcome"))}</th></tr></thead><tbody>{trs}</tbody></table>')
         groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
@@ -180,7 +201,7 @@ def build_home():
 <div class="cv">
 <h3>{T(('경력','Experience'))}</h3>{dl(A['exp'])}
 <h3>{T(('학력 · 병역','Education · Service'))}</h3>{dl(A['edu'])}
-<h3>{T(('툴','Tools'))}</h3>{T(A['tools'],'p')}
+<h3>{T(('툴','Tools'))}</h3><dl class="tools">{''.join(f"<dt>{T(d)}</dt><dd>{T(v)}</dd>" for d, v in A['tools'])}</dl>
 <h3>{T(('수상','Award'))}</h3>{T(A['award'],'p')}
 </div></div></div></section>"""
     contact = f"""<section class="sec contact" id="contact"><div class="wrap">
@@ -292,7 +313,7 @@ def render_steps(sections, points=None):
 def build_project(i, p):
     w, h, tw, th = img(p["cover"])
     rows = "".join(f"<div><dt>{T(k)}</dt><dd>{T(v).replace(chr(10), '<br>')}</dd></div>" for k, v in
-                   [(("연도", "Year"), p["date"]), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
+                   [(("연도", "Year"), p.get("date_page", p["date"])), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
     link = ""
     if p.get("link"):
         lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
@@ -315,8 +336,8 @@ def build_project(i, p):
     body = f"""<main><div class="wrap">
 <div class="p-head"><a class="back" href="../index.html#y{group(p)}">← {T(('전체 작업','All work'))}</a>
 <h1>{T(p['title'])}</h1>{T(p['sub'],'p','sub')}
-<div class="p-meta">{status_tag(p)}<span>{T(p['date'])}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
-<figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
+<div class="p-meta">{status_tag(p)}<span>{T(p.get('date_page', p['date']))}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
+<figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
 <div class="p-intro"><div>{T(p['intro'],'p','lead')}{link}</div><dl>{rows}</dl></div>
 {stepblock}
 {nav}

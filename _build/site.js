@@ -6,6 +6,7 @@
     d.dataset.lang = l; d.lang = l;
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('lang', l); } catch (e) {}
+    document.querySelectorAll('img[data-alt-ko]').forEach(i => { i.alt = l === 'ko' ? i.dataset.altKo : i.dataset.altEn; });
   };
   btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
   setLang(d.dataset.lang || 'ko');
@@ -102,14 +103,16 @@
   const navA = document.querySelector('.nav a[href$="#about"]'), navC = document.querySelector('.nav a[href$="#contact"]');
   const navW = document.querySelector('.nav a[href$="#work"]');
   const secA = document.getElementById('about'), secC = document.getElementById('contact');
+  const secW = document.querySelector('.hls'), brand = document.querySelector('.brand');
   if (navA && navC && navW && secA && secC) {
     const spy = () => {
       const line = (barEl ? barEl.offsetHeight : 0) + window.innerHeight * 0.3;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-      let cur = navW;
+      let cur = (secW && secW.getBoundingClientRect().top > line) ? brand : navW;
       if (secA.getBoundingClientRect().top <= line) cur = navA;
       if (atEnd || secC.getBoundingClientRect().top <= line) cur = navC;
-      [navW, navA, navC].forEach(a => {
+      [brand, navW, navA, navC].forEach(a => {
+        if (!a) return;
         a.classList.toggle('on', a === cur);
         if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });

@@ -248,7 +248,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 /* home: highlights */
 .hls{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) 0 clamp(28px,3.5vw,44px)}
 .hls .yr-h{padding-top:0}
-.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px)}
 .hl{display:flex;flex-direction:column;gap:12px;text-decoration:none}
 .hl .im{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--panel)}
 .hl img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -258,7 +258,6 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .hl .hs{color:var(--mute);font-size:14.5px;line-height:1.45}
 .hl .hm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:4px;font-size:13.5px;color:var(--mute)}
 .hl-all{margin:clamp(22px,3vw,36px) 0 0;color:var(--mute);font-size:15px}
-@media(max-width:960px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hgrid{grid-template-columns:1fr}}
 
 .nf{padding:clamp(48px,12vh,140px) 0 clamp(64px,14vh,160px)}
@@ -283,7 +282,8 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .hl .hf .tag{font-size:12px;padding:1px 8px}
 
 /* archive: even grid */
-.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 12px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+@media(max-width:900px){.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .row::after{display:none}
 .tile{max-width:none}
 .tile .im{aspect-ratio:4/3}
@@ -305,15 +305,20 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .lst th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
 .lst td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .lst td.d{color:var(--mute);font-variant-numeric:tabular-nums}
-.lst th.d{width:16%}.lst th.w{width:32%}.lst th.c{width:13%}.lst th.r{width:25%}.lst th.s{width:14%}
+.lst th.t{width:88px}.lst th.d{width:15%}.lst th.w{width:28%}.lst th.c{width:12%}.lst th.r{width:24%}.lst th.s{width:13%}
+.lst td{vertical-align:middle}
+.lst td.t{padding:8px 14px 8px 0}
+.lst td.t a{display:block;width:74px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--panel)}
+.lst td.t img{width:100%;height:100%;object-fit:cover;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lst td.w a{font-weight:600;text-decoration:none}
 .lst td.w a:hover{text-decoration:underline;text-underline-offset:3px}
 .lst td.c,.lst td.r{color:var(--mute)}
 .lst td.s{white-space:nowrap}
 .lst tr[hidden]{display:none}
 .lst tbody tr:hover{background:rgba(255,255,255,.03)}
-@media(max-width:860px){.lst .c,.lst .s{display:none}.lst th.d{width:24%}.lst th.w{width:42%}.lst th.r{width:34%}}
-@media(max-width:600px){.lst .r{display:none}.lst th.d{width:34%}.lst th.w{width:66%}}
+@media(max-width:860px){.lst .c,.lst .s{display:none}.lst th.d{width:22%}.lst th.w{width:38%}.lst th.r{width:30%}}
+@media(max-width:600px){.lst .r{display:none}.lst th.t{width:64px}.lst td.t{padding-right:10px}.lst td.t a{width:54px}.lst th.d{width:32%}.lst th.w{width:52%}}
 
 /* case study: bold point at the top of each step */
 .step p.pt1{color:var(--ink);font-weight:650;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.45;margin:0 0 14px;max-width:40ch}
@@ -329,3 +334,15 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
   .toc a:hover{color:var(--ink)}
   .toc a.on{color:var(--ink);background:var(--panel)}
 }
+
+/* header: logo only on narrow screens; logo and name highlight on hover */
+.brand{padding:5px 12px 5px 5px;margin-left:-5px;border-radius:10px;transition:background .15s}
+.brand img{transition:outline-color .15s}
+.brand:hover,.brand:focus-visible,.brand.on{background:var(--panel)}
+.brand:hover img,.brand:focus-visible img,.brand.on img{outline-color:#5a5a60}
+@media(max-width:600px){.brand span.nm{display:none}.brand{padding:5px}}
+
+/* about: grouped tools list */
+.cv dl.tools{grid-template-columns:9em minmax(0,1fr)}
+.cv dl.tools dd{font-size:15px;line-height:1.5}
+@media(max-width:560px){.cv dl.tools{grid-template-columns:1fr}}

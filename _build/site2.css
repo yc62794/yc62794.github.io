@@ -299,3 +299,15 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .cv dl.tools{grid-template-columns:9em minmax(0,1fr)}
 .cv dl.tools dd{font-size:15px;line-height:1.5}
 @media(max-width:560px){.cv dl.tools{grid-template-columns:1fr}}
+
+/* top bar: one sliding highlight box under the current item */
+.bar .wrap{position:relative}
+.bar .pill{position:absolute;left:0;top:0;width:0;height:0;border-radius:10px;background:var(--panel);opacity:0;pointer-events:none;z-index:0}
+.bar .pill.go{transition:transform .4s cubic-bezier(.3,.7,.2,1),width .4s cubic-bezier(.3,.7,.2,1),height .4s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.bar .brand,.bar .nav,.bar .lang{position:relative;z-index:1}
+.bar.has-pill .brand.on,.bar.has-pill .nav a.on{background:transparent}
+.bar.has-pill .nav a.on{border-radius:8px}
+@media (prefers-reduced-motion:reduce){.bar .pill.go{transition:none}}
+/* year rail: Highlights entry at the top; keep the rail clear of the cards */
+.rail{align-items:flex-end}
+@media(min-width:1101px){.wrap.tl,.hls .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}

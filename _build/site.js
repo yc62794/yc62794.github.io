@@ -8,8 +8,31 @@
     try { localStorage.setItem('lang', l); } catch (e) {}
     document.querySelectorAll('img[data-alt-ko]').forEach(i => { i.alt = l === 'ko' ? i.dataset.altKo : i.dataset.altEn; });
   };
-  btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  // top bar: one highlight box that slides to whichever item is current
+  const barWrap = document.querySelector('.bar .wrap');
+  let pill = null, pillReady = false;
+  const movePill = () => {
+    if (!pill) return;
+    const cur = barWrap.querySelector('.brand.on, .nav a.on');
+    if (!cur) { pill.style.opacity = '0'; return; }
+    const w = barWrap.getBoundingClientRect(), r = cur.getBoundingClientRect();
+    pill.style.transform = `translate(${r.left - w.left}px, ${r.top - w.top}px)`;
+    pill.style.width = r.width + 'px'; pill.style.height = r.height + 'px';
+    pill.style.opacity = '1';
+    if (!pillReady) { pillReady = true; requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.add('go'))); }
+  };
+  if (barWrap) {
+    pill = document.createElement('span');
+    pill.className = 'pill'; pill.setAttribute('aria-hidden', 'true');
+    barWrap.prepend(pill);
+    document.querySelector('.bar').classList.add('has-pill');
+    window.addEventListener('resize', movePill);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  }
+
+  btns.forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); movePill(); }));
   setLang(d.dataset.lang || 'ko');
+  movePill();
 
   // filters
   const fb = document.querySelectorAll('.filters .fb button');
@@ -41,6 +64,7 @@
   // year rail: shown once the category bar is stuck under the top bar, highlight by scroll position
   const railEl = document.querySelector('.rail'), tl = document.querySelector('.tl');
   const barEl = document.querySelector('.bar'), flEl = document.querySelector('.filters');
+  const hlSec = document.getElementById('hl');
   if (railEl && tl && years.length) {
     let lockId = null, lockT = 0;
     const setOn = (id) => rail.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
@@ -48,12 +72,14 @@
       const barH = barEl ? barEl.offsetHeight : 0, flH = flEl ? flEl.offsetHeight : 0;
       const stuck = flEl ? flEl.getBoundingClientRect().top <= barH + 1 : true;
       const inTl = tl.getBoundingClientRect().bottom > window.innerHeight * 0.5;
-      railEl.classList.toggle('show', stuck && inTl);
+      const inHl = hlSec ? hlSec.getBoundingClientRect().top <= barH + 1 : false;
+      railEl.classList.toggle('show', (stuck || inHl) && inTl);
       if (lockId && Date.now() < lockT) { setOn(lockId); return; }
       lockId = null;
       const line = barH + flH + window.innerHeight * 0.25;
       let cur = null;
       years.forEach(y => { if (!y.hidden && (!cur || y.getBoundingClientRect().top <= line)) cur = y; });
+      if (hlSec && cur && cur.getBoundingClientRect().top > line) cur = hlSec;
       if (cur) setOn(cur.id);
     };
     let raf = 0;
@@ -64,7 +90,7 @@
       if (!y) return;
       ev.preventDefault();
       const barH = barEl ? barEl.offsetHeight : 0, flH = flEl ? flEl.offsetHeight : 0;
-      const top = y.getBoundingClientRect().top + window.scrollY - barH - flH + 2;
+      const top = y.getBoundingClientRect().top + window.scrollY - barH - (y === hlSec ? 0 : flH) + 2;
       lockId = y.id; lockT = Date.now() + 1200; setOn(lockId);
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }));
@@ -116,6 +142,7 @@
         a.classList.toggle('on', a === cur);
         if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
       });
+      movePill();
     };
     let r3 = 0;
     window.addEventListener('scroll', () => { if (!r3) r3 = requestAnimationFrame(() => { r3 = 0; spy(); }); }, { passive: true });

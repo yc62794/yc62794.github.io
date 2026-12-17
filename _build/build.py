@@ -162,7 +162,7 @@ def build_home():
         hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}{facts}</div></a>""")
-    highlights = f"""<div id="work" class="anchor"></div><section class="hls" aria-labelledby="hl-h"><div class="wrap">
+    highlights = f"""<div id="work" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
 <div class="hgrid">{''.join(hcards)}</div>
 <p class="hl-all">{T(('아래는 학교 과제부터 지금까지의 전체 작업입니다.','Below is all my work, from school to now.'))}</p>
@@ -190,6 +190,7 @@ def build_home():
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
 <div class="row">{''.join(tiles)}</div>{lst}</section>""")
     rail = "".join(f'<a href="#y{g}">{gshort(g)}</a>' for g, _ in GROUPS)
+    if hcards: rail = f'<a href="#hl">{T(("주요 작업","Highlights"))}</a>' + rail
     timeline = f'<div class="wrap tl">{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
 
     A = ABOUT

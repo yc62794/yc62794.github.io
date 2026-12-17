@@ -98,6 +98,28 @@
     upd();
   }
 
+  // home page: highlight Work, About or Contact in the top menu by scroll position
+  const navA = document.querySelector('.nav a[href$="#about"]'), navC = document.querySelector('.nav a[href$="#contact"]');
+  const navW = document.querySelector('.nav a[href$="#work"]');
+  const secA = document.getElementById('about'), secC = document.getElementById('contact');
+  if (navA && navC && navW && secA && secC) {
+    const spy = () => {
+      const line = (barEl ? barEl.offsetHeight : 0) + window.innerHeight * 0.3;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+      let cur = navW;
+      if (secA.getBoundingClientRect().top <= line) cur = navA;
+      if (atEnd || secC.getBoundingClientRect().top <= line) cur = navC;
+      [navW, navA, navC].forEach(a => {
+        a.classList.toggle('on', a === cur);
+        if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+    };
+    let r3 = 0;
+    window.addEventListener('scroll', () => { if (!r3) r3 = requestAnimationFrame(() => { r3 = 0; spy(); }); }, { passive: true });
+    window.addEventListener('resize', spy);
+    spy();
+  }
+
   // lightbox
   const lb = document.querySelector('.lb');
   if (lb) {

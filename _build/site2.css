@@ -228,12 +228,11 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .links.hdl .btn{min-height:44px;padding:0 18px;font-size:15px}
 
 /* highlights: fact strip */
-.hl .hf{display:grid;grid-template-columns:repeat(4,minmax(0,auto));justify-content:start;gap:8px 18px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.hl .hf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .hl .hf div{min-width:0}
 .hl .hf dt{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--mute);opacity:.8;margin-bottom:2px}
 .hl .hf dd{margin:0;font-size:13px;line-height:1.35;color:#cfcfcb}
 .hl .hf .tag{font-size:12px;padding:1px 8px}
-@media(max-width:1200px){.hl .hf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* archive: even grid */
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 12px}
@@ -252,20 +251,21 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 @media(max-width:600px){.filters .vw button>span{display:none}.filters .vw button{padding:7px 9px}}
 
 /* archive: list view */
-.lst{display:none;width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.4}
+.lst{display:none;width:100%;table-layout:fixed;border-collapse:collapse;font-size:14.5px;line-height:1.4}
 .tl.list .row{display:none}
 .tl.list .lst{display:table}
 .lst th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mute);padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
 .lst td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.lst td.d{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums;width:11em}
+.lst td.d{color:var(--mute);font-variant-numeric:tabular-nums}
+.lst th.d{width:16%}.lst th.w{width:32%}.lst th.c{width:13%}.lst th.r{width:25%}.lst th.s{width:14%}
 .lst td.w a{font-weight:600;text-decoration:none}
 .lst td.w a:hover{text-decoration:underline;text-underline-offset:3px}
 .lst td.c,.lst td.r{color:var(--mute)}
 .lst td.s{white-space:nowrap}
 .lst tr[hidden]{display:none}
 .lst tbody tr:hover{background:rgba(255,255,255,.03)}
-@media(max-width:860px){.lst .c,.lst .s{display:none}}
-@media(max-width:600px){.lst .r{display:none}.lst td.d{width:auto}}
+@media(max-width:860px){.lst .c,.lst .s{display:none}.lst th.d{width:24%}.lst th.w{width:42%}.lst th.r{width:34%}}
+@media(max-width:600px){.lst .r{display:none}.lst th.d{width:34%}.lst th.w{width:66%}}
 
 /* case study: bold point at the top of each step */
 .step p.pt1{color:var(--ink);font-weight:650;font-size:clamp(16.5px,1.3vw,18.5px);line-height:1.45;margin:0 0 14px;max-width:40ch}

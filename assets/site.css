@@ -360,3 +360,5 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .rail{align-items:stretch;right:calc(max(max(0px,(100vw - var(--max))/2) + max(4vw,16px),1.2vw + 88px)/2);transform:translate(50%,-50%)}
 .rail a{text-align:center}
 @media(min-width:1101px){.wrap.tl,.hls .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}
+/* list view: date column only as wide as the longest date, so the picture sits next to it */
+@media(min-width:601px){.lst th.d{width:9.8em}}

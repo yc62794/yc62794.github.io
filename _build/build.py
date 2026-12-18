@@ -317,7 +317,7 @@ def build_project(i, p):
                    [(("연도", "Year"), p.get("date_page", p["date"])), (("소속", "Studio"), p["org"])] + list(p.get("meta", [])))
     link = ""
     if p.get("link"):
-        lab = ("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗")
+        lab = p.get("link_lab") or (("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗"))
         link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
     secs = p.get("sections", [])
     steps = render_steps(secs, STEP_POINTS.get(p["id"]))

@@ -48,6 +48,7 @@ PROJECTS = [
 # ───────────────────────── 2026
 dict(id="pebble-watchfaces", sort="2026-11", date=L("2026", "2026"), date_page=L("2026 (2018 · 2023)", "2026 (2018 · 2023)"), cat="ui", status="published",
      org=L("개인 프로젝트", "Personal project"), cover="pb/cover",
+     link="https://yc62794.github.io/watchfaces/", link_lab=("워치페이스 문서 사이트 ↗", "Watchfaces documentation site ↗"),
      title=L("워치페이스", "Watchfaces"),
      sub=L("2018년 학교 과제에서 페블 앱 스토어까지", "From a 2018 school project to the Pebble app store"),
      intro=L("2018년 여름 과제로 디자인한 스마트워치의 화면에서 시작된 워치페이스입니다. 2023년에 그 디자인으로 갤럭시 워치 4용 워치페이스를 만들어 2024년에 업데이트했고, 2026년에는 새로 나온 페블 시계용으로 세 개를 새로 만들었습니다. 페블 워치페이스는 레이아웃과 기능을 직접 디자인하고, 모든 버전을 제 페블 타임 2에서 테스트했으며(라운드 2는 시계가 없어 에뮬레이터로 확인), 페블 앱 스토어에 공개했습니다. C 코드는 제 사양을 바탕으로 AI 코딩 도우미와 함께 작성했고, CloudPebble에서 빌드했습니다.",

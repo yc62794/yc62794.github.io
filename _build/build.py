@@ -134,6 +134,7 @@ def bar(rel, here):
 def foot(rel):
     return f"""<div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 {T(SITE['name'])}</span><span>{T(SITE['role'])} · {T(('대한민국','South Korea'))}</span></div></footer>
 <script src="{rel}assets/site.js?v={VER}"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e5f0f21d9114865952fa65a0bcf9203"}}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>"""
 
 def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"]])}</span>'

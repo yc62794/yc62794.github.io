@@ -1363,7 +1363,7 @@ dict(id="spherical-speaker", sort="2021-05", date=L("2021.05", "May 2021"), cat=
                     "Top — a section view: the front baffle and the back cover screw into the sphere, which sits on a ring-shaped stand.\nBottom left — my first stand idea was a C-shaped structure, so the speaker would look like it was floating or hanging. It was too big for my 3D printer and would have used too much material, and I wasn’t sure how to build the structure, so I went with a ring (torus) base instead.\nBottom right — the three back covers: port, passive radiator and closed."),
              imgs=["sph/cad-section", "sph/cad-base", "sph/cad-covers"]),
         dict(h=L("완성", "Finished"),
-             body=L("스테레오 한 쌍과 출력한 스탠드.", "The stereo pair on their printed stands."),
+             body=L("스테레오 한 쌍과 출력한 스탠드.\n오른쪽 아래 — 뒷모습. 뒤 커버를 3D 프린트한 나사로 고정합니다.", "The stereo pair on their printed stands.\nBottom right — the back view, showing how the cover screws on with 3D-printed screws."),
              imgs=["sph/s1", "sph/s2", "sph/p1", "sph/p2"]),
      ]),
 

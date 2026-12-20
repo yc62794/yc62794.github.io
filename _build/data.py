@@ -1364,7 +1364,7 @@ dict(id="spherical-speaker", sort="2021-05", date=L("2021.05", "May 2021"), cat=
              imgs=["sph/cad-section", "sph/cad-base", "sph/cad-covers"]),
         dict(h=L("완성", "Finished"),
              body=L("스테레오 한 쌍과 출력한 스탠드.", "The stereo pair on their printed stands."),
-             imgs=["sph/s1", "sph/s2"]),
+             imgs=["sph/s1", "sph/s2", "sph/p1", "sph/p2"]),
      ]),
 
 # ───────────────────────── school (Cedarville University, 2013 – 2019)

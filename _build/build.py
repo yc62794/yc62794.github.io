@@ -158,7 +158,7 @@ def build_home():
         p = BY_ID[pid]
         w, h, tw, th = img(p["cover"])
         fl = [(("제작 방식", "Process"), T(HL_PROCESS[pid])) if pid in HL_PROCESS else None,
-              (("기간", "Timeline"), T(p['date'])), (("소속", "Studio"), T(p['org'])), (("결과", "Outcome"), status_tag(p))]
+              (("결과", "Outcome"), status_tag(p))]
         facts = '<dl class="hf">' + "".join(f"<div><dt>{T(k)}</dt><dd>{v}</dd></div>" for k, v in (x for x in fl if x)) + '</dl>'
         hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
@@ -429,7 +429,7 @@ def main():
     css = open(os.path.join(HERE, "site.css")).read() + open(os.path.join(HERE, "site2.css")).read()
     open(f"{OUT}/assets/site.css", "w").write(css)
     shutil.copyfile(os.path.join(HERE, "site.js"), f"{OUT}/assets/site.js")
-    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("seal-black.png", "seal.png"), ("strip.svg", "pattern.svg"), ("tile-a05.png", "tile.png")]:
+    for a, b in [("logo-black.png", "logo.png"), ("favicon.png", "favicon.png"), ("apple-touch-icon.png", "apple-touch-icon.png"), ("seal-black.png", "seal.png"), ("strip.svg", "pattern.svg"), ("tile-a05.png", "tile.png"), ("tile-faint.png", "tile-faint.png")]:
         shutil.copyfile(os.path.join(HERE, "assets", a), f"{OUT}/assets/{b}")
     build_home()
     for i, p in enumerate(ORDER): build_project(i, p)

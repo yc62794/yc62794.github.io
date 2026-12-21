@@ -47,8 +47,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 .links.dl{margin-top:12px}
 
 /* home: hello */
-.hello{padding:clamp(40px,7vw,96px) 0 clamp(28px,4vw,48px)}
-.hello h1{font-size:clamp(52px,10vw,156px);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.hello{padding:clamp(32px,4.5vw,64px) 0 clamp(24px,3vw,40px)}
+.hello h1{font-size:clamp(46px,7vw,112px);font-weight:800;letter-spacing:-.05em;line-height:.98}
 .hello h1 .ko{line-height:1.06}
 .hello h1 .ko{letter-spacing:-.06em}
 .hello h1 em{font-style:normal;color:var(--mute)}
@@ -372,3 +372,6 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 .gal a.fit img{object-fit:contain}
 /* small phones: room between nav links */
 @media(max-width:480px){.bar .nav{gap:4px}.bar .nav a{padding:10px 7px;font-size:13.5px}}
+
+/* project pages: fainter background pattern behind the reading */
+body:has(.p-head){background-image:url(tile-faint.png)}

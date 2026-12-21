@@ -316,7 +316,7 @@ dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat
              body=L("몸에 고정한 뒤 배 위에서 노트북처럼 열면 90°에서 멈춥니다. 한 손으로 앱을 조작하고, 다른 손은 탐지기를 잡습니다. 영상: 탐지기가 배관으로 흘러내려가는 물소리를 잡아 앱에 표시하는 모습.",
                     "Strap it on, open it like a laptop at the waist, and it stops at 90°. One hand runs the app while the other holds the detector. Video: the detector picking up the sound of water running down the pipes, shown in the app."),
              video="flowork/app-test",
-             imgs=["flowork/wear1", "flowork/wear2"]),
+             imgs=["flowork/cover-c", "flowork/wear1", "flowork/wear2"]),
         dict(h=L("최종", "Final"),
              body=L("작동 버전, 나일론 PA12 SLS 3D 프린팅으로 납품했습니다. 시제품에 배터리, USB-C 충전, 블루투스 오디오, 3.5mm 이어폰 잭을 추가했고, 도로변 작업을 위해 고시인성 노란색을 썼습니다. 실제 사용 테스트 후 베이스에 뒤꿈치를 추가해, 세워두면 브레이크 역할을 합니다.\n다음 단계는 사출 양산이었습니다. 양산 시에는 각도 조절부와 슬라이드 손잡이를 빼 부품 수를 줄이는 것이 목표였습니다.\n주요 부품 — RTK GPS: PPSOL RTAP2U, Harxon 헬리컬 안테나 · 블루투스: TD5161A 오디오 모듈 · 전원: 18650 ×2, USB-C · 바퀴: 6인치 허니콤 솔리드 타이어 · 센서: 35mm 압전 디스크",
                     "Working version, delivered as SLS 3D-printed units in nylon PA12. Added to the prototype: battery, USB-C charging, Bluetooth audio and a 3.5 mm earphone jack, in a high-visibility yellow for roadside work. After testing it in use, I added a heel to the base, which acts as a brake when the detector stands upright.\nNext step: injection molding. For mass production, my plan was to drop the angle joint and the sliding grip to cut the part count.\nKey parts — RTK GPS: PPSOL RTAP2U, Harxon helical antenna · Bluetooth: TD5161A audio module · Power: 2 × 18650 Li-ion, USB-C · Wheels: 6\" honeycomb solid tires · Sensor: 35 mm piezo disc"),

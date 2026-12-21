@@ -235,11 +235,15 @@ def render_steps(sections, points=None):
             colsmedia = ""
         media = colsmedia
         if s.get("video"):
-            v = s["video"]; os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
-            shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
-            pw, ph, _, _ = img(v + "-poster")
+            vlist = s["video"] if isinstance(s["video"], list) else [s["video"]]
             vattr = 'autoplay muted loop playsinline preload="auto"' if s.get("autoplay") else 'controls muted loop playsinline preload="none"'
-            media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" {vattr}></video></div>'
+            for v in vlist:
+                os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
+                shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
+                pw, ph, _, _ = img(v + "-poster")
+                media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" {vattr}></video></div>'
+            if len(vlist) > 1 and not keys:
+                media = f'<div class="stack">{media}</div>'
         if s.get("videos"):
             vrows = []
             vs = s["videos"]

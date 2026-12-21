@@ -172,6 +172,10 @@ dict(id="cozyme", sort="2026-07", date=L("2026.05 – 07", "May – Jul 2026"), 
              imgs=["cosyme/sample-white", "cosyme/sample-black", "cosyme/sample-arch-black", "cosyme/sample-feet-black"]),
         dict(h=L("최종 렌더링", "Final renders"), body=L("", ""),
              imgs=["cosyme/final2", "cosyme/front", "cosyme/front-black", "cosyme/top-view", "cosyme/final-top"]),
+        dict(h=L("움직이는 모습", "In motion"),
+             body=L("상단은 아치 가운데 구멍을 축으로 22.5°씩 기울고, 양쪽 날개는 각자의 핀을 축으로 180° 돌아 상단 위로 접힙니다. 핀은 곡선 홈을 따라 움직여, 먼저 접은 날개는 홈을 따라 아래 자리로 내려가고 나중에 접은 날개가 그 위에 겹칩니다. 그래서 어느 쪽 날개부터 접어도 됩니다.\n위 — 건조대 전체. 날개를 펼친 상태에서 45°, 접은 상태에서 67.5°까지 기울입니다. 아래 — 상단 클로즈업. 한쪽 날개부터, 그다음 반대쪽 날개부터 접습니다.\n@ 최종 모델, Blender 렌더링",
+                    "The top tilts on the hole in the center of the arch in 22.5° steps, and each wing turns 180° on its own pin to fold over the top. The pin runs in a curved groove: the wing folded first drops down the groove into the lower position, and the second one stacks on top of it, so either wing can go first.\nTop — the whole rack, tilting to 45° with the wings open and 67.5° with them folded. Bottom — a close-up of the top, folding one wing first, then the other.\n@ The final model, rendered in Blender"),
+             video=["cosyme/motion-rack", "cosyme/motion-top"], autoplay=True),
      ]),
 
 dict(id="data-tablet", sort="2026-05", date=L("2026.04 – 06", "Apr – Jun 2026"), cat="product", status="mockup",
@@ -2805,6 +2809,7 @@ STEP_POINTS = {
         L("파이프를 직접 구부려 보고 ㄷ자 형태와 파이프 2개 클립으로 정했습니다.", "I bent test pipes myself, then settled on a ㄷ-shape and a two-pipe clip."),
         L("흰색·검정 샘플 납품, 2026년 7월 20일 디자인 출원.", "White and black samples delivered, and a design application filed on July 20, 2026."),
         None,
+        L("곡선 홈 덕분에 어느 쪽 날개부터 접어도 됩니다.", "A curved groove lets either wing fold first."),
     ],
     "scinco": [
         L("다양한 형태와 어두운 색·실버의 투톤 분할을 탐색했습니다.", "Many forms, and two-tone splits of dark and silver."),

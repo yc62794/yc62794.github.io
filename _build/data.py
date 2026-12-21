@@ -270,7 +270,7 @@ dict(id="jungsan", sort="2026-04", date=L("2026.02 – 04", "Feb – Apr 2026"),
      ]),
 
 dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat="product", status="delivered",
-     org=L("아트핸즈", "ARTHANDS"), cover="flowork/cover-c",
+     org=L("아트핸즈", "ARTHANDS"), cover="flowork/cover-r",
      title=L("플로워크 — 이동식 누수탐지기와 작업용 태블릿 케이스", "Flowork — Wheeled Water Leak Detector & Tablet Case"),
      sub=L("바퀴형 누수탐지기와 견고한 태블릿 케이스", "A rolling leak detector and a rugged tablet case"),
      intro=L("플로워크의 누수 탐지 작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 땅에 대며 도로를 따라 걸어야 했습니다. 몸에 부담이 적은 바퀴형 탐지기와 AI 누수 탐지 앱용 견고한 태블릿 케이스를 디자인하고, 작동 시제품을 제작해 3D 프린팅으로 납품했습니다. 현재 플로워크에서 LMapper Handy로 소개하고 있습니다.",
@@ -280,6 +280,10 @@ dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat
            (M_CONTRIB, L("100% — 디자인, CAD, 3D 프린팅, 렌더링\n100% — 조립, 센서 하드웨어 설계\n80% — 부품 소싱 · 20% — 전장",
                          "100% — Design, CAD, 3D printing, 3D rendering\n100% — Assembly, sensor hardware design\n80% — Parts sourcing · 20% — Electronics"))],
      sections=[
+        dict(h=L("움직이는 모습", "In motion"),
+             body=L("보관 상태에서 내려놓고, 폴을 펴고 늘린 뒤, 바퀴 쪽으로 기울여 굴리고, 다시 접어 보관하는 한 바퀴입니다. 폴은 힌지 나사를 축으로 두 스토퍼 핀 사이에서 45° 접히고, 위쪽 폴은 아래쪽 폴 안으로 들어갑니다. 폴이 기울어도 손이 수평을 유지하도록 링 그립이 링을 따라 돌아갑니다.\n@ 최종 모델을 Blender로 렌더링",
+                    "One full cycle: from stored, set down, unfolded and extended, tilted onto the wheels to roll, then folded away again. The pole folds 45° on its hinge screw between the two stopper pins, the upper pole slides into the lower one, and the ring grip turns around the ring so the hand stays level as the pole tilts.\n@ The final model, rendered in Blender"),
+             video="flowork/motion-loop", autoplay=True),
         dict(h=L("문제", "The problem"),
              body=L("플로워크의 작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 땅에 대며 도로를 따라 걸어야 했습니다. 플로워크가 먼저 만든 바퀴형 시제품(사진)은 굴리기용과 멈추기용으로 갈라진 두 손잡이가 있었습니다.",
                     "Flowork’s inspectors carried a heavy cane-type detector, lifting it onto the ground every few meters along the road. Flowork’s own first wheeled prototype (pictured) had two forked handles, one to roll and one to stop."),
@@ -2811,6 +2815,7 @@ STEP_POINTS = {
         L("NanoVelox로 출시되었습니다.", "Released as the NanoVelox."),
     ],
     "flowork": [
+        L("보관부터 굴리기까지, 그리고 다시 보관으로.", "From stored to rolling, and back to stored."),
         L("작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 옮겼습니다.", "Inspectors lifted a heavy cane-type detector every few meters."),
         L("두 방향 모두, 갈라진 손잡이 대신 링 손잡이 하나.", "Two directions, both with a single ring in place of the forked handles."),
         L("두 안을 합치고, 모든 전자 부품이 들어가도록 본체를 새로 만들었습니다.", "The two ideas merged, in a body reshaped to fit all the electronics."),

@@ -261,7 +261,7 @@ def render_steps(sections, points=None):
             for j, k in enumerate(keys):
                 sw, sh, tw, th = dims[j]
                 big = (j == 0 and len(keys) % 2 == 1 and s.get("layout") not in ("three", "five"))
-                cls = ("big " if big else "") + ("tall" if sh > sw and not alltall else "")
+                cls = ("big " if big else "") + ("tall" if sh > sw and not alltall else "") + (" fit" if k in (s.get("fit") or []) else "")
                 src = f"../img/{k}.webp" if big else f"../img/t/{k}.webp"
                 cells.append(f'<a class="{cls.strip()}" href="../img/{k}.webp" data-lb><img src="{src}" alt="" width="{sw if big else tw}" height="{sh if big else th}" loading="lazy" decoding="async"></a>')
             if s.get("layout") == "stack-tall":

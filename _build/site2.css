@@ -245,7 +245,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 
 /* filters bar: categories scroll, view switch stays on the right */
 .filters .wrap{display:flex;align-items:center;gap:12px;overflow:visible;-webkit-mask-image:none;mask-image:none}
-.filters .fb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.filters .fb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 96px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 96px),transparent)}
 .filters .vw{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;padding:3px}
 .filters .vw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;color:var(--mute)}
 .filters .vw svg{width:12px;height:12px;fill:currentColor}
@@ -319,3 +319,9 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 /* year list stays in front of the category bar; the bar's buttons stop at the cards' edge so they never sit under it */
 .rail{z-index:45}
 @media(min-width:1101px){.filters .wrap{padding-right:max(4vw,16px,calc(1.2vw + 88px - max(0px,(100vw - var(--max))/2)))}}
+
+/* boards shown whole in a grid cell */
+.gal a.fit{background:#fff}
+.gal a.fit img{object-fit:contain}
+/* small phones: room between nav links */
+@media(max-width:480px){.bar .nav{gap:4px}.bar .nav a{padding:10px 7px;font-size:13.5px}}

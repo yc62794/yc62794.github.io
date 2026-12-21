@@ -6,7 +6,7 @@ _HERE0 = __import__("os").path.dirname(__import__("os").path.abspath(__file__))
 VER = _h.md5(b"".join(open(__import__("os").path.join(_HERE0, f), "rb").read() for f in ("site.css", "site2.css", "site.js"))).hexdigest()[:8]
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import SITE, CATS, STATUS, PROJECTS, ABOUT, ROLE
+from data import SITE, CATS, STATUS, PROJECTS, ABOUT, ROLE, GLANCE, GLANCE_LABELS
 try:
     from data import HIGHLIGHTS
 except ImportError:
@@ -335,13 +335,16 @@ def build_project(i, p):
         img(q["cover"])
         return f'<a class="{cls}" href="{q["id"]}.html"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
     nav = f'<nav class="pn">{pn(prev_p, ("← 이전","← Newer"), "pv")}{pn(next_p, ("다음 →","Older →"), "nx")}</nav>'
+    glance = ""
+    if p["id"] in GLANCE:
+        glance = '<section class="glance" aria-label="At a glance"><h2>' + T(("한눈에 보기", "At a glance")) + '</h2><dl>' + "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in zip(GLANCE_LABELS, GLANCE[p["id"]])) + "</dl></section>"
     body = f"""<main><div class="wrap">
 <div class="p-head"><a class="back" href="../index.html#y{group(p)}">← {T(('전체 작업','All work'))}</a>
 <h1>{T(p['title'])}</h1>{T(p['sub'],'p','sub')}
 <div class="p-meta">{status_tag(p)}<span>{T(p.get('date_page', p['date']))}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
 <figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
 <div class="p-intro"><div>{T(p['intro'],'p','lead')}{link}</div><dl>{rows}</dl></div>
-{stepblock}
+{glance}{stepblock}
 {nav}
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""

@@ -328,3 +328,12 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 
 /* project pages: fainter background pattern behind the reading */
 body:has(.p-head){background-image:url(tile-faint.png)}
+
+/* at a glance box on highlight pages */
+.glance{margin:clamp(28px,3.5vw,44px) 0 clamp(28px,3.5vw,44px);padding:clamp(18px,2.2vw,26px) clamp(18px,2.4vw,30px);border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.glance h2{font-size:13px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.glance dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}
+.glance dt{font-size:12.5px;font-weight:650;color:var(--mute);margin-bottom:5px}
+.glance dd{margin:0;font-size:15px;line-height:1.5}
+@media(max-width:900px){.glance dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.glance dl{grid-template-columns:1fr}}

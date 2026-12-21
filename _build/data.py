@@ -2845,3 +2845,44 @@ STEP_POINTS = {
         L("센서를 케이블에 끼우는 두 방법: 스냅 클립과 묶는 스트랩.", "Two ways to clip a sensor onto a cable: a snap-on clip or a strap."),
     ],
 }
+
+# at-a-glance summary on highlight pages: problem, role, key decision, result
+GLANCE_LABELS = [("문제", "Problem"), ("역할", "My role"), ("핵심 결정", "Key decision"), ("결과", "Result")]
+GLANCE = {
+    "airworks": [
+        L("소모품 교체가 필요한 AI 악취 분석기를 위한 견고하고 고급스러운 풀 알루미늄 바디.", "A rugged, premium full-aluminum body for an AI odor analyzer, with parts that need replacing over time."),
+        L("선임 디자이너 안과 경쟁해 제 컨셉이 채택되었습니다. 디자인, CAD, DFM, 시제품 출력과 조립.", "My concept was chosen over the senior designer’s. Design, CAD and DFM, and I printed and assembled the prototype."),
+        L("압출 패널에 레일을 넣어 엔드 프레임 하나만 풀면 내부가 빠지도록 했습니다. CNC 시간을 줄이려 곡면 모따기를 45° 모따기로 바꿨습니다.", "Rails in the extruded panels, so the internals slide out after removing one end frame. Plain 45° chamfers instead of curved ones, to cut CNC time."),
+        L("판매 중.", "On sale."),
+    ],
+    "cozyme": [
+        L("허리를 굽히지 않는 건조대라는 고객의 아이디어를 실제 형태, 구조, 메커니즘으로.", "Turn the client’s idea for a rack you can use without bending over into a real form, structure and mechanism."),
+        L("3개월간 단독 디자이너. 디자인, CAD, 실물 크기 3D 프린트 목업, 렌더링, 완료보고서.", "Sole designer for three months: design, CAD, full-size 3D-printed mock-ups, rendering and the final report."),
+        L("45°까지 기울고 잠기는 아치형 시소 상판. 다섯 번의 미팅마다 실물 크기 목업으로 검증했습니다.", "An arched seesaw top that tilts to 45° with a lock. Every change was tested on a full-size mock-up at each of five client meetings."),
+        L("최종 샘플 2종, 디자인 출원(30-2026-0026509).", "Two final samples and a filed design application (30-2026-0026509)."),
+    ],
+    "scinco": [
+        L("기존 내부 부품과 샘플 암을 감싸는, 더 보기 좋은 마이크로 볼륨 분광광도계 외관.", "A better-looking enclosure for a micro-volume spectrophotometer, built around existing internals and an existing sample arm."),
+        L("외관 디자인, CAD, 렌더링 100%, DFM 20%.", "Enclosure design, CAD and renders (100%); DFM (20%)."),
+        L("필렛으로 부드럽게 한 모따기 모서리. 구배를 넣어도 면이 깨끗하게 성형되도록 다시 다듬었습니다.", "Chamfered corners softened by a fillet. I reworked the surfaces so the draft angles still molded cleanly."),
+        L("NanoVelox로 판매 중.", "Sold as the NanoVelox."),
+    ],
+    "flowork": [
+        L("점검원이 무거운 지팡이형 탐지기를 몇 미터마다 들어 올려 바닥에 대야 했습니다.", "Inspectors were lifting a heavy cane-type detector every few meters along the road."),
+        L("디자인, CAD, 3D 프린팅, 조립, 센서 모듈 설계, 부품 수급 대부분.", "Design, CAD, 3D printing, assembly and the sensor module, plus most of the parts sourcing."),
+        L("어디를 잡아도 손목이 팔과 일직선이 되는 링 핸들의 바퀴형 본체. 허리에서 노트북처럼 여는 태블릿 케이스.", "A wheeled body with a ring handle that can be held anywhere, so the wrist stays in line with the arm. The tablet case opens like a laptop at the waist."),
+        L("작동하는 SLS 나일론 제품 납품. Flowork는 LMapper Handy로 소개하고 있습니다.", "Working units delivered (SLS nylon). Flowork presents it as LMapper Handy."),
+    ],
+    "moinee": [
+        L("미끄러지지 않고, 곰팡이가 생기지 않으며, 의료용처럼 보이지 않는 샤워 의자 쿠션.", "A shower-chair cushion that doesn’t slip, doesn’t grow mold and doesn’t look medical."),
+        L("디자인, CAD, 3D 프린팅, 렌더링 100%, 사출 금형 설계 20%.", "Design, CAD, 3D printing and rendering (100%); injection mold engineering (20%)."),
+        L("스트랩 구멍 대신 두 쪽 사이에 실리콘 밴드 하나. 형태와 금형이 단순해지고, 접었을 때도 고정됩니다.", "One silicone band in the gap between the halves instead of strap holes. It keeps the form and mold simple, and also holds the cushion folded."),
+        L("금형 제작, 사출 샘플 완성.", "Molds built, and molded samples made."),
+    ],
+    "data-tablet": [
+        L("고객이 준 형태 안에서 기존 일체형 측정 장비를 태블릿 중심으로 재구성.", "Rework the client’s all-in-one test unit around a tablet, inside the shape they gave us."),
+        L("컨셉, 힌지와 구조, CAD, 렌더링, 3D 프린트 목업 전부.", "Everything: concept, hinge and structure, CAD, renders and the 3D-printed mockup."),
+        L("모든 부품과 방열판을 한 셸에 넣고, Surface Go 4 힌지에 새 부품을 달아 본체에 각도 스토퍼를 만들었습니다.", "Fitted all the components and heatsinks into their shell, with a new hinge part on the Surface Go 4 and angle stops built into the body."),
+        L("목업 단계에서 고객사가 중단했습니다.", "The client pulled out after the printed mockup."),
+    ],
+}

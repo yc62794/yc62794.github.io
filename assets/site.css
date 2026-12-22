@@ -398,3 +398,4 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 @media(prefers-reduced-motion:reduce){.hl{transition:none}.hl:hover,.hl:focus-visible{transform:none}}
 .hl img[src*="flowork/cover-r"]{object-position:82% 50%}
 @media(max-width:560px){.hl .hc{padding:16px 16px 18px}.hl .hf{column-gap:10px}}
+.step>.im{align-self:start}

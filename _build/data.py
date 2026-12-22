@@ -285,8 +285,8 @@ dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat
                          "100% — Design, CAD, 3D printing, 3D rendering\n100% — Assembly, sensor hardware design\n80% — Parts sourcing · 20% — Electronics"))],
      sections=[
         dict(h=L("움직이는 모습", "In motion"),
-             body=L("보관 상태에서 내려놓고, 폴을 펴고 늘린 뒤, 바퀴 쪽으로 기울여 굴리고, 다시 접어 보관하는 한 바퀴입니다. 폴은 힌지 나사를 축으로 두 스토퍼 핀 사이에서 45° 접히고, 위쪽 폴은 아래쪽 폴 안으로 들어갑니다. 폴이 기울어도 손이 수평을 유지하도록 링 그립이 링을 따라 돌아갑니다.\n@ 최종 모델을 Blender로 렌더링",
-                    "One full cycle: from stored, set down, unfolded and extended, tilted onto the wheels to roll, then folded away again. The pole folds 45° on its hinge screw between the two stopper pins, the upper pole slides into the lower one, and the ring grip turns around the ring so the hand stays level as the pole tilts.\n@ The final model, rendered in Blender"),
+             body=L("보관 상태에서 폴을 펴고 늘린 뒤, 굴리고, 세워서 측정하고, 다시 굴린 다음 접어 보관하는 한 바퀴입니다.\n릴리즈 핀 — 핀을 누르면 폴이 풀려 힌지 나사를 축으로 45° 돌아가고, 정해진 각도에 오면 핀이 다시 튀어나와 고정됩니다.\n높이 조절 버튼 — 동그라미 표시가 있는 쪽을 누르면 잠금이 풀려 위쪽 폴을 늘리거나 아래쪽 폴 안으로 넣을 수 있습니다.\n링 그립 — 폴이 기울어도 손이 편한 각도를 유지하도록 그립이 링을 따라 돌아갑니다.\n@ 최종 모델을 Blender로 렌더링",
+                    "One full cycle: the pole is unfolded and extended, the device rolls, stands up to take a measurement, rolls on, then folds away again.\nRelease pins — pressing a pin frees the pole to turn 45° on its hinge screw. When it reaches the set angle, the pin pops back up and locks it.\nHeight button — pressing the end with the circle unlocks the upper pole, so it can extend or slide back into the lower one.\nRing grip — the grip turns around the ring, so the hand stays at a comfortable angle as the pole tilts.\n@ The final model, rendered in Blender"),
              video="flowork/motion-loop", autoplay=True),
         dict(h=L("문제", "The problem"),
              body=L("플로워크의 작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 땅에 대며 도로를 따라 걸어야 했습니다. 플로워크가 먼저 만든 바퀴형 시제품(사진)은 굴리기용과 멈추기용으로 갈라진 두 손잡이가 있었습니다.",
@@ -2820,7 +2820,7 @@ STEP_POINTS = {
         L("NanoVelox로 출시되었습니다.", "Released as the NanoVelox."),
     ],
     "flowork": [
-        L("보관부터 굴리기까지, 그리고 다시 보관으로.", "From stored to rolling, and back to stored."),
+        L("보관에서 굴리기, 측정, 그리고 다시 보관으로.", "From stored, to rolling, to measuring, and back to stored."),
         L("작업자들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 옮겼습니다.", "Inspectors lifted a heavy cane-type detector every few meters."),
         L("두 방향 모두, 갈라진 손잡이 대신 링 손잡이 하나.", "Two directions, both with a single ring in place of the forked handles."),
         L("두 안을 합치고, 모든 전자 부품이 들어가도록 본체를 새로 만들었습니다.", "The two ideas merged, in a body reshaped to fit all the electronics."),

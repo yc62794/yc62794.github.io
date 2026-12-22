@@ -384,3 +384,19 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 .glance dd{margin:0;font-size:15px;line-height:1.5}
 @media(max-width:900px){.glance dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.glance dl{grid-template-columns:1fr}}
+
+/* highlights: one raised card per project, with the picture floating on top of it */
+.hgrid{gap:clamp(18px,2vw,28px)}
+.hl{--pad:clamp(8px,.8vw,12px);gap:0;padding:var(--pad);border-radius:calc(14px + var(--pad));background:#262629;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 1px 2px rgba(0,0,0,.45),0 10px 26px -6px rgba(0,0,0,.6);
+  transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s}
+.hl .im{position:relative;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.5),0 8px 18px -4px rgba(0,0,0,.55);transition:box-shadow .3s}
+.hl .hc{flex:1;padding:clamp(14px,1.3vw,18px) clamp(8px,.8vw,12px) clamp(8px,.8vw,12px)}
+.hl .hf{margin-top:auto;border-top-color:rgba(255,255,255,.11)}
+.hl .hs{margin-bottom:10px}
+.hl .tag{border-color:rgba(255,255,255,.16)}
+.hl:hover,.hl:focus-visible{transform:translateY(-3px);background:#2b2b2f;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 4px rgba(0,0,0,.45),0 20px 40px -8px rgba(0,0,0,.75)}
+.hl:hover .im{box-shadow:0 2px 4px rgba(0,0,0,.5),0 14px 26px -4px rgba(0,0,0,.65)}
+@media(prefers-reduced-motion:reduce){.hl,.hl .im{transition:none}.hl:hover,.hl:focus-visible{transform:none}}
+.hl img[src*="flowork/cover-r"]{object-position:82% 50%}

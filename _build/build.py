@@ -97,11 +97,22 @@ DIAMOND = '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="16" y="2" width=
 
 HEAD_JS = "<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>"
 
+GOOGLE_TAG = """<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('js', new Date());
+gtag('config', 'G-DQCKEGTHSQ');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>"""
+
 def head(title, desc, rel, img_url, url):
     return f"""<!DOCTYPE html>
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
+{GOOGLE_TAG}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">

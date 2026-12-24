@@ -311,6 +311,8 @@ def render_steps(sections, points=None):
         if s.get("video") and keys:
             media = f'<div class="stack">{media}</div>'
         yt = f'<a class="ext" href="{e(s["yt"])}" target="_blank" rel="noopener">{T(("유튜브에서 소리와 함께 보기 ↗", "Watch on YouTube, with sound ↗"))}</a>' if s.get("yt") else ""
+        if s.get("link"):
+            yt += f'<a class="ext" href="{e(s["link"][0])}" target="_blank" rel="noopener">{T(s["link"][1])}</a>'
         if s.get("store"):
             yt += f'<a class="ext" href="{e(s["store"])}" target="_blank" rel="noopener">{T(("페블 앱 스토어에서 보기 ↗", "View on the Pebble app store ↗"))}</a>'
         part = f'<div class="part">{T(s["part"],"h3")}</div>' if s.get("part") else ""

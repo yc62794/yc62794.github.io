@@ -13,7 +13,7 @@ CATS = {
     "product": ("제품디자인", "Product design"),
     "audio": ("스피커", "Speakers"),
     "model": ("전시 모형", "Exhibition models"),
-    "school": ("학교", "School"),
+    "school": ("과제", "Academic"),
     "dental": ("치과 CAD/CAM", "Dental CAD/CAM"),
     "ui": ("워치페이스", "Watchfaces"),
 }

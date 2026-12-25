@@ -59,6 +59,15 @@ def img(key):
     SIZES[key] = (im.width, im.height, t.width, t.height)
     return SIZES[key]
 
+def mimg(key):
+    """Image for the sliding row behind the home intro: 640 px tall, light file."""
+    out = f"{OUT}/img/m/{key}.webp"
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    im = Image.open(os.path.join(CROPS, key + ".webp")).convert("RGB")
+    w = round(im.width * 640 / im.height)
+    im.resize((w, 640), Image.LANCZOS).save(out, "WEBP", quality=60, method=5)
+    return f"{key}:{w}"
+
 STH = {}
 def sthumb(key):
     """Small thumbnail for the list view (about 240 px wide)."""
@@ -152,13 +161,13 @@ def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"
 
 # ---------- home
 def build_home():
-    hello = f"""<section class="hello"><div class="wrap">
+    hello = f"""<section class="hello"><div class="drift" aria-hidden="true" data-m="{' '.join(mimg(p["cover"]) for p in ORDER)}"><div class="dr-row"></div></div><div class="wrap">
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">Hello, stranger.<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
 {T(INTRO_LINE,'p','say2') if INTRO_LINE else ''}
 <div class="links hdl"><a class="btn solid" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF ↓','Portfolio PDF ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a></div>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
-</div></section>"""
+</div><button type="button" class="drift-b" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span class="sr">{T(('배경 움직임 멈추기','Pause background motion'))}</span></button></section>"""
 
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
     fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span>{len(PROJECTS)}</span></button>'

@@ -150,6 +150,51 @@
     spy();
   }
 
+  // home: project images drifting behind the intro
+  const dr = document.querySelector('.drift');
+  if (dr) {
+    const list = dr.dataset.m.split(' ').map(x => { const i = x.lastIndexOf(':'); return [x.slice(0, i), +x.slice(i + 1)]; });
+    const row = dr.querySelector('.dr-row'), btn = document.querySelector('.drift-b');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    let next = 0, x = 0, W = 0, last = 0, seen = true, paused = false, raf = 0;
+    const size = im => { const w = Math.round(dr.clientHeight * im.dataset.r); im.style.width = w + 'px'; im._w = w - 110; };
+    const add = () => {
+      const [k, w] = list[next]; next = (next + 1) % list.length;
+      const im = new Image(w, 640); im.alt = ''; im.decoding = 'async'; im.fetchPriority = 'low';
+      im.onload = () => im.classList.add('in');
+      im.src = 'img/m/' + k + '.webp';
+      im.dataset.r = w / 640; size(im); W += im._w;
+      row.appendChild(im);
+    };
+    const fill = () => { let g = 0; while (W + x < dr.clientWidth + 900 && g++ < 12) add(); };
+    const step = t => {
+      raf = 0;
+      if (paused || !seen || document.hidden || still.matches) { last = 0; return; }
+      if (last) x -= Math.min(t - last, 60) / 1000 * (dr.clientWidth < 820 ? 26 : 42);
+      last = t;
+      const f = row.firstElementChild;
+      if (f && f._w + 110 + x < 0) { x += f._w; W -= f._w; f.remove(); }
+      fill();
+      row.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
+      raf = requestAnimationFrame(step);
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    const start = () => {
+      fill(); btn.hidden = still.matches; go();
+      new IntersectionObserver(en => { seen = en[0].isIntersecting; if (seen) go(); }).observe(dr);
+    };
+    document.addEventListener('visibilitychange', go);
+    still.addEventListener('change', () => { btn.hidden = still.matches; go(); });
+    btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-pressed', paused); go(); });
+    let rh = 0;
+    new ResizeObserver(() => {
+      if (dr.clientHeight === rh) return; rh = dr.clientHeight;
+      W = 0; [...row.children].forEach(im => { size(im); W += im._w; });
+      if (row.children.length) fill();
+    }).observe(dr);
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+  }
+
   // lightbox
   const lb = document.querySelector('.lb');
   if (lb) {

@@ -24,8 +24,31 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=7f643308">
-<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>
+<link rel="stylesheet" href="../assets/site.css?v=efb3cf07">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script><script>
+(()=>{
+const pid=u=>{const m=new URL(u,location.href).pathname.match(/\/work\/([^\/]+)\.html$/);return m&&m[1]};
+const home=u=>/\/(index\.html)?$/.test(new URL(u,location.href).pathname)&&!/\/notes\//.test(u);
+const seen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-40};
+let hit=null;
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.hl,a.tile');hit=a?a.querySelector('.im'):null},true);
+const pick=(from,to)=>{
+  const here=pid(location.href);
+  if(here&&(pid(from)===here?home(to):home(from))){const h=document.getElementById('hero');return h&&seen(h)?h:null}
+  if(!home(location.href))return null;
+  const id=pid(to)||pid(from);if(!id)return null;
+  if(hit&&seen(hit))return hit;
+  return [...document.querySelectorAll('a.hl .im,a.tile .im')].find(x=>pid(x.closest('a').href)===id&&seen(x))||null};
+const run=(e,from,to)=>{
+  const vt=e.viewTransition;if(!vt)return;
+  const el=from&&to?pick(from,to):null;
+  if(!el){vt.skipTransition();return}
+  el.style.viewTransitionName='cover';document.documentElement.dataset.vt=pid(location.href)?'in':'back';
+  vt.finished.finally(()=>{el.style.viewTransitionName=''})};
+addEventListener('pageswap',e=>{if(e.activation)run(e,location.href,e.activation.entry.url)});
+addEventListener('pagereveal',e=>{const a=window.navigation&&navigation.activation;run(e,a&&a.from&&a.from.url,location.href);hit=null});
+})();
+</script><link rel="expect" href="#hero" blocking="render">
 </head>
 <body><header class="bar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" width="34" height="34"><span class="nm"><span class="ko" lang="ko">정예찬</span><span class="en" lang="en">Ye-Chan Jeoung</span></span><small><span class="ko" lang="ko">산업디자이너</span><span class="en" lang="en">Industrial Designer</span></small></a>
@@ -35,7 +58,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 <div class="p-head"><a class="back" href="../index.html#y2022">← <span class="ko" lang="ko">전체 작업</span><span class="en" lang="en">All work</span></a>
 <h1><span class="ko" lang="ko">모래시계 스피커</span><span class="en" lang="en">Hourglass Speaker</span></h1><p class="ko sub" lang="ko">형태는 부품을 따른다</p><p class="en sub" lang="en">Form follows the components</p>
 <div class="p-meta"><span class="tag built"><span class="ko" lang="ko">제작 완료</span><span class="en" lang="en">Built</span></span><span><span class="ko" lang="ko">2022.05 – 07</span><span class="en" lang="en">May – Jul 2022</span></span><span><span class="ko" lang="ko">개인 프로젝트</span><span class="en" lang="en">Personal project</span></span><span><span class="ko" lang="ko">스피커</span><span class="en" lang="en">Speakers</span></span></div></div>
-<figure class="hero" style="margin:0"><a href="../img/sp/hg-cover2.webp" data-lb><img src="../img/sp/hg-cover2.webp" alt="모래시계 스피커" data-alt-ko="모래시계 스피커" data-alt-en="Hourglass Speaker" width="2400" height="1600" fetchpriority="high"></a></figure>
+<figure class="hero" id="hero" style="margin:0;background:url(../img/t/sp/hg-cover2.webp) center/cover"><a href="../img/sp/hg-cover2.webp" data-lb><img src="../img/sp/hg-cover2.webp" alt="모래시계 스피커" data-alt-ko="모래시계 스피커" data-alt-en="Hourglass Speaker" width="2400" height="1600" fetchpriority="high"></a></figure>
 <div class="p-intro"><div><p class="ko lead" lang="ko">버려진 북쉘프 스피커에서 미드베이스 유닛을 떼어 내고 트위터를 더해, 상자가 아닌 인클로저를 만들고자 했습니다. 부품을 정해진 형태에 끼워 넣는 대신 형태가 부품을 따르도록 했고, 하단의 미드베이스, 가운데 구체의 트위터, 상단 그릴 아래에서 위로 향하는 패시브 라디에이터가 모래시계 형태를 만들었습니다. 처음에는 미드베이스가 바닥을 향했지만 저음이 대부분 사라져, 앞쪽을 향하고 약간 위로 기울어지도록 바꿨습니다.</p><p class="en lead" lang="en">I salvaged the mid-bass drivers from a pair of discarded bookshelf speakers, added tweeters, and set out to build an enclosure that wasn’t a box. Instead of fitting the parts into a shape, I let the shape follow them: the mid-bass at the base, the tweeter in the central sphere, and the passive radiator firing upward under the top grille, which is what gives it the hourglass profile. The mid-bass first fired down into the floor, but most of the bass was lost, so I turned it forward and angled it slightly upward.</p></div><dl><div><dt><span class="ko" lang="ko">연도</span><span class="en" lang="en">Year</span></dt><dd><span class="ko" lang="ko">2022.05 – 07</span><span class="en" lang="en">May – Jul 2022</span></dd></div><div><dt><span class="ko" lang="ko">소속</span><span class="en" lang="en">Studio</span></dt><dd><span class="ko" lang="ko">개인 프로젝트</span><span class="en" lang="en">Personal project</span></dd></div><div><dt><span class="ko" lang="ko">사용 툴</span><span class="en" lang="en">Tools</span></dt><dd><span class="b">Fusion 360, Blender</span></dd></div><div><dt><span class="ko" lang="ko">제작</span><span class="en" lang="en">Manufacturing</span></dt><dd><span class="ko" lang="ko">FDM 3D 프린팅</span><span class="en" lang="en">FDM 3D printing</span></dd></div><div><dt><span class="ko" lang="ko">사양</span><span class="en" lang="en">Specs</span></dt><dd><span class="ko" lang="ko">미드베이스: Sony C5705 — 버려진 북쉘프 스피커에서 재활용<br>트위터: SammiSound CTS-66B30SS — 2.5&quot;, 8 Ω<br>크로스오버: AIYIMA 2-way 패시브, 트위터 하이패스 ≈ 5.5 kHz<br>패시브 라디에이터: AIYIMA 6.5&quot;, 상단 그릴 아래 위쪽 방향<br>내부 용적: 약 4.9 L — 베이스에서 구체를 거쳐 라디에이터까지 하나의 챔버</span><span class="en" lang="en">Mid-bass: Sony C5705 — salvaged from discarded bookshelf speakers<br>Tweeter: SammiSound CTS-66B30SS — 2.5&quot;, 8 Ω<br>Crossover: AIYIMA 2-way passive, tweeter high-pass ≈ 5.5 kHz<br>Passive radiator: AIYIMA 6.5&quot;, fires upward under the top grille<br>Internal volume: ≈ 4.9 L net — one chamber from the base through the sphere to the radiator</span></dd></div></dl></div>
 <div class="steps-w"><nav class="toc" aria-label="Steps"><small><span class="ko" lang="ko">과정</span><span class="en" lang="en">Process</span></small><a href="#s1"><i>01</i><span class="ko" lang="ko">단면도</span><span class="en" lang="en">Section views</span></a><a href="#s2"><i>02</i><span class="ko" lang="ko">버려진 스피커에서 꺼낸 유닛</span><span class="en" lang="en">Salvaged drivers</span></a><a href="#s3"><i>03</i><span class="ko" lang="ko">첫 번째 버전</span><span class="en" lang="en">First version</span></a><a href="#s4"><i>04</i><span class="ko" lang="ko">미드베이스를 앞으로</span><span class="en" lang="en">Turning the mid-bass forward</span></a><a href="#s5"><i>05</i><span class="ko" lang="ko">완성</span><span class="en" lang="en">Finished</span></a></nav><div class="steps"><section class="step" id="s1"><div class="txt"><h2><i>01</i><span class="ko" lang="ko">단면도</span><span class="en" lang="en">Section views</span></h2><div class="ko" lang="ko"><p>왼쪽 — 최종 버전: 미드베이스가 앞쪽을 향하고, 베이스에서 구체를 거쳐 상단 패시브 라디에이터까지 하나의 챔버로 이어집니다.</p><p>오른쪽 — 첫 버전: 미드베이스가 바닥을 향했습니다.</p></div><div class="en" lang="en"><p>Left — the final version: the mid-bass faces forward, and one chamber runs from the base through the sphere to the passive radiator at the top.</p><p>Right — the first version, with the mid-bass firing down.</p></div></div>
 <div class="gal tall"><a class="" href="../img/sp/hg-cad-final.webp" data-lb><img src="../img/t/sp/hg-cad-final.webp" alt="" width="786" height="1048" loading="lazy" decoding="async"></a><a class="" href="../img/sp/hg-cad-v1.webp" data-lb><img src="../img/t/sp/hg-cad-v1.webp" alt="" width="785" height="1047" loading="lazy" decoding="async"></a></div></section><section class="step" id="s2"><div class="txt"><h2><i>02</i><span class="ko" lang="ko">버려진 스피커에서 꺼낸 유닛</span><span class="en" lang="en">Salvaged drivers</span></h2><div class="ko" lang="ko"><p>미드베이스 유닛은 버려진 북쉘프 스피커 한 쌍에서 떼어 냈습니다.</p></div><div class="en" lang="en"><p>The mid-bass drivers came out of a pair of discarded bookshelf speakers.</p></div></div>
@@ -46,6 +69,6 @@ gtag('config', 'G-DQCKEGTHSQ');
 <nav class="pn"><a class="pv" href="mellowcloud.html"><img src="../img/t/sp/mc-cover.webp" alt="" loading="lazy"><span><small><span class="ko" lang="ko">← 이전</span><span class="en" lang="en">← Newer</span></small><b><span class="b">MellowCloud</span></b></span></a><a class="nx" href="dodecahedron.html"><img src="../img/t/sp/dd-cover.webp" alt="" loading="lazy"><span><small><span class="ko" lang="ko">다음 →</span><span class="en" lang="en">Older →</span></small><b><span class="ko" lang="ko">12면체 2.1 스피커</span><span class="en" lang="en">Dodecahedron 2.1</span></b></span></a></nav>
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div><div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 <span class="ko" lang="ko">정예찬</span><span class="en" lang="en">Ye-Chan Jeoung</span></span><span><span class="ko" lang="ko">산업디자이너</span><span class="en" lang="en">Industrial Designer</span> · <span class="ko" lang="ko">대한민국</span><span class="en" lang="en">South Korea</span></span></div></footer>
-<script src="../assets/site.js?v=7f643308"></script>
+<script src="../assets/site.js?v=efb3cf07"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

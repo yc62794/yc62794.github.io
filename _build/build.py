@@ -116,7 +116,34 @@ gtag('config', 'G-DQCKEGTHSQ');
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DQCKEGTHSQ"></script>"""
 
-def head(title, desc, rel, img_url, url):
+# Card picture grows into the project page's top picture (and back). Browsers without
+# cross-page view transitions ignore all of this and just open the page.
+MORPH_JS = """<script>
+(()=>{
+const pid=u=>{const m=new URL(u,location.href).pathname.match(/\\/work\\/([^\\/]+)\\.html$/);return m&&m[1]};
+const home=u=>/\\/(index\\.html)?$/.test(new URL(u,location.href).pathname)&&!/\\/notes\\//.test(u);
+const seen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-40};
+let hit=null;
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.hl,a.tile');hit=a?a.querySelector('.im'):null},true);
+const pick=(from,to)=>{
+  const here=pid(location.href);
+  if(here&&(pid(from)===here?home(to):home(from))){const h=document.getElementById('hero');return h&&seen(h)?h:null}
+  if(!home(location.href))return null;
+  const id=pid(to)||pid(from);if(!id)return null;
+  if(hit&&seen(hit))return hit;
+  return [...document.querySelectorAll('a.hl .im,a.tile .im')].find(x=>pid(x.closest('a').href)===id&&seen(x))||null};
+const run=(e,from,to)=>{
+  const vt=e.viewTransition;if(!vt)return;
+  const el=from&&to?pick(from,to):null;
+  if(!el){vt.skipTransition();return}
+  el.style.viewTransitionName='cover';document.documentElement.dataset.vt=pid(location.href)?'in':'back';
+  vt.finished.finally(()=>{el.style.viewTransitionName=''})};
+addEventListener('pageswap',e=>{if(e.activation)run(e,location.href,e.activation.entry.url)});
+addEventListener('pagereveal',e=>{const a=window.navigation&&navigation.activation;run(e,a&&a.from&&a.from.url,location.href);hit=null});
+})();
+</script>"""
+
+def head(title, desc, rel, img_url, url, extra=""):
     return f"""<!DOCTYPE html>
 <html lang="ko" data-lang="ko">
 <head>
@@ -136,7 +163,7 @@ def head(title, desc, rel, img_url, url):
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{rel}assets/site.css?v={VER}">
-{HEAD_JS}
+{HEAD_JS}{MORPH_JS}{extra}
 </head>
 <body>"""
 
@@ -368,14 +395,14 @@ def build_project(i, p):
 <div class="p-head"><a class="back" href="../index.html#y{group(p)}">← {T(('전체 작업','All work'))}</a>
 <h1>{T(p['title'])}</h1>{T(p['sub'],'p','sub')}
 <div class="p-meta">{status_tag(p)}<span>{T(p.get('date_page', p['date']))}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
-<figure class="hero" style="margin:0"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
+<figure class="hero" id="hero" style="margin:0;background:url(../img/t/{p['cover']}.webp) center/cover"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
 <div class="p-intro"><div>{T(p['intro'],'p','lead')}{link}</div><dl>{rows}</dl></div>
 {glance}{stepblock}
 {nav}
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
     title = f"{p['title'][0]} · {p['title'][1]} — 정예찬 Ye-Chan Jeoung"
-    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html") + bar("../", "") + body + foot("../")
+    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html", '<link rel="expect" href="#hero" blocking="render">') + bar("../", "") + body + foot("../")
     open(f"{OUT}/work/{p['id']}.html", "w").write(page)
 
 # ---------- notes

@@ -24,8 +24,31 @@ gtag('config', 'G-DQCKEGTHSQ');
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="../assets/site.css?v=7f643308">
-<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>
+<link rel="stylesheet" href="../assets/site.css?v=efb3cf07">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script><script>
+(()=>{
+const pid=u=>{const m=new URL(u,location.href).pathname.match(/\/work\/([^\/]+)\.html$/);return m&&m[1]};
+const home=u=>/\/(index\.html)?$/.test(new URL(u,location.href).pathname)&&!/\/notes\//.test(u);
+const seen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-40};
+let hit=null;
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.hl,a.tile');hit=a?a.querySelector('.im'):null},true);
+const pick=(from,to)=>{
+  const here=pid(location.href);
+  if(here&&(pid(from)===here?home(to):home(from))){const h=document.getElementById('hero');return h&&seen(h)?h:null}
+  if(!home(location.href))return null;
+  const id=pid(to)||pid(from);if(!id)return null;
+  if(hit&&seen(hit))return hit;
+  return [...document.querySelectorAll('a.hl .im,a.tile .im')].find(x=>pid(x.closest('a').href)===id&&seen(x))||null};
+const run=(e,from,to)=>{
+  const vt=e.viewTransition;if(!vt)return;
+  const el=from&&to?pick(from,to):null;
+  if(!el){vt.skipTransition();return}
+  el.style.viewTransitionName='cover';document.documentElement.dataset.vt=pid(location.href)?'in':'back';
+  vt.finished.finally(()=>{el.style.viewTransitionName=''})};
+addEventListener('pageswap',e=>{if(e.activation)run(e,location.href,e.activation.entry.url)});
+addEventListener('pagereveal',e=>{const a=window.navigation&&navigation.activation;run(e,a&&a.from&&a.from.url,location.href);hit=null});
+})();
+</script><link rel="expect" href="#hero" blocking="render">
 </head>
 <body><header class="bar"><div class="wrap">
 <a class="brand" href="../index.html"><img src="../assets/logo.png" alt="" width="34" height="34"><span class="nm"><span class="ko" lang="ko">정예찬</span><span class="en" lang="en">Ye-Chan Jeoung</span></span><small><span class="ko" lang="ko">산업디자이너</span><span class="en" lang="en">Industrial Designer</span></small></a>
@@ -35,7 +58,7 @@ gtag('config', 'G-DQCKEGTHSQ');
 <div class="p-head"><a class="back" href="../index.html#y2018">← <span class="ko" lang="ko">전체 작업</span><span class="en" lang="en">All work</span></a>
 <h1><span class="b">Chevrolet — 2025 SUV</span></h1><p class="ko sub" lang="ko">브랜드 언어를 지킨 새로운 SUV</p><p class="en sub" lang="en">A new SUV in Chevrolet’s design language</p>
 <div class="p-meta"><span class="tag school"><span class="ko" lang="ko">학교 과제</span><span class="en" lang="en">School project</span></span><span><span class="ko" lang="ko">2018.09 – 10 · 운송 디자인</span><span class="en" lang="en">Sep – Oct 2018 · Transportation Design</span></span><span><span class="ko" lang="ko">시더빌 대학교</span><span class="en" lang="en">Cedarville University</span></span><span><span class="ko" lang="ko">과제</span><span class="en" lang="en">Academic</span></span></div></div>
-<figure class="hero" style="margin:0"><a href="../img/cv/clay-back.webp" data-lb><img src="../img/cv/clay-back.webp" alt="Chevrolet — 2025 SUV" data-alt-ko="Chevrolet — 2025 SUV" data-alt-en="Chevrolet — 2025 SUV" width="2371" height="1430" fetchpriority="high"></a></figure>
+<figure class="hero" id="hero" style="margin:0;background:url(../img/t/cv/clay-back.webp) center/cover"><a href="../img/cv/clay-back.webp" data-lb><img src="../img/cv/clay-back.webp" alt="Chevrolet — 2025 SUV" data-alt-ko="Chevrolet — 2025 SUV" data-alt-en="Chevrolet — 2025 SUV" width="2371" height="1430" fetchpriority="high"></a></figure>
 <div class="p-intro"><div><p class="ko lead" lang="ko">“2025 GM SUV”를 위한 디자인 제안 과제였습니다. 브랜드 언어를 지키면서 새롭고 독창적인 콘셉트를 찾되, 바꿀 수 없는 하드 포인트가 정해진 패키지 안에서 디자인해야 했습니다. 휠베이스 2807mm, 높이 1667mm, 폭 1910mm, 그리고 캐딜락 SRX의 A필러와 A라인입니다. 쉐보레의 브랜드 DNA는 듀얼 헤드램프, 듀얼 그릴, 듀얼 테일램프, 그리고 뚜렷하지만 절제된 캐릭터 라인의 ‘린 머스큘래러티(Lean Muscularity)’입니다. 타깃은 두 아이와 여행을 즐기며, 더 넓으면서도 스포티한 차를 원하는 아빠였습니다.
 각자 콘셉트를 내서 경쟁했습니다. 뽑힌 학생이 디자인 리드가 되어 전체 디자인과 그릴, 헤드램프 같은 앞쪽 디테일을 맡았고, 저는 테일램프를 포함한 SUV의 뒤쪽을 맡았습니다.</p><p class="en lead" lang="en">A design proposal for a “2025 GM SUV”: explore new, original concepts that respect the brand language, inside a package with hard points that can’t change: a 2807mm wheelbase, 1667mm height, 1910mm width, and the A-pillar and A-line of the Cadillac SRX. Chevrolet’s brand DNA is double headlamps, a double grille, double taillamps, and “lean muscularity”: prominent bone lines kept subtle. The persona was a father of two who loves road trips with his family and wants more space, but something sporty too.
 We each competed for the brief with our own concepts. The student whose design was chosen became the design lead and did the overall design and the front details, like the grille and lights; I was responsible for the back of the SUV, including the taillamps.</p></div><dl><div><dt><span class="ko" lang="ko">연도</span><span class="en" lang="en">Year</span></dt><dd><span class="ko" lang="ko">2018.09 – 10 · 운송 디자인</span><span class="en" lang="en">Sep – Oct 2018 · Transportation Design</span></dd></div><div><dt><span class="ko" lang="ko">소속</span><span class="en" lang="en">Studio</span></dt><dd><span class="ko" lang="ko">시더빌 대학교</span><span class="en" lang="en">Cedarville University</span></dd></div><div><dt><span class="ko" lang="ko">사용 툴</span><span class="en" lang="en">Tools</span></dt><dd><span class="ko" lang="ko">연필 스케치, Fusion 360, KeyShot</span><span class="en" lang="en">Pencil sketching, Fusion 360, KeyShot</span></dd></div><div><dt><span class="ko" lang="ko">제작</span><span class="en" lang="en">Manufacturing</span></dt><dd><span class="ko" lang="ko">1/5 스케일 클레이 모델</span><span class="en" lang="en">1/5-scale clay model</span></dd></div><div><dt><span class="ko" lang="ko">기여도</span><span class="en" lang="en">Contribution</span></dt><dd><span class="ko" lang="ko">팀 과제 — 브리프 경쟁, 3D 프린트 앞쪽 디테일(디자인 리드), 타이어·알로이 휠(팀원)<br>90% — 클레이 모델링<br>100% — 아이디어 스케치, 정면·측면도, 3D 프린트 뒤쪽 디테일, 테일램프 3D 모델링·렌더링</span><span class="en" lang="en">Team project — competed for the brief; 3D-printed front details by the design lead, tires and alloy wheels by a teammate<br>90% — clay modeling<br>100% — ideation sketches, orthographic views, 3D-printed rear details, taillamp 3D modeling and renders</span></dd></div></dl></div>
@@ -49,6 +72,6 @@ We each competed for the brief with our own concepts. The student whose design w
 <nav class="pn"><a class="pv" href="renault-dealership.html"><img src="../img/t/rn/r-main.webp" alt="" loading="lazy"><span><small><span class="ko" lang="ko">← 이전</span><span class="en" lang="en">← Newer</span></small><b><span class="ko" lang="ko">Renault — 자동차 딜러십</span><span class="en" lang="en">Renault — Car Dealership</span></b></span></a><a class="nx" href="otterbox-jigsaw.html"><img src="../img/t/ob/r-81.webp" alt="" loading="lazy"><span><small><span class="ko" lang="ko">다음 →</span><span class="en" lang="en">Older →</span></small><b><span class="ko" lang="ko">OtterBox — 직소</span><span class="en" lang="en">OtterBox — Jigsaw</span></b></span></a></nav>
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div><div class="pattern" aria-hidden="true"></div><footer><div class="wrap"><span>© 2026 <span class="ko" lang="ko">정예찬</span><span class="en" lang="en">Ye-Chan Jeoung</span></span><span><span class="ko" lang="ko">산업디자이너</span><span class="en" lang="en">Industrial Designer</span> · <span class="ko" lang="ko">대한민국</span><span class="en" lang="en">South Korea</span></span></div></footer>
-<script src="../assets/site.js?v=7f643308"></script>
+<script src="../assets/site.js?v=efb3cf07"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e5f0f21d9114865952fa65a0bcf9203"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

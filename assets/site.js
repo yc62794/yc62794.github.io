@@ -157,7 +157,7 @@
     const row = dr.querySelector('.dr-row'), btn = document.querySelector('.drift-b');
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     let next = 0, x = 0, W = 0, last = 0, seen = true, paused = false, raf = 0;
-    const size = im => { const w = Math.round(dr.clientHeight * im.dataset.r); im.style.width = w + 'px'; im._w = w - 110; };
+    const size = im => { const w = Math.round(row.clientHeight * im.dataset.r); im.style.width = w + 'px'; im._w = w + (parseFloat(getComputedStyle(row).columnGap) || 0); };
     const add = () => {
       const [k, w] = list[next]; next = (next + 1) % list.length;
       const im = new Image(w, 640); im.alt = ''; im.decoding = 'async'; im.fetchPriority = 'low';
@@ -173,7 +173,7 @@
       if (last) x -= Math.min(t - last, 60) / 1000 * (dr.clientWidth < 820 ? 26 : 42);
       last = t;
       const f = row.firstElementChild;
-      if (f && f._w + 110 + x < 0) { x += f._w; W -= f._w; f.remove(); }
+      if (f && f._w + x < 0) { x += f._w; W -= f._w; f.remove(); }
       fill();
       row.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)';
       raf = requestAnimationFrame(step);

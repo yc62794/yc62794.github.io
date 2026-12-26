@@ -564,7 +564,7 @@ dict(id="mtes", sort="2025-08", date=L("2025.08 – 09", "Aug – Sep 2025"), ca
 # ───────────────────────── 2024
 dict(id="airworks", sort="2024-11", date=L("2024.05 – 11", "May – Nov 2024"), cat="product", status="sale",
      org=L("셀센코리아", "Selsen Korea"), cover="airworks/cover", link="http://airworks2014.com/goods/goods_view?no=7",
-     title=L("에어웍스 — 냄새 측정기", "AIRWORKS — Odor Analyzer"),
+     title=L("에어웍스 — 악취 분석기", "AIRWORKS — Odor Analyzer"),
      sub=L("AI 악취 패턴분석기 ENS-mini", "ENS-mini AI odor pattern analyzer"),
      intro=L("에어웍스의 AI 악취 패턴분석기 ENS-mini의 풀 알루미늄 바디를 디자인했습니다. 컨셉을 정한 뒤 네 번의 수정을 거쳐, 실제로 제작할 수 있는 설계로 완성했습니다. 지금 판매되고 있습니다.",
              "A full-aluminum body for the ENS-mini, AIRWORKS’ AI odor pattern analyzer. I developed the selected concept through four iterations into a manufacturable design. It’s now on sale."),

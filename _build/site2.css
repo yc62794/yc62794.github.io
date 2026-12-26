@@ -377,3 +377,7 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 ::view-transition-old(cover),::view-transition-new(cover){width:100%;height:100%;object-fit:cover;animation:none;mix-blend-mode:normal}
 /* one picture for the whole move: the full one, never two crops on top of each other */
 [data-vt=in]::view-transition-old(cover),[data-vt=back]::view-transition-new(cover){display:none}
+
+/* long status labels wrap inside highlight cards and timeline tiles instead of running past the edge */
+.hl .hf .tag,.tile .cap .tag{white-space:normal;max-width:100%;border-radius:12px;line-height:1.35;word-break:keep-all;text-wrap:balance}
+.hl .hf .tag::before,.tile .cap .tag::before{flex:none}

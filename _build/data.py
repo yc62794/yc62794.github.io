@@ -26,7 +26,7 @@ STATUS = {
     "built": ("제작 완료", "Built"),
     "exhibit": ("전시 모형", "Exhibited"),
     "school": ("학교 과제", "School project"),
-    "filed": ("디자인 출원 · 샘플", "Design filed · samples"),
+    "filed": ("디자인 출원 · 최종 샘플 2종", "Design application filed · 2 final samples"),
     "mockup": ("목업 · 중단", "Mockup · cancelled"),
     "sample": ("목업 샘플", "Mockup sample"),
     "inhouse": ("자사 제품", "In-house products"),
@@ -137,8 +137,8 @@ dict(id="cozyme", sort="2026-07", date=L("2026.05 – 07", "May – Jul 2026"), 
      org=L("아트핸즈", "ARTHANDS"), cover="cosyme/cover-grey",
      title=L("코지미 — 허리 편한 빨래건조대", "CozyME — Back-Friendly Drying Rack"),
      sub=L("허리를 숙이지 않아도 되는 건조대", "A drying rack you can use without bending over"),
-     intro=L("진주의 빨래건조대 회사 코지미와 함께 만든 H형 건조대입니다. 허리를 숙이지 않고 선 채로 빨래를 널고 걷을 수 있습니다. 클라이언트의 아이디어를 바탕으로, 형태와 구조, 작동 방식까지 3개월 동안 단독으로 디자인했습니다.",
-             "An H-frame drying rack you can load and unload standing up, for CozyME, a drying-rack maker in Jinju. As the sole designer for three months, I turned the client’s idea into a form, a structure, and a working mechanism."),
+     intro=L("진주에 있는 빨래건조대 업체 코지미와 함께 만든 H형 건조대입니다. 허리를 숙이지 않고 선 채로 빨래를 널고 걷을 수 있습니다. 클라이언트의 아이디어를 바탕으로, 형태와 구조, 작동 방식까지 3개월 동안 단독으로 디자인했습니다.",
+             "An H-frame drying rack you can load and unload standing up, for CozyME, a Jinju-based drying-rack manufacturer. As the sole designer for three months, I turned the client’s idea into a form, a structure, and a working mechanism."),
      meta=[(M_CLIENT, L("코지미 CozyME (진주)", "CozyME (Jinju)")),
            (L("사업", "Program"), L("2026 지식재산 긴급지원 — 진주시, 진주상공회의소", "2026 IP emergency support — Jinju City, Jinju Chamber of Commerce")),
            (M_TOOLS, L("Fusion 360, KeyShot", "Fusion 360, KeyShot")),
@@ -309,7 +309,7 @@ dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat
                     "The client worried the wheeled layout would bend the wrist back, and asked for an angle-adjustable handle. The ring can be held anywhere, so I showed in renders of each posture that moving the hand around it keeps the wrist in line with the arm.\nIn prototype testing the client kept gripping one spot, which bent his wrist. The bent-over mannequin shows how he held it; the upright one, how it’s meant to be held. So I added a sliding grip (red) that stays where you first hold it."),
              imgs=["flowork/ring-positions-c", "flowork/ring-hands", "flowork/ring-slide", "flowork/ring-slide2"]),
         dict(h=L("내부 설계", "Inside"),
-             body=L("가운데에 RTK GPS 모듈, 그 뒤에 배터리 두 개, 아래쪽에 센서와 앰프 모듈이 있습니다. 무게추 공간은 쇠구슬로 꽉 채웠습니다. 빨간 버튼은 GPS 전원, 파란 노브는 앰프 감도 조절용입니다.\n센서 모듈을 직접 설계했습니다. 납작한 압전 센서를 스프링으로 눌러 바닥에 계속 닿게 하고, 진동이 이어져도 풀리지 않도록 나일론 록너트로 고정했습니다. 블루투스 오디오 모듈을 골라 센서가 잡은 소리를 앱으로 보내고, 3.5mm 잭에 이어폰을 꽂아서도 들을 수 있게 했습니다. 증폭 회로는 전장 담당 엔지니어가 설계했습니다.\n브레드보드와 기판 사진은 PCB를 테스트하던 과정입니다.",
+             body=L("가운데에 RTK GPS 모듈, 그 뒤에 배터리 두 개, 아래쪽에 센서와 앰프 모듈이 있습니다. 무게추 공간은 쇠구슬로 꽉 채웠습니다. 빨간 버튼은 GPS 전원, 파란 노브는 앰프 감도 조절용입니다.\n센서 모듈을 직접 설계했습니다. 납작한 압전 센서를 스프링으로 눌러 바닥에 계속 닿게 하고, 진동이 이어져도 풀리지 않도록 나일론 록너트로 고정했습니다. 블루투스 오디오 모듈을 골라 센서가 잡은 소리를 앱으로 보내고, 3.5mm 잭에 이어폰을 꽂아서도 들을 수 있게 했습니다. 증폭 회로는 전자 담당 엔지니어가 설계했습니다.\n브레드보드와 기판 사진은 PCB를 테스트하던 과정입니다.",
                     "RTK GPS module in the middle, two batteries behind it, the sensor-and-amp module at the bottom, and a weight chamber packed tight with steel balls. Red button: GPS power. Blue knob: amp gain.\nI designed the sensor module: each flat piezo disc is spring-loaded so it stays pressed to the ground. Nylon locking nuts keep parts tight under constant vibration, and the Bluetooth audio module I chose streams the sensor sound to the app and also to earphones through a 3.5 mm jack. The amplifier circuit is by the electronics engineer.\nThe breadboard and board photos are from PCB testing."),
              imgs=["flowork/inside-cutaway", "flowork/sensor-springs", "flowork/inside-assembly", "flowork/usb-board", "flowork/pcb-breadboard", "flowork/pcb-amp", "flowork/pcb-arduino"]),
         dict(h=L("첫 시제품", "First prototype"),
@@ -326,7 +326,7 @@ dict(id="flowork", sort="2026-03", date=L("2025 – 2026", "2025 – 2026"), cat
              video="flowork/app-test",
              imgs=["flowork/cover-c", "flowork/wear1", "flowork/wear2"]),
         dict(h=L("최종", "Final"),
-             body=L("시제품에 배터리와 USB-C 충전, 블루투스 오디오, 3.5mm 이어폰 잭을 더했습니다. 실제로 사용해 본 뒤에는 베이스에 뒤꿈치를 만들어, 세워 두었을 때 굴러가지 않도록 했습니다.\n다음 단계로는 사출 양산을 계획했습니다. 양산할 때는 각도 조절부와 슬라이드 손잡이를 빼서 부품 수를 줄이려고 했습니다.",
+             body=L("시제품에 배터리와 USB-C 충전, 블루투스 오디오, 3.5mm 이어폰 잭을 더했습니다. 실제로 사용해 본 뒤에는 베이스에 받침을 추가해, 세워 두었을 때 굴러가지 않도록 했습니다.\n다음 단계로는 사출 양산을 계획했습니다. 양산할 때는 각도 조절부와 슬라이드 손잡이를 빼서 부품 수를 줄이려고 했습니다.",
                     "Added to the prototype: battery, USB-C charging, Bluetooth audio, and a 3.5 mm earphone jack. After testing it in use, I added a heel to the base, which acts as a brake when the detector stands upright.\nNext step: injection molding. For mass production, my plan was to drop the angle joint and the sliding grip to cut the part count."),
              imgs=["flowork/final1", "flowork/final2", "flowork/final3", "flowork/final4"]),
         dict(h=L("도면", "Drawings"),
@@ -567,7 +567,7 @@ dict(id="airworks", sort="2024-11", date=L("2024.05 – 11", "May – Nov 2024")
      title=L("에어웍스 — 악취 분석기", "AIRWORKS — Odor Analyzer"),
      sub=L("AI 악취 패턴분석기 ENS-mini", "ENS-mini AI odor pattern analyzer"),
      intro=L("에어웍스의 AI 악취 패턴분석기 ENS-mini의 풀 알루미늄 바디를 디자인했습니다. 컨셉을 정한 뒤 네 번의 수정을 거쳐, 실제로 제작할 수 있는 설계로 완성했습니다. 지금 판매되고 있습니다.",
-             "A full-aluminum body for the ENS-mini, AIRWORKS’ AI odor pattern analyzer. I developed the selected concept through four iterations into a manufacturable design. It’s now on sale."),
+             "An all-aluminum body for the ENS-mini, AIRWORKS’ AI odor pattern analyzer. I developed the selected concept through four iterations into a manufacturable design. It’s now on sale."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot", "Fusion 360, KeyShot")),
            (M_MFG, L("알루미늄 압출, CNC, 아노다이징, 레이저 커팅, 판금 절곡", "Aluminum extrusion, CNC, anodizing, laser cutting, sheet metal bending")),
            (M_CONTRIB, L("100% — 디자인, CAD, DFM\n100% — 3D 프린팅, 시제품 조립, 렌더링", "100% — Design, CAD, DFM\n100% — 3D printing, prototype assembly, 3D rendering"))],
@@ -1335,8 +1335,8 @@ dict(id="itx-pc-case", sort="2020-07", date=L("2020.03 – 07", "Mar – Jul 202
 dict(id="coupe-study", sort="2020-12", date=L("2020.11 – 12", "Nov – Dec 2020"), cat="product", status="modelstudy",
      org=L("개인 프로젝트", "Personal project"), cover="acar/c1",
      title=L("쿠페 모델링 연습", "Coupe Modeling Study"),
-     sub=L("1974년 포니 쿠페 콘셉트를 다시 해석한 디자인", "My take on the 1974 Pony Coupe concept"),
-     intro=L("2020년 말에 곡면 모델링을 연습하려고 시작한 개인 작업입니다. 1974년 현대 포니 쿠페 콘셉트를 바탕으로, 70–80년대 분위기를 살리면서 현대적인 느낌을 더했습니다. 앞뒤에는 차폭 전체를 가로지르는 라이트 바를 넣었습니다. 모델링은 Fusion 360으로 했습니다.",
+     sub=L("1974년 포니 쿠페 컨셉를 다시 해석한 디자인", "My take on the 1974 Pony Coupe concept"),
+     intro=L("2020년 말에 곡면 모델링을 연습하려고 시작한 개인 작업입니다. 1974년 현대 포니 쿠페 컨셉를 바탕으로, 70–80년대 분위기를 살리면서 현대적인 느낌을 더했습니다. 앞뒤에는 차폭 전체를 가로지르는 라이트 바를 넣었습니다. 모델링은 Fusion 360으로 했습니다.",
              "A personal modeling exercise from late 2020. I used the 1974 Hyundai Pony Coupe concept as a starting point and made my own take on it: not quite modern, but not quite ’70s or ’80s either. It was mostly practice in surface modeling in Fusion 360, while trying to make the car look somewhat modern, with full-width light bars front and rear."),
      meta=[(M_TOOLS, L("Fusion 360, KeyShot, Krita", "Fusion 360, KeyShot, Krita")),
            (M_CONTRIB, L("100% — 개인 작업", "100% — my own work"))],
@@ -2062,7 +2062,7 @@ dict(id="renault-dealership", sort="2018-11", date=L("2018.09 – 11 · 건축·
      org=L("시더빌 대학교", "Cedarville University"), cover="rn/r-main",
      title=L("Renault — 자동차 딜러십", "Renault — Car Dealership"),
      sub=L("자율주행차 시대를 위한 자동차 딜러십", "Hidden mass: a dealership for the age of autonomous cars"),
-     intro=L("오하이오주 콜럼버스의 이스턴 타운 센터(Easton Town Center)에 자동차 딜러십 건물과 마스터플랜을 디자인하는 과제입니다. 브랜드는 세 개까지 고를 수 있었고, 저는 르노 그룹을 선택했습니다. 자동차의 미래를 조사하면서, 르노가 여러 자율주행 콘셉트카를 개발했고 일부는 프랑스 정부의 승인을 받아 도로에서 시험했다는 것을 알게 되었기 때문입니다. 컨셉은 그룹에서 함께 찾아 발전시켰고, 이후의 디자인은 각자 진행했습니다. 이 페이지에는 제가 작업한 디자인을 실었습니다.",
+     intro=L("오하이오주 콜럼버스의 이스턴 타운 센터(Easton Town Center)에 자동차 딜러십 건물과 마스터플랜을 디자인하는 과제입니다. 브랜드는 세 개까지 고를 수 있었고, 저는 르노 그룹을 선택했습니다. 자동차의 미래를 조사하면서, 르노가 여러 자율주행 컨셉카를 개발했고 일부는 프랑스 정부의 승인을 받아 도로에서 시험했다는 것을 알게 되었기 때문입니다. 컨셉은 그룹에서 함께 찾아 발전시켰고, 이후의 디자인은 각자 진행했습니다. 이 페이지에는 제가 작업한 디자인을 실었습니다.",
              "The brief: design a building and a master plan for a car dealership on a set site in Easton Town Center, Columbus, Ohio. We could pick up to three brands, and I went with the brands of Groupe Renault. As a group we were looking into the future of cars, and found that Renault already had a line-up of autonomous concept cars, some of them already tested on the road with the French government’s approval. The group found and refined the concept together, and each of us then developed our own design. This page shows mine."),
      meta=[(M_TOOLS, L("Fusion 360 (매스 스터디), Revit (모델, 도면, 렌더링)", "Fusion 360 (massing), Revit (model, drawings, renders)")),
            (M_CONTRIB, L("그룹 과제 — 컨셉\n100% — 매스 스터디, 마스터플랜, 3D 모델, 도면, 렌더링", "Group project — concept\n100% — massing, master plan, 3D model, drawings, renders"))],
@@ -2374,9 +2374,9 @@ dict(id="school-additional", sort="2019-03", date=L("2013 – 2019", "2013 – 2
 
 ABOUT = dict(
     intro=L("산업디자인 전문회사 세 곳에서 3년 넘게 일하며, 여러 클라이언트의 제품을 컨셉 단계부터 제조를 고려한 설계까지 맡았습니다. 그중 세 제품은 지금 판매되고 있고, 한 제품은 금형을 만들어 샘플 사출까지 마쳤습니다. 사출, 알루미늄 압출, CNC, 판금 같은 제작 방식을 고려해 형상을 설계하고, 3D 프린터로 시제품을 직접 뽑아 조립과 사용에 문제가 없는지 확인합니다.",
-            "For over three years at three industrial design studios, I’ve taken client products from concept to production-ready design. Three of them are on sale today, and one has been through tooling and sample molding. I design for injection molding, aluminum extrusion, CNC, and sheet metal, and I print my own prototypes to check assembly and use."),
+            "I’ve spent over three years at three industrial design studios, taking client products from concept to production-ready design. Three of them are on sale today, and one has been through tooling and sample molding. I design for injection molding, aluminum extrusion, CNC, and sheet metal, and I print my own prototypes to check assembly and use."),
     intro2=L("미국에서 12년, 필리핀에서 4년 반을 살았고 호주와 선교선에서도 지내, 영어는 원어민 수준입니다. 일이 아니어도 무언가를 직접 설계하고, 3D 프린터로 뽑고, 만들어 보는 것을 좋아합니다.",
-             "I grew up in the US (12 years), the Philippines (4.5 years), Australia, and on a mission ship, and speak English at a native level. Outside of client work, I keep designing, 3D printing, and building things of my own."),
+             "I grew up in the US (12 years) and the Philippines (4.5 years), and also lived in Australia and on a mission ship. I speak English at a native level. Outside of client work, I keep designing, 3D printing, and building things of my own."),
     exp=[
         (L("2025.08 – 2026.08", "Aug 2025 – Aug 2026"), L("아트핸즈", "ARTHANDS"), L("산업디자이너 · 주임 · 부산", "Industrial Designer · Busan")),
         (L("2023.08 – 2024.11", "Aug 2023 – Nov 2024"), L("셀센코리아", "Selsen Korea"), L("산업디자이너 · 주임 · 대전", "Industrial Designer · Daejeon")),
@@ -2707,7 +2707,7 @@ dict(id="maya", date=L("2018.02.23", "Feb 23, 2018"), cover="upd/maya-a",
 
 # Highlights shown at the top of the home page, in this order: (project id, short line).
 HIGHLIGHTS = [
-    ("airworks", L("알루미늄 바디 디자인부터 시제품 제작까지", "Full-aluminum enclosure, from concept design to prototype")),
+    ("airworks", L("알루미늄 바디 디자인부터 시제품 제작까지", "All-aluminum enclosure, from concept design to prototype")),
     ("cozyme", L("컨셉 구체화부터 최종 샘플까지 단독 디자인", "Sole designer, from concept development to final samples")),
     ("scinco", L("마이크로볼륨 분광광도계 NanoVelox의 외관 디자인", "Enclosure design and CAD for the NanoVelox")),
     ("flowork", L("제품 디자인, 센서 모듈 설계, 작동 시제품 제작", "Product design, sensor module design, and working prototypes")),
@@ -2781,7 +2781,7 @@ ROLE = {
 }
 
 # ───────────────────────── home: one-line intro under the hero sentence
-INTRO_LINE = L("작은 디테일 하나에도 이유가 있어야 한다고 생각합니다. 겉모습은 물론 발열과 내구성, 제작 방법까지 함께 고민하며 디자인합니다.",
+INTRO_LINE = L("작은 디테일 하나에도 이유가 있어야 한다고 생각합니다. 겉모습은 물론 열 관리와 내구성, 제작 방법까지 함께 고민하며 디자인합니다.",
                "Every detail should have a reason. I design with the whole product in mind, from how it looks to how it cools, holds up, and gets made.")
 
 # ───────────────────────── highlights: short process line for the fact strip (timeline, studio and outcome come from each project)
@@ -2824,7 +2824,7 @@ STEP_POINTS = {
         L("NanoVelox로 출시되었습니다.", "Released as the NanoVelox."),
     ],
     "flowork": [
-        L("보관하고, 굴리고, 측정하고, 다시 보관하는 과정입니다.", "From stored, to rolling, to measuring, and back to stored."),
+        L("보관하고, 굴리고, 측정하고, 다시 보관하는 과정입니다.", "From storage, to rolling, to measuring, and back to storage."),
         L("점검원들은 무거운 지팡이형 탐지기를 몇 미터마다 들어 옮겨야 했습니다.", "Inspectors lifted a heavy cane-type detector every few meters."),
         L("두 안 모두 갈라진 손잡이 대신 링 손잡이 하나를 사용했습니다.", "Two directions, both with a single ring in place of the forked handles."),
         L("두 안을 합치고, 전자 부품이 모두 들어가도록 본체를 새로 디자인했습니다.", "The two ideas merged, in a body reshaped to fit all the electronics."),
@@ -2864,7 +2864,7 @@ STEP_POINTS = {
 GLANCE_LABELS = [("문제", "Problem"), ("역할", "My role"), ("핵심 결정", "Key decision"), ("결과", "Result")]
 GLANCE = {
     "airworks": [
-        L("소모품을 주기적으로 교체해야 하는 AI 악취 분석기에, 튼튼하고 고급스러운 풀 알루미늄 바디가 필요했습니다.", "A rugged, premium full-aluminum body for an AI odor analyzer, with parts that need replacing over time."),
+        L("소모품을 주기적으로 교체해야 하는 AI 악취 분석기에, 튼튼하고 고급스러운 풀 알루미늄 바디가 필요했습니다.", "A rugged, premium all-aluminum body for an AI odor analyzer, with parts that need replacing over time."),
         L("컨셉 디자인(최종안 선정), CAD, DFM, 시제품 출력과 조립.", "Concept design (selected direction), CAD, DFM, and prototype printing and assembly."),
         L("압출 패널에 레일을 만들어, 한쪽 프레임만 풀면 내부 부품이 빠져나옵니다. 곡면 모따기는 45° 모따기로 바꿔 CNC 가공 시간을 줄였습니다.", "Rails in the extruded panels, so the internals slide out after removing one end frame. Plain 45° chamfers instead of curved ones, to cut CNC time."),
         L("판매 중.", "On sale."),

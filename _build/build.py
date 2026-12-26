@@ -170,7 +170,7 @@ def head(title, desc, rel, img_url, url, extra=""):
 def bar(rel, here):
     home = f"{rel}index.html"
     links = [("work", ("작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
-             ("contact", ("연락", "Contact"), f"{home}#contact"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html")]
+             ("contact", ("연락처", "Contact"), f"{home}#contact"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html")]
     nav = "".join(f'<a href="{h}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v, h in links)
     return f"""<header class="bar"><div class="wrap">
 <a class="brand" href="{home}"><img src="{rel}assets/logo.png" alt="" width="34" height="34"><span class="nm">{T(SITE['name'])}</span><small>{T(SITE['role'])}</small></a>
@@ -213,7 +213,7 @@ def build_home():
     highlights = f"""<div id="work" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
 <div class="hgrid">{''.join(hcards)}</div>
-<p class="hl-all">{T(('아래에서 학생 때 과제부터 최근 작업까지 모두 볼 수 있습니다.','Below is all my work, from school to now.'))}</p>
+<p class="hl-all">{T(('아래에서 학생 때 과제부터 최근 작업까지 모두 볼 수 있습니다.',f'Browse all {len(PROJECTS)} projects, from student work to the latest.'))}</p>
 </div></section>""" if hcards else '<div id="work" class="anchor"></div>'
     vbtn = (f'<div class="vw" role="group" aria-label="View"><button type="button" data-v="grid" aria-pressed="true" title="Grid">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>{T(("격자","Grid"))}</button>'

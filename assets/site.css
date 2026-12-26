@@ -428,3 +428,11 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 /* long status labels wrap inside highlight cards and timeline tiles instead of running past the edge */
 .hl .hf .tag,.tile .cap .tag{white-space:normal;max-width:100%;border-radius:12px;line-height:1.35;word-break:keep-all;text-wrap:balance}
 .hl .hf .tag::before,.tile .cap .tag::before{flex:none}
+
+/* project opened from Highlights: highlight neighbours first, then the timeline ones */
+html:not(.from-hl) .only-hl,html.from-hl .not-hl{display:none}
+.pn-hl{padding-top:clamp(40px,6vw,80px)}
+.pn-hl .pn{padding:0 0 clamp(28px,4vw,44px)}
+.pn-hl+.pn{padding-top:0}
+.pn-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.pn-h>span:last-child{font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}

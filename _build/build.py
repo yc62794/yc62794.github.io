@@ -207,7 +207,7 @@ def build_home():
         fl = [(("제작 방식", "Process"), T(HL_PROCESS[pid])) if pid in HL_PROCESS else None,
               (("결과", "Outcome"), status_tag(p))]
         facts = '<dl class="hf">' + "".join(f"<div><dt>{T(k)}</dt><dd>{v}</dd></div>" for k, v in (x for x in fl if x)) + '</dl>'
-        hcards.append(f"""<a class="hl" href="work/{p['id']}.html">
+        hcards.append(f"""<a class="hl" href="work/{p['id']}.html?from=highlights">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}{facts}</div></a>""")
     highlights = f"""<div id="work" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
@@ -383,16 +383,31 @@ def build_project(i, p):
     cap = f'<p class="hero-cap">{T(p["cap"])}</p>' if p.get("cap") else ""
     prev_p = ORDER[i - 1] if i > 0 else None
     next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None
-    def pn(q, label, cls):
+    def pn(q, label, cls, qs=""):
         if not q: return ""
         img(q["cover"])
-        return f'<a class="{cls}" href="{q["id"]}.html"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
+        return f'<a class="{cls}" href="{q["id"]}.html{qs}"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
     nav = f'<nav class="pn">{pn(prev_p, ("← 이전","← Newer"), "pv")}{pn(next_p, ("다음 →","Older →"), "nx")}</nav>'
+    # opened from Highlights (?from=highlights): the highlight before/after comes first, then the timeline neighbours
+    back = f'<a class="back" href="../index.html#y{group(p)}">← {T(("전체 작업","All work"))}</a>'
+    hl_head = ""
+    hl_ids = [x for x, _ in HIGHLIGHTS]
+    if p["id"] in hl_ids:
+        k = hl_ids.index(p["id"]); by = {x["id"]: x for x in ORDER}
+        hp = by[hl_ids[k - 1]] if k else None
+        hn = by[hl_ids[k + 1]] if k < len(hl_ids) - 1 else None
+        q = "?from=highlights"
+        nav = (f'<section class="pn-hl only-hl"><h2 class="pn-h">{T(("주요 작업","Highlights"))}<span>{k + 1} / {len(hl_ids)}</span></h2>'
+               f'<nav class="pn" aria-label="Highlights">{pn(hp, ("← 이전","← Previous"), "pv", q)}{pn(hn, ("다음 →","Next →"), "nx", q)}</nav>'
+               f'<h2 class="pn-h">{T(("전체 작업","All work"))}<span>{T(("최신순","Newest first"))}</span></h2></section>' + nav)
+        back = f'<a class="back only-hl" href="../index.html#work">← {T(("주요 작업","Highlights"))}</a>' + back.replace('class="back"', 'class="back not-hl"')
+        hl_head = (f'<link rel="canonical" href="{BASE_URL}work/{p["id"]}.html">'
+                   "<script>if(/[?&]from=highlights(&|$)/.test(location.search))document.documentElement.classList.add('from-hl')</script>")
     glance = ""
     if p["id"] in GLANCE:
         glance = '<section class="glance" aria-label="At a glance"><h2>' + T(("한눈에 보기", "At a glance")) + '</h2><dl>' + "".join(f"<div><dt>{T(k)}</dt><dd>{T(v)}</dd></div>" for k, v in zip(GLANCE_LABELS, GLANCE[p["id"]])) + "</dl></section>"
     body = f"""<main><div class="wrap">
-<div class="p-head"><a class="back" href="../index.html#y{group(p)}">← {T(('전체 작업','All work'))}</a>
+<div class="p-head">{back}
 <h1>{T(p['title'])}</h1>{T(p['sub'],'p','sub')}
 <div class="p-meta">{status_tag(p)}<span>{T(p.get('date_page', p['date']))}</span><span>{T(p['org'])}</span><span>{T(CATS[p['cat']])}</span></div></div>
 <figure class="hero" id="hero" style="margin:0;background:url(../img/t/{p['cover']}.webp) center/cover"><a href="../img/{p['cover']}.webp" data-lb><img src="../img/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>{cap}
@@ -402,7 +417,7 @@ def build_project(i, p):
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
     title = f"{p['title'][0]} · {p['title'][1]} — 정예찬 Ye-Chan Jeoung"
-    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html", '<link rel="expect" href="#hero" blocking="render">') + bar("../", "") + body + foot("../")
+    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html", hl_head + '<link rel="expect" href="#hero" blocking="render">') + bar("../", "") + body + foot("../")
     open(f"{OUT}/work/{p['id']}.html", "w").write(page)
 
 # ---------- notes

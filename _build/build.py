@@ -123,7 +123,20 @@ MORPH_JS = """<script>
 const pid=u=>{const m=new URL(u,location.href).pathname.match(/\\/work\\/([^\\/]+)\\.html$/);return m&&m[1]};
 const home=u=>/\\/(index\\.html)?$/.test(new URL(u,location.href).pathname)&&!/\\/notes\\//.test(u);
 const seen=el=>{const r=el.getBoundingClientRect();return r.width>0&&r.bottom>90&&r.top<innerHeight-40};
+const card=()=>{const m=/^#([hp]-[\\w-]+)$/.exec(location.hash);return m&&document.getElementById(m[1])};
+// coming back from a project: wait for the cards before the first paint, so the picture has somewhere to land
+if(home(location.href)&&/^#[hp]-/.test(location.hash)&&document.referrer&&pid(document.referrer))
+  document.head.insertAdjacentHTML('beforeend','<link rel="expect" href="#about" blocking="render">');
 let hit=null;
+// "All work" / "Highlights": if the card on the home page was the last stop, go back to that exact spot
+addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  try{
+    if(home(location.href)&&pid(a.href))sessionStorage.setItem('card',a.closest('#hl,.tl')?pid(a.href):'');
+    if(a.matches('a.back')&&pid(location.href)&&sessionStorage.getItem('card')===pid(location.href)&&window.navigation&&navigation.currentEntry){
+      const p=navigation.entries()[navigation.currentEntry.index-1];
+      if(p&&p.url&&home(p.url)){e.preventDefault();history.back()}}
+  }catch(x){}});
 addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.hl,a.tile');hit=a?a.querySelector('.im'):null},true);
 const pick=(from,to)=>{
   const here=pid(location.href);
@@ -131,6 +144,9 @@ const pick=(from,to)=>{
   if(!home(location.href))return null;
   const id=pid(to)||pid(from);if(!id)return null;
   if(hit&&seen(hit))return hit;
+  const c=pid(from)===id&&card();
+  if(c&&!seen(c.querySelector('.im')))c.scrollIntoView({block:'center',behavior:'instant'});
+  if(c&&seen(c.querySelector('.im')))return c.querySelector('.im');
   return [...document.querySelectorAll('a.hl .im,a.tile .im')].find(x=>pid(x.closest('a').href)===id&&seen(x))||null};
 const run=(e,from,to)=>{
   const vt=e.viewTransition;if(!vt)return;
@@ -169,7 +185,7 @@ def head(title, desc, rel, img_url, url, extra=""):
 
 def bar(rel, here):
     home = f"{rel}index.html"
-    links = [("work", ("작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
+    links = [("highlights", ("주요 작업", "Highlights"), f"{home}#highlights"), ("work", ("작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
              ("contact", ("연락처", "Contact"), f"{home}#contact"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html")]
     nav = "".join(f'<a href="{h}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v, h in links)
     return f"""<header class="bar"><div class="wrap">
@@ -207,19 +223,19 @@ def build_home():
         fl = [(("제작 방식", "Process"), T(HL_PROCESS[pid])) if pid in HL_PROCESS else None,
               (("결과", "Outcome"), status_tag(p))]
         facts = '<dl class="hf">' + "".join(f"<div><dt>{T(k)}</dt><dd>{v}</dd></div>" for k, v in (x for x in fl if x)) + '</dl>'
-        hcards.append(f"""<a class="hl" href="work/{p['id']}.html?from=highlights">
+        hcards.append(f"""<a class="hl" id="h-{p['id']}" href="work/{p['id']}.html?from=highlights">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="hc"><b>{T(p['title'])}</b>{T(line,'span','hs')}{facts}</div></a>""")
-    highlights = f"""<div id="work" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
+    highlights = f"""<div id="highlights" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
 <div class="hgrid">{''.join(hcards)}</div>
 <p class="hl-all">{T(('아래에서 학생 때 과제부터 최근 작업까지 모두 볼 수 있습니다.',f'Browse all {len(PROJECTS)} projects, from student work to the latest.'))}</p>
-</div></section>""" if hcards else '<div id="work" class="anchor"></div>'
+</div></section>""" if hcards else ""
     vbtn = (f'<div class="vw" role="group" aria-label="View"><button type="button" data-v="grid" aria-pressed="true" title="Grid">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>{T(("격자","Grid"))}</button>'
             f'<button type="button" data-v="list" aria-pressed="false" title="List">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>{T(("목록","List"))}</button></div>')
-    filters = f'<div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{vbtn}</div></div>'
+    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{vbtn}</div></div>'
 
     groups = []
     for g, ps in GROUPS:
@@ -227,7 +243,7 @@ def build_home():
         for p in ps:
             w, h, tw, th = img(p["cover"])
             ar = round(w / h, 3)
-            tiles.append(f"""<a class="tile" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
+            tiles.append(f"""<a class="tile" id="p-{p['id']}" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
 <div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
         trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{p["cover"]}.webp" alt="" width="{sthumb(p["cover"])[0]}" height="{sthumb(p["cover"])[1]}" loading="lazy" decoding="async"></a></td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
@@ -389,7 +405,7 @@ def build_project(i, p):
         return f'<a class="{cls}" href="{q["id"]}.html{qs}"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
     nav = f'<nav class="pn">{pn(prev_p, ("← 이전","← Newer"), "pv")}{pn(next_p, ("다음 →","Older →"), "nx")}</nav>'
     # opened from Highlights (?from=highlights): the highlight before/after comes first, then the timeline neighbours
-    back = f'<a class="back" href="../index.html#y{group(p)}">← {T(("전체 작업","All work"))}</a>'
+    back = f'<a class="back" href="../index.html#p-{p["id"]}">← {T(("전체 작업","All work"))}</a>'
     hl_head = ""
     hl_ids = [x for x, _ in HIGHLIGHTS]
     if p["id"] in hl_ids:
@@ -400,7 +416,7 @@ def build_project(i, p):
         nav = (f'<section class="pn-hl only-hl"><h2 class="pn-h">{T(("주요 작업","Highlights"))}<span>{k + 1} / {len(hl_ids)}</span></h2>'
                f'<nav class="pn" aria-label="Highlights">{pn(hp, ("← 이전","← Previous"), "pv", q)}{pn(hn, ("다음 →","Next →"), "nx", q)}</nav>'
                f'<h2 class="pn-h">{T(("전체 작업","All work"))}<span>{T(("최신순","Newest first"))}</span></h2></section>' + nav)
-        back = f'<a class="back only-hl" href="../index.html#work">← {T(("주요 작업","Highlights"))}</a>' + back.replace('class="back"', 'class="back not-hl"')
+        back = f'<a class="back only-hl" href="../index.html#h-{p["id"]}">← {T(("주요 작업","Highlights"))}</a>' + back.replace('class="back"', 'class="back not-hl"')
         hl_head = (f'<link rel="canonical" href="{BASE_URL}work/{p["id"]}.html">'
                    "<script>if(/[?&]from=highlights(&|$)/.test(location.search))document.documentElement.classList.add('from-hl')</script>")
     glance = ""

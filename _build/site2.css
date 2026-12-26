@@ -389,3 +389,17 @@ html:not(.from-hl) .only-hl,html.from-hl .not-hl{display:none}
 .pn-hl+.pn{padding-top:0}
 .pn-h{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px;font-weight:700;letter-spacing:-.01em}
 .pn-h>span:last-child{font-size:13px;font-weight:400;letter-spacing:0;color:var(--mute)}
+
+/* "All work" and "Highlights" links land on the project's own card, away from the sticky bars */
+.tile[id],.hl[id]{scroll-margin-top:14vh}
+
+/* five menu items: drop the role text earlier, and on phones show only the language you can switch to */
+@media(max-width:920px){.brand small{display:none}}
+@media(max-width:480px){
+.bar .wrap{gap:6px}
+.bar .nav{gap:1px}.bar .nav a{padding:10px 5px;font-size:13px}
+html[data-lang=ko] .lang [data-l=ko],html[data-lang=en] .lang [data-l=en]{display:none}
+.lang button{padding:6px 7px;color:var(--ink)}
+}
+@media(max-width:372px){.bar .nav a{padding:10px 4px;font-size:12.5px;letter-spacing:-.02em}}
+@media(max-width:340px){.bar .nav a[href*="notes/"]{display:none}}

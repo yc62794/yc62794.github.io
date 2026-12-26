@@ -108,6 +108,9 @@
     vb.forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
     let v0 = 'grid'; try { v0 = localStorage.getItem('view') === 'list' ? 'list' : 'grid'; } catch (e) {}
     setView(v0);
+    // "All work" lands on the project's card; in list view, land on its row instead
+    const m = /^#p-([\w-]+)$/.exec(location.hash), row = m && v0 === 'list' && tl.querySelector('.lst a[href="work/' + m[1] + '.html"]');
+    if (row) row.closest('tr').scrollIntoView({ block: 'center', behavior: 'instant' });
   }
 
   // case study: highlight the current step in the side list
@@ -127,17 +130,19 @@
 
   // home page: highlight Work, About or Contact in the top menu by scroll position
   const navA = document.querySelector('.nav a[href$="#about"]'), navC = document.querySelector('.nav a[href$="#contact"]');
-  const navW = document.querySelector('.nav a[href$="#work"]');
+  const navW = document.querySelector('.nav a[href$="#work"]'), navH = document.querySelector('.nav a[href$="#highlights"]');
   const secA = document.getElementById('about'), secC = document.getElementById('contact');
-  const secW = document.querySelector('.hls'), brand = document.querySelector('.brand');
+  const secH = document.querySelector('.hls'), secW = document.getElementById('work'), brand = document.querySelector('.brand');
   if (navA && navC && navW && secA && secC) {
     const spy = () => {
       const line = (barEl ? barEl.offsetHeight : 0) + window.innerHeight * 0.3;
       const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-      let cur = (secW && secW.getBoundingClientRect().top > line) ? brand : navW;
+      let cur = brand;
+      if (secH && secH.getBoundingClientRect().top <= line) cur = navH || navW;
+      if (secW && secW.getBoundingClientRect().top <= line) cur = navW;
       if (secA.getBoundingClientRect().top <= line) cur = navA;
       if (atEnd || secC.getBoundingClientRect().top <= line) cur = navC;
-      [brand, navW, navA, navC].forEach(a => {
+      [brand, navH, navW, navA, navC].forEach(a => {
         if (!a) return;
         a.classList.toggle('on', a === cur);
         if (a === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');

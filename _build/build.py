@@ -185,7 +185,7 @@ def head(title, desc, rel, img_url, url, extra=""):
 
 def bar(rel, here):
     home = f"{rel}index.html"
-    links = [("highlights", ("주요 작업", "Highlights"), f"{home}#highlights"), ("work", ("작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
+    links = [("highlights", ("주요 작업", "Highlights"), f"{home}#highlights"), ("work", ("전체 작업", "Work"), f"{home}#work"), ("about", ("소개", "About"), f"{home}#about"),
              ("contact", ("연락처", "Contact"), f"{home}#contact"), ("notes", ("노트", "Notes"), f"{rel}notes/index.html")]
     nav = "".join(f'<a href="{h}"{" class=on" if here==k else ""}>{T(v)}</a>' for k, v, h in links)
     return f"""<header class="bar"><div class="wrap">

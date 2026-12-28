@@ -106,7 +106,32 @@ DIAMOND = '<svg viewBox="0 0 40 28" aria-hidden="true"><rect x="16" y="2" width=
 
 HEAD_JS = "<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ko'&&l!=='en'){l=/^ko/i.test(navigator.language||'')?'ko':'en'}var d=document.documentElement;d.dataset.lang=l;d.lang=l})()</script>"
 
-GOOGLE_TAG = """<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
+GOOGLE_TAG = """<!-- Owner switch: ?count=off stops counting this browser on both sites, ?count=on starts again -->
+<script>
+(function(){
+  var q = /[?&]count=(on|off)(&|$)/.exec(location.search), off = false;
+  try {
+    if (q) q[1] === 'off' ? localStorage.setItem('nocount', '1') : localStorage.removeItem('nocount');
+    off = localStorage.getItem('nocount') === '1';
+  } catch (e) {}
+  if (off) {
+    window['ga-disable-G-DQCKEGTHSQ'] = true;
+    var m = document.createElement('meta');
+    m.httpEquiv = 'Content-Security-Policy';
+    m.content = "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: data:";
+    document.head.appendChild(m);
+  }
+  if (q) addEventListener('DOMContentLoaded', function(){
+    var d = document.createElement('div');
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:16px;right:16px;bottom:24px;z-index:9999;margin:auto;max-width:440px;padding:16px 20px;border-radius:14px;background:#f2f2ee;color:#161618;font:600 15px/1.5 Pretendard,sans-serif;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+    d.textContent = off ? '이 브라우저의 방문은 이제 집계되지 않습니다. / Visits from this browser are no longer counted.' : (q[1] === 'on' ? '이 브라우저의 방문을 다시 집계합니다. / Visits from this browser are counted again.' : '설정을 저장하지 못했습니다. / Could not save the setting in this browser.');
+    document.body.appendChild(d);
+    setTimeout(function(){ d.remove(); }, 9000);
+  });
+})();
+</script>
+<!-- Google tag (gtag.js); no cookies for visitors in the EEA, UK and Switzerland -->
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}

@@ -593,6 +593,8 @@ dict(id="airworks", sort="2024-11", date=L("2024.05 – 11", "May – Nov 2024")
 
 dict(id="woori-enc", sort="2024-10", date=L("2024.03 – 10", "Mar – Oct 2024"), cat="product", status="sale",
      org=L("셀센코리아", "Selsen Korea"), cover="woori/cover",
+     links=[("https://www.gasnews.com/news/articleView.html?idxno=122689", ("가스신문 기사 ↗", "Gas News article (Korean) ↗")),
+            ("https://www.daara.co.kr/sell/s_view.php?no=1639696", ("판매 페이지 ↗", "Product listing (Korean) ↗"))],
      title=L("우리이엔씨 — 가스측정기", "Woori ENC — Gas Analyzer"),
      sub=L("IoT 휴대용 복합가스측정기 GASN 4G", "GASN 4G, an IoT portable 4-gas detector"),
      intro=L("밀폐공간 작업자를 위한 IoT 휴대용 복합가스측정기 GASN 4G(O₂, CO, H₂S, LEL)를 리디자인했습니다. 우리이엔씨는 기존 부품을 그대로 사용하면서 크기는 최대한 줄이고, 방수·방진·방폭이 되는 제품을 원했습니다. 외형은 기존 제품과 비슷하게 두고, 내부 부품을 다시 배치해 부피를 줄이는 데 집중했습니다. 가스켓이 들어갈 자리와 PCB 고정 보스를 설계하고, 부품 24개의 2D BOM을 작성했습니다. 선임 엔지니어가 맡긴 프로젝트로, 금형용 CAD는 선임 엔지니어가 검토했습니다. 현재 판매 중입니다.",

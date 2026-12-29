@@ -415,6 +415,8 @@ def build_project(i, p):
     if p.get("link"):
         lab = p.get("link_lab") or (("영상 보기 ↗", "Watch the video ↗") if "youtube" in p["link"] else ("제품 페이지 ↗", "Product website ↗"))
         link = f'<a class="ext" href="{e(p["link"])}" target="_blank" rel="noopener">{T(lab)}</a>'
+    if p.get("links"):  # several links side by side: [(url, (ko, en)), ...]
+        link = '<div style="display:flex;flex-wrap:wrap;column-gap:24px">' + "".join(f'<a class="ext" href="{e(u)}" target="_blank" rel="noopener">{T(lab)}</a>' for u, lab in p["links"]) + '</div>'
     secs = p.get("sections", [])
     steps = render_steps(secs, STEP_POINTS.get(p["id"]))
     if len(secs) >= 3:

@@ -239,8 +239,12 @@ def build_home():
 </div><button type="button" class="drift-b" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span class="sr">{T(('배경 움직임 멈추기','Pause background motion'))}</span></button></section>"""
 
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
-    fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span>{len(PROJECTS)}</span></button>'
-    fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span>{counts[k]}</span></button>' for k, v in CATS.items())
+    fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span class="n">{len(PROJECTS)}</span></button>'
+    fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span class="n">{counts[k]}</span></button>' for k, v in CATS.items())
+    # narrow screens: the same filters as a dropdown, so every choice is one tap away
+    fsel = "".join(f'<option value="{k}" data-ko="{e(v[0])} {n}" data-en="{e(v[1])} {n}">{e(v[0])} {n}</option>'
+                   for k, v, n in [("all", ("전체", "All"), len(PROJECTS))] + [(k, v, counts[k]) for k, v in CATS.items()])
+    fsel = f'<label class="fs">{T(("분야","Type"))}<select autocomplete="off">{fsel}</select></label>'
     BY_ID = {p["id"]: p for p in PROJECTS}
     hcards = []
     for pid, line in HIGHLIGHTS:
@@ -255,13 +259,12 @@ def build_home():
     highlights = f"""<div id="highlights" class="anchor"></div><section class="hls" id="hl" aria-labelledby="hl-h"><div class="wrap">
 <div class="yr-h"><h2 id="hl-h">{DIAMOND}{T(('주요 작업','Highlights'))}</h2><span class="n">{len(hcards)}</span></div>
 <div class="hgrid">{''.join(hcards)}</div>
-<p class="hl-all">{T(('아래에서 학생 때 과제부터 최근 작업까지 모두 볼 수 있습니다.',f'Browse all {len(PROJECTS)} projects, from student work to the latest.'))}</p>
 </div></section>""" if hcards else ""
     vbtn = (f'<div class="vw" role="group" aria-label="View"><button type="button" data-v="grid" aria-pressed="true" title="Grid">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>{T(("격자","Grid"))}</button>'
             f'<button type="button" data-v="list" aria-pressed="false" title="List">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>{T(("목록","List"))}</button></div>')
-    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{vbtn}</div></div>'
+    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{fsel}{vbtn}</div></div>'
 
     groups = []
     for g, ps in GROUPS:
@@ -281,14 +284,15 @@ def build_home():
 <div class="row">{''.join(tiles)}</div>{lst}</section>""")
     rail = "".join(f'<a href="#y{g}">{gshort(g)}</a>' for g, _ in GROUPS)
     if hcards: rail = f'<a href="#hl">{T(("주요 작업","Highlights"))}</a>' + rail
-    timeline = f'<div class="wrap tl">{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
+    all_line = f"<p class=\"all-line\">{T((f'최근 작업에서 학생 때 과제까지 {len(PROJECTS)}개 프로젝트를 모두 볼 수 있습니다.', f'Browse all {len(PROJECTS)} projects, from student work to the latest.'))}</p>"
+    timeline = f'<div class="wrap tl">{all_line}{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
 
     A = ABOUT
     dl = lambda rows: "<dl>" + "".join(f"<dt>{T(d)}</dt><dd><b>{T(a)}</b><span>{T(b)}</span></dd>" for d, a, b in rows) + "</dl>"
     about = f"""<section class="sec" id="about"><div class="wrap">
 <h2 class="sec-h">{T(('소개','About'))}</h2>
 <div class="about">
-<div>{T(A['intro'],'p','lead')}{T(A['intro2'],'p','lead')}</div>
+<div>{T(A['intro'],'p','lead')}{T(A['intro2'],'p','lead l2')}</div>
 <div class="cv">
 <h3>{T(('경력','Experience'))}</h3>{dl(A['exp'])}
 <h3>{T(('학력 · 병역','Education · Service'))}</h3>{dl(A['edu'])}
@@ -304,7 +308,7 @@ def build_home():
 
     desc = "정예찬 Ye-Chan Jeoung — 산업디자이너 Industrial Designer. 컨셉부터 양산까지 — CAD, 시제품, DFM. Concept to production — CAD, prototyping, DFM."
     page = head("정예찬 Ye-Chan Jeoung — 산업디자이너 · Industrial Designer", desc, "", BASE_URL + "og.jpg", BASE_URL, '<link rel="expect" href="#contact" blocking="render">') + bar("", "work") + \
-        f"<main>{hello}{highlights}{filters}{timeline}{about}{contact}</main>" + foot("")
+        f'<main>{hello}{highlights}<div class="works">{filters}{timeline}</div>{about}{contact}</main>' + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
 def render_steps(sections, points=None):

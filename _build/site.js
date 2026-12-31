@@ -7,6 +7,7 @@
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('lang', l); } catch (e) {}
     document.querySelectorAll('img[data-alt-ko]').forEach(i => { i.alt = l === 'ko' ? i.dataset.altKo : i.dataset.altEn; });
+    document.querySelectorAll('.filters option').forEach(o => { o.textContent = l === 'ko' ? o.dataset.ko : o.dataset.en; });
   };
   // top bar: one highlight box that slides to whichever item is current
   const barWrap = document.querySelector('.bar .wrap');
@@ -36,30 +37,38 @@
 
   // filters
   const fb = document.querySelectorAll('.filters .fb button');
+  const fs = document.querySelector('.filters select');
   const rows = document.querySelectorAll('.lst tbody tr');
   const tiles = document.querySelectorAll('.tile');
   const years = document.querySelectorAll('.yr');
   const rail = document.querySelectorAll('.rail a');
   const applyFilter = (f) => {
     fb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+    if (fs) fs.value = f;
+    const al = document.querySelector('.all-line');
+    if (al) al.hidden = f !== 'all';
     tiles.forEach(t => { t.hidden = !(f === 'all' || t.dataset.c === f); });
     rows.forEach(r => { r.hidden = !(f === 'all' || r.dataset.c === f); });
     years.forEach(y => {
-      const any = y.querySelector('.tile:not([hidden])');
+      const any = y.querySelectorAll('.tile:not([hidden])').length;
       y.hidden = !any;
+      const n = y.querySelector('.yr-h .n');
+      if (n) n.textContent = any;
       const a = document.querySelector('.rail a[href="#' + y.id + '"]');
       if (a) a.hidden = !any;
     });
   };
-  fb.forEach(b => b.addEventListener('click', () => {
-    applyFilter(b.dataset.f);
+  const pickFilter = (f) => {
+    applyFilter(f);
     // always jump back to the start of the timeline, just under the sticky bars
     const tl = document.querySelector('.tl'), bar = document.querySelector('.bar'), fl = document.querySelector('.filters');
     if (tl) {
       const y = tl.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - (fl ? fl.offsetHeight : 0);
       if (Math.abs(window.scrollY - y) > 4) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
     }
-  }));
+  };
+  fb.forEach(b => b.addEventListener('click', () => pickFilter(b.dataset.f)));
+  if (fs) fs.addEventListener('change', () => pickFilter(fs.value));
 
   // year rail: shown once the category bar is stuck under the top bar, highlight by scroll position
   const railEl = document.querySelector('.rail'), tl = document.querySelector('.tl');

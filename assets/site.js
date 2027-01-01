@@ -242,3 +242,5 @@
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
   }
 }
+// footer year stays current on its own
+{const y=document.getElementById('yr');if(y)y.textContent=Math.max(+y.textContent,new Date().getFullYear())}

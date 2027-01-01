@@ -40,7 +40,7 @@
 .rail a.on{color:var(--bg);background:var(--ink);opacity:1}
 @media(max-width:1100px){.rail{display:none}}
 @media(min-width:1101px){.wrap.tl{padding-right:max(4vw,16px,calc(1.2vw + 64px - max(0px,(100vw - var(--max))/2)))}}
-@media(max-width:600px){.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}.row::after{display:none}.tile{max-width:none}.tile .cap{font-size:13px}.tile .cap .tag{font-size:11.5px;padding:2px 8px}}
+@media(max-width:600px){.row{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}.row::after{display:none}.tile{max-width:none}.tile .cap{font-size:14px}.tile .cap .tag{font-size:13px;padding:2px 9px}}
 
 /* about + contact */
 .sec{padding:clamp(56px,8vw,120px) 0;border-top:1px solid var(--line)}
@@ -221,7 +221,7 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 
 .filters .wrap{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .tile .cap .rl{flex-basis:100%;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:-2px}
-@media(max-width:600px){.tile .cap .rl{font-size:12px}}
+@media(max-width:600px){.tile .cap .rl{font-size:13px}}
 
 /* home: one-line intro and PDF links under the hero */
 .say2{font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--mute);max-width:56ch;margin:clamp(14px,1.6vw,22px) 0 0;text-wrap:pretty}
@@ -231,9 +231,9 @@ body{background:var(--bg) url(tile.png) repeat 0 0/360px auto fixed}
 /* highlights: fact strip */
 .hl .hf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:8px 0 0;padding-top:10px;border-top:1px solid var(--line)}
 .hl .hf div{min-width:0}
-.hl .hf dt{font-size:11.5px;font-weight:600;letter-spacing:.03em;color:var(--mute);opacity:.8;margin-bottom:2px}
-.hl .hf dd{margin:0;font-size:13px;line-height:1.35;color:#cfcfcb}
-.hl .hf .tag{font-size:12px;padding:1px 8px}
+.hl .hf dt{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mute);margin-bottom:3px}
+.hl .hf dd{margin:0;font-size:14px;line-height:1.4;color:#cfcfcb}
+.hl .hf .tag{font-size:13px;padding:1px 9px}
 
 /* archive: even grid */
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
@@ -351,6 +351,8 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 @media(prefers-reduced-motion:reduce){.hl{transition:none}.hl:hover,.hl:focus-visible{transform:none}}
 .hl img[src*="flowork/cover-r"]{object-position:82% 50%}
 @media(max-width:560px){.hl .hc{padding:16px 16px 18px}.hl .hf{column-gap:10px}}
+/* phones and narrow cards: label on the left, value on the right, so the values have room */
+@media(max-width:860px){.hl .hf{grid-template-columns:1fr;gap:8px}.hl .hf div{display:grid;grid-template-columns:66px minmax(0,1fr);gap:10px;align-items:baseline}.hl .hf dt{margin:0}}
 .step>.im{align-self:start}
 
 /* home: first screen. Finished products beside the introduction; nothing behind the text */

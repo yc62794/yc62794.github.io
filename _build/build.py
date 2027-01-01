@@ -343,6 +343,27 @@ def build_home():
         f'<main>{hello}{highlights}<div class="works">{filters}{timeline}</div>{about}{contact}</main>' + foot("")
     open(f"{OUT}/index.html", "w").write(page)
 
+def name_pictures(media, h):
+    """Give every picture that opens larger a name for screen readers: the section title and its place in the section."""
+    pat = r'(data-lb><img [^>]*?)alt=""'
+    total = len(_re.findall(pat, media)); k = 0
+    def put(m):
+        nonlocal k
+        k += 1
+        ko, en = (e(f"{h[0]}, 이미지" + (f" {k}/{total}" if total > 1 else "")), e(f"{h[1]}, picture" + (f" {k} of {total}" if total > 1 else "")))
+        return f'{m[1]}alt="{ko}" data-alt-ko="{ko}" data-alt-en="{en}"'
+    return _re.sub(pat, put, media)
+
+def brief(t, n=200):
+    """Text for search results and shared links: whole sentences only, so it never stops halfway."""
+    t = " ".join(t.split())
+    if len(t) <= n: return t
+    cut = max((m.end() for m in _re.finditer(r'[.!?]["”’)]?(?= )', t[:n + 1])), default=0)
+    return t[:cut] if cut >= 50 else t[:t[:n].rfind(" ")].rstrip(",;:—– ") + "…"
+
+PAUSE = ('<button type="button" class="vp" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg>'
+         f'<span class="sr">{T(("영상 멈추기", "Pause the video"))}</span></button>')
+
 def render_steps(sections, points=None):
     steps = []
     for n, s in enumerate(sections, 1):
@@ -366,7 +387,7 @@ def render_steps(sections, points=None):
                 os.makedirs(os.path.dirname(f"{OUT}/img/{v}"), exist_ok=True)
                 shutil.copyfile(os.path.join(CROPS, v + ".mp4"), f"{OUT}/img/{v}.mp4")
                 pw, ph, _, _ = img(v + "-poster")
-                media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" {vattr}></video></div>'
+                media += f'<div class="im vid"><video src="../img/{v}.mp4" poster="../img/{v}-poster.webp" width="{pw}" height="{ph}" {vattr}></video>{PAUSE if s.get("autoplay") else ""}</div>'
             if len(vlist) > 1 and not keys:
                 media = f'<div class="stack">{media}</div>'
         if s.get("videos"):
@@ -436,6 +457,7 @@ def render_steps(sections, points=None):
                 sw, sh, tw, th = img(q["img"])
                 prs.append(f'<div class="pair"><div class="pt">{paras(q["t"])}</div><a href="../img/{q["img"]}.webp" data-lb><img src="../img/{q["img"]}.webp" alt="" width="{sw}" height="{sh}" loading="lazy" decoding="async"></a></div>')
             media += f'<div class="pairs">{"".join(prs)}</div>'
+        media = name_pictures(media, s['h'])
         pt = points[n - 1] if points and n - 1 < len(points) and points[n - 1] else None
         ptl = T(pt, 'p', 'pt1') if pt else ""
         steps.append(f"""{part}<section class="step{' flow' if s.get('flow') else ''}" id="s{n}"><div class="txt"><h2><i>{n:02d}</i>{T(s['h'])}</h2>{ptl}{paras(s['body'])}{yt}</div>
@@ -497,7 +519,7 @@ def build_project(i, p):
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
     title = f"{p['title'][0]} · {p['title'][1]} — 정예찬 Ye-Chan Jeoung"
-    page = head(title, p["intro"][1][:200], "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html", hl_head + '<link rel="expect" href="#hero" blocking="render">') + bar("../", "") + body + foot("../")
+    page = head(title, brief(p["intro"][1]), "../", BASE_URL + f"img/{p['cover']}.webp", BASE_URL + f"work/{p['id']}.html", hl_head + '<link rel="expect" href="#hero" blocking="render">') + bar("../", "") + body + foot("../")
     open(f"{OUT}/work/{p['id']}.html", "w").write(page)
 
 # ---------- notes
@@ -537,7 +559,7 @@ def build_notes():
         hero = ""
         if n.get("cover") and n.get("hero"):
             w, h, _, _ = img(n["cover"])
-            hero = f'<figure class="hero" style="margin:0"><a href="../img/{n["cover"]}.webp" data-lb><img src="../img/{n["cover"]}.webp" alt="" width="{w}" height="{h}" fetchpriority="high"></a></figure>'
+            hero = f'<figure class="hero" style="margin:0"><a href="../img/{n["cover"]}.webp" data-lb><img src="../img/{n["cover"]}.webp" alt="{e(n["title"][0])}" data-alt-ko="{e(n["title"][0])}" data-alt-en="{e(n["title"][1])}" width="{w}" height="{h}" fetchpriority="high"></a></figure>'
         def pn(q, label, cls):
             if not q: return ""
             return f'<a class="{cls}" href="{q["id"]}.html"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
@@ -558,7 +580,7 @@ def build_notes():
 </div></main>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Image"><button type="button" aria-label="Close">×</button><img alt=""></div>"""
         title = f"{n['title'][0]} · {n['title'][1]} — 정예찬 Ye-Chan Jeoung"
-        page = head(title, (n.get("intro") or n["sub"])[1][:200], "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "og.jpg"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
+        page = head(title, brief((n.get("intro") or n["sub"])[1]), "../", BASE_URL + (f"img/{n['cover']}.webp" if n.get("cover") else "og.jpg"), BASE_URL + f"notes/{n['id']}.html") + bar("../", "notes") + body + foot("../")
         open(f"{OUT}/notes/{n['id']}.html", "w").write(page)
 
 # ---------- 404

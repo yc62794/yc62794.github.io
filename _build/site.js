@@ -230,13 +230,26 @@
     if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
   }
 
+  // videos that play by themselves: a pause button, and they stay still for people who asked for less motion
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.vid .vp').forEach(b => {
+    const v = b.parentNode.querySelector('video');
+    const show = () => b.setAttribute('aria-pressed', String(v.paused));
+    const stop = () => { v.autoplay = false; v.pause(); };
+    const rest = () => { if (calm.matches) stop(); };
+    v.addEventListener('play', show); v.addEventListener('pause', show);
+    b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else stop(); });
+    calm.addEventListener('change', rest);
+    rest(); show(); b.hidden = false;
+  });
+
   // lightbox
   const lb = document.querySelector('.lb');
   if (lb) {
     const li = lb.querySelector('img');
-    const close = () => { lb.classList.remove('open'); li.removeAttribute('src'); };
+    const close = () => { lb.classList.remove('open'); li.removeAttribute('src'); li.alt = ''; };
     document.querySelectorAll('[data-lb]').forEach(a => a.addEventListener('click', ev => {
-      ev.preventDefault(); li.src = a.getAttribute('href'); lb.classList.add('open');
+      ev.preventDefault(); li.src = a.getAttribute('href'); li.alt = a.querySelector('img')?.alt || ''; lb.classList.add('open');
     }));
     lb.addEventListener('click', ev => { if (ev.target !== li) close(); });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });

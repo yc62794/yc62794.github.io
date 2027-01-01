@@ -451,13 +451,50 @@ html[data-lang=ko] .lang [data-l=ko],html[data-lang=en] .lang [data-l=en]{displa
 @media(max-width:372px){.bar .nav a{padding:10px 4px;font-size:12.5px;letter-spacing:-.02em}}
 @media(max-width:340px){.bar .nav a[href*="notes/"]{display:none}}
 
-/* filter bar: ends with the project list (.works); darker so labels stay readable over pictures; a dropdown where the buttons do not fit */
+/* filter bar: ends with the project list (.works); darker so labels stay readable over pictures */
 .filters{background:color-mix(in srgb,#0c0c0d 90%,transparent)}
-.filters .fs{display:none;align-items:center;gap:10px;flex:0 1 auto;min-width:0;margin-right:auto;font-size:14px;color:var(--mute)}
-.filters .fs select{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;font-weight:600;color:var(--ink);min-width:0;max-width:100%;padding:8px 36px 8px 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;text-overflow:ellipsis;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f1f0ec' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center/11px}
-@media(max-width:1000px){.filters .fb{display:none}.filters .fs{display:flex}}
-@media(max-width:1260px){html[data-lang=en] .filters .fb{display:none}html[data-lang=en] .filters .fs{display:flex}}
+.filters .fo{display:none}
+.filters .vw button{min-height:28px}
+/* where the buttons do not fit: one button that opens them as large touch targets */
+@media(max-width:1000px){
+  .filters .fo{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;box-sizing:border-box;background:var(--panel);margin-right:auto}
+  .filters .fo b{display:flex;color:var(--ink);font-size:16px;font-weight:600}
+  .filters .fo svg{width:12px;fill:none;stroke:var(--ink);stroke-width:1.8;transition:transform .2s}
+  .filters .fo[aria-expanded=true] svg{transform:rotate(180deg)}
+  .filters .fb{display:none;position:absolute;left:0;right:0;top:100%;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px max(4vw,16px) 20px;background:#141416;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.5);max-height:calc(100dvh - 140px);overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+  .filters.open .fb{display:grid}
+  .filters.open{z-index:46}
+  .filters .fb button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;padding:0 13px;box-sizing:border-box;border-radius:14px;font-size:15px;color:var(--ink);background:var(--panel)}
+  .filters .fb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .filters .vw button{min-height:38px;min-width:42px;padding:0 12px;box-sizing:border-box;justify-content:center}
+}
+@media(max-width:1260px){
+  html[data-lang=en] .filters .fo{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;box-sizing:border-box;background:var(--panel);margin-right:auto}
+  html[data-lang=en] .filters .fo b{display:flex;color:var(--ink);font-size:16px;font-weight:600}
+  html[data-lang=en] .filters .fo svg{width:12px;fill:none;stroke:var(--ink);stroke-width:1.8;transition:transform .2s}
+  html[data-lang=en] .filters .fo[aria-expanded=true] svg{transform:rotate(180deg)}
+  html[data-lang=en] .filters .fb{display:none;position:absolute;left:0;right:0;top:100%;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:16px max(4vw,16px) 20px;background:#141416;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.5);max-height:calc(100dvh - 140px);overflow-y:auto;-webkit-mask-image:none;mask-image:none}
+  html[data-lang=en] .filters.open .fb{display:grid}
+  html[data-lang=en] .filters.open{z-index:46}
+  html[data-lang=en] .filters .fb button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:52px;padding:0 13px;box-sizing:border-box;border-radius:14px;font-size:15px;color:var(--ink);background:var(--panel)}
+  html[data-lang=en] .filters .fb button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  html[data-lang=en] .filters .vw button{min-height:38px;min-width:42px;padding:0 12px;box-sizing:border-box;justify-content:center}
+}
 /* intro line of the project list, above the first year; hidden while a filter is on */
 .all-line{margin:0;padding-top:28px}
 .all-line+.yr{padding-top:16px}
 .all-line[hidden]{display:none}
+
+/* earlier projects behind one button */
+.more{display:none}
+.tl.short .yr.old{display:none}
+/* short: closed; open: the same button hides them again, with a second one at the end of the list; neither while a filter is on */
+.tl.short .more:not(.end),.tl.open .more{display:flex;justify-content:center;padding:36px 0 20px}
+.more button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:16px;font-weight:600}
+.more button:hover{border-color:var(--mute)}
+.more small{font-size:14px;font-weight:500;color:var(--mute)}
+.more svg{width:12px;fill:none;stroke:currentColor;stroke-width:1.8}
+.tl.open .more svg{transform:rotate(180deg)}
+.tl.short .more .hd,.tl.open .more .sh{display:none}
+.more button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:600px){.more button{width:100%}}

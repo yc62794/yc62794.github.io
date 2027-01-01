@@ -99,6 +99,7 @@ for p in ORDER:
     g = group(p)
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
+RECENT_FROM = "2024"  # first year shown before the "earlier projects" button
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g
 
@@ -241,10 +242,9 @@ def build_home():
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
     fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span class="n">{len(PROJECTS)}</span></button>'
     fbtn += "".join(f'<button type="button" data-f="{k}" aria-pressed="false">{T(v)}<span class="n">{counts[k]}</span></button>' for k, v in CATS.items())
-    # narrow screens: the same filters as a dropdown, so every choice is one tap away
-    fsel = "".join(f'<option value="{k}" data-ko="{e(v[0])} {n}" data-en="{e(v[1])} {n}">{e(v[0])} {n}</option>'
-                   for k, v, n in [("all", ("전체", "All"), len(PROJECTS))] + [(k, v, counts[k]) for k, v in CATS.items()])
-    fsel = f'<label class="fs">{T(("분야","Type"))}<select autocomplete="off">{fsel}</select></label>'
+    # narrow screens: one button that opens the same filters as large touch buttons
+    fopen = (f'<button type="button" class="fo" aria-expanded="false" aria-controls="fb">{T(("분야","Type"))}<b>{T(("전체","All"))}<span class="n">{len(PROJECTS)}</span></b>'
+             '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button>')
     BY_ID = {p["id"]: p for p in PROJECTS}
     hcards = []
     for pid, line in HIGHLIGHTS:
@@ -264,10 +264,20 @@ def build_home():
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/></svg>{T(("격자","Grid"))}</button>'
             f'<button type="button" data-v="list" aria-pressed="false" title="List">'
             f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z"/></svg>{T(("목록","List"))}</button></div>')
-    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap"><div class="fb" role="group" aria-label="Filter">{fbtn}</div>{fsel}{vbtn}</div></div>'
+    filters = f'<div id="work" class="anchor"></div><div class="filters"><div class="wrap">{fopen}<div class="fb" id="fb" role="group" aria-label="Filter">{fbtn}</div>{vbtn}</div></div>'
 
+    # the list opens with the latest years; earlier ones sit behind one button (without JavaScript everything shows)
+    OLD = [g for g, _ in GROUPS if g < RECENT_FROM]
+    n_old = sum(len(ps) for g, ps in GROUPS if g in OLD)
+    HIDE = ("이전 작업 접기", "Hide earlier projects")
+    less = f'<div class="more end"><button type="button">{T(HIDE)}<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button></div>'
+    more = (f'<div class="more"><button type="button" aria-expanded="false"><span class="sh">{T((f"이전 작업 {n_old}개 더 보기", f"Show {n_old} earlier projects"))}</span><span class="hd">{T(HIDE)}</span>'
+            f'<small>{OLD[-1]}–{OLD[0]}</small><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg></button></div>'
+            "<script>(()=>{let o;try{o=sessionStorage.getItem('older')}catch(e){}const h=/^#[py][\\w-]+$/.test(location.hash)&&location.hash.slice(1);"
+            "document.currentScript.closest('.tl').dataset.at=h||'';document.currentScript.closest('.tl').classList.add(o?'open':'short')})()</script>")
     groups = []
     for g, ps in GROUPS:
+        old = g in OLD
         tiles = []
         for p in ps:
             w, h, tw, th = img(p["cover"])
@@ -279,13 +289,14 @@ def build_home():
                       f'<td class="c">{T(CATS[p["cat"]])}</td><td class="r">{T(ROLE[p["id"]]) if p["id"] in ROLE else ""}</td><td class="s">{status_tag(p)}</td></tr>' for p in ps)
         lst = (f'<table class="lst"><thead><tr><th class="d">{T(("기간","Date"))}</th><th class="t"><span class="vh">{T(("사진","Picture"))}</span></th><th class="w">{T(("작업","Work"))}</th>'
                f'<th class="c">{T(("분야","Type"))}</th><th class="r">{T(("역할","Role"))}</th><th class="s">{T(("결과","Outcome"))}</th></tr></thead><tbody>{trs}</tbody></table>')
-        groups.append(f"""<section class="yr" id="y{g}" data-y="{gshort(g)}">
+        if old and g == OLD[0]: groups.append(more)
+        groups.append(f"""<section class="yr{' old' if old else ''}" id="y{g}" data-y="{gshort(g)}">
 <div class="yr-h"><h2>{DIAMOND}{T(glabel(g))}</h2><span class="n">{len(ps)}</span></div>
 <div class="row">{''.join(tiles)}</div>{lst}</section>""")
     rail = "".join(f'<a href="#y{g}">{gshort(g)}</a>' for g, _ in GROUPS)
     if hcards: rail = f'<a href="#hl">{T(("주요 작업","Highlights"))}</a>' + rail
     all_line = f"<p class=\"all-line\">{T((f'최근 작업에서 학생 때 과제까지 {len(PROJECTS)}개 프로젝트를 모두 볼 수 있습니다.', f'Browse all {len(PROJECTS)} projects, from student work to the latest.'))}</p>"
-    timeline = f'<div class="wrap tl">{all_line}{"".join(groups)}</div><nav class="rail" aria-label="Years">{rail}</nav>'
+    timeline = f"""<div class="wrap tl">{all_line}{"".join(groups)}{less}<script>(()=>{{const t=document.currentScript.parentNode,h=t.dataset.at&&document.getElementById(t.dataset.at);if(h&&h.closest('.old'))t.classList.replace('short','open')}})()</script></div><nav class="rail" aria-label="Years">{rail}</nav>"""
 
     A = ABOUT
     dl = lambda rows: "<dl>" + "".join(f"<dt>{T(d)}</dt><dd><b>{T(a)}</b><span>{T(b)}</span></dd>" for d, a, b in rows) + "</dl>"

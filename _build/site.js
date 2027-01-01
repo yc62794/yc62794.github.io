@@ -7,7 +7,6 @@
     btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
     try { localStorage.setItem('lang', l); } catch (e) {}
     document.querySelectorAll('img[data-alt-ko]').forEach(i => { i.alt = l === 'ko' ? i.dataset.altKo : i.dataset.altEn; });
-    document.querySelectorAll('.filters option').forEach(o => { o.textContent = l === 'ko' ? o.dataset.ko : o.dataset.en; });
   };
   // top bar: one highlight box that slides to whichever item is current
   const barWrap = document.querySelector('.bar .wrap');
@@ -37,14 +36,18 @@
 
   // filters
   const fb = document.querySelectorAll('.filters .fb button');
-  const fs = document.querySelector('.filters select');
+  const fBar = document.querySelector('.filters'), fo = document.querySelector('.filters .fo');
+  const setOpen = (o) => { if (fo) { fBar.classList.toggle('open', o); fo.setAttribute('aria-expanded', String(o)); } };
+  const list = document.querySelector('.tl');
+  let older = !list || !list.classList.contains('short');
   const rows = document.querySelectorAll('.lst tbody tr');
   const tiles = document.querySelectorAll('.tile');
   const years = document.querySelectorAll('.yr');
   const rail = document.querySelectorAll('.rail a');
   const applyFilter = (f) => {
     fb.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
-    if (fs) fs.value = f;
+    if (fo) fo.querySelector('b').innerHTML = document.querySelector('.filters .fb [data-f="' + f + '"]').innerHTML;
+    if (list) { list.classList.toggle('short', f === 'all' && !older); list.classList.toggle('open', f === 'all' && older); }
     const al = document.querySelector('.all-line');
     if (al) al.hidden = f !== 'all';
     tiles.forEach(t => { t.hidden = !(f === 'all' || t.dataset.c === f); });
@@ -59,6 +62,7 @@
     });
   };
   const pickFilter = (f) => {
+    setOpen(false);
     applyFilter(f);
     // always jump back to the start of the timeline, just under the sticky bars
     const tl = document.querySelector('.tl'), bar = document.querySelector('.bar'), fl = document.querySelector('.filters');
@@ -68,7 +72,39 @@
     }
   };
   fb.forEach(b => b.addEventListener('click', () => pickFilter(b.dataset.f)));
-  if (fs) fs.addEventListener('change', () => pickFilter(fs.value));
+  if (fo) {
+    fo.addEventListener('click', () => {
+      const o = !fBar.classList.contains('open');
+      setOpen(o);
+      // opened low on the screen: bring all the choices into view
+      const d = document.getElementById('fb').getBoundingClientRect().bottom - window.innerHeight;
+      if (o && d > 0) window.scrollBy({ top: d + 8, behavior: 'smooth' });
+    });
+    // a tap beside the open choices only closes them; it does not open the project underneath
+    document.addEventListener('click', e => {
+      if (!fBar.classList.contains('open') || fBar.contains(e.target)) return;
+      if (!e.target.closest('.bar')) { e.preventDefault(); e.stopPropagation(); }
+      setOpen(false);
+    }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fBar.classList.contains('open')) { setOpen(false); fo.focus(); } });
+  }
+  const moreB = document.querySelector('.more:not(.end) button'), lessB = document.querySelector('.more.end button');
+  const setOlder = (o) => {
+    older = o;
+    list.classList.toggle('short', !o); list.classList.toggle('open', o);
+    moreB.setAttribute('aria-expanded', String(o));
+    try { o ? sessionStorage.setItem('older', '1') : sessionStorage.removeItem('older'); } catch (e) {}
+  };
+  if (moreB) {
+    moreB.setAttribute('aria-expanded', String(older));
+    moreB.addEventListener('click', () => setOlder(!older));
+    // closing from the end of the list: return to the button that opens it
+    lessB.addEventListener('click', () => {
+      setOlder(false);
+      moreB.focus({ preventScroll: true });
+      moreB.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+  }
 
   // year rail: shown once the category bar is stuck under the top bar, highlight by scroll position
   const railEl = document.querySelector('.rail'), tl = document.querySelector('.tl');
@@ -87,7 +123,7 @@
       lockId = null;
       const line = barH + flH + window.innerHeight * 0.25;
       let cur = null;
-      years.forEach(y => { if (!y.hidden && (!cur || y.getBoundingClientRect().top <= line)) cur = y; });
+      years.forEach(y => { if (y.offsetHeight && (!cur || y.getBoundingClientRect().top <= line)) cur = y; });
       if (hlSec && cur && cur.getBoundingClientRect().top > line) cur = hlSec;
       if (cur) setOn(cur.id);
     };
@@ -98,6 +134,7 @@
       const y = document.querySelector(a.getAttribute('href'));
       if (!y) return;
       ev.preventDefault();
+      if (y.classList.contains('old') && list.classList.contains('short')) setOlder(true);
       const barH = barEl ? barEl.offsetHeight : 0, flH = flEl ? flEl.offsetHeight : 0;
       const top = y.getBoundingClientRect().top + window.scrollY - barH - (y === hlSec ? 0 : flH) + 2;
       lockId = y.id; lockT = Date.now() + 1200; setOn(lockId);

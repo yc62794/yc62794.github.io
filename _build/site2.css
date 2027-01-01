@@ -376,7 +376,7 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 .stage-b .pl,.stage-b[aria-pressed=true] .pa{display:none}
 .stage-b[aria-pressed=true] .pl{display:inline}
 @media(min-width:901px){.hello>.wrap{pointer-events:none}.hello>.wrap>*{max-width:46%;pointer-events:auto}.hello h1{font-size:clamp(46px,6.3vw,90px);white-space:nowrap}.say{font-size:clamp(24px,2.7vw,40px)}}
-@media(min-width:901px) and (max-width:1200px){.s-cozyme img{object-position:46% 50%}.s-scinco img{object-position:44% 50%}.s-moinee img{object-position:46% 50%}.s-flowork img{object-position:48% 50%}}
+@media(min-width:901px) and (max-width:1200px){.s-cozyme img{object-position:46% 50%}.s-scinco img{object-position:44% 50%}.s-moinee img{object-position:46% 50%}}
 /* phone and tablet: text first, Highlights right below; no moving pictures */
 @media(max-width:900px){
   .stage,.stage-b{display:none}

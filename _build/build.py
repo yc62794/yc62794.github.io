@@ -100,11 +100,11 @@ for p in ORDER:
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
 # pictures for the project cards and the list, where the cover does not fit the 4:3 shape
-CARD_PIC = {"music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
-            "wall-body-sanitizer": "wbs/w-c", "spherical-speaker": "sph/thumb", "renault-dealership": "rn/thumb", "nerf-blaster": "nf/r-177", "yc-logo": "yc/thumb"}
+CARD_PIC = {"flowork": "flowork/thumb", "music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
+            "wall-body-sanitizer": "wbs/s-b", "spherical-speaker": "sph/thumb", "renault-dealership": "rn/thumb", "nerf-blaster": "nf/r-177", "yc-logo": "yc/thumb"}
 def card_pic(p): return CARD_PIC.get(p["id"], p["cover"])
 # first screen: products shown beside the introduction, in this order
-TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("flowork", "flowork/d2-wheels-w"),
+TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("flowork", "flowork/top"),
              ("car-uv-purifier", "uv/cover"), ("moinee", "moinee/cover"), ("sonicdutch", "sd/cover"), ("woori-enc", "woori/cover"),
              ("led-skin-care", "led/cover"), ("ai-magsafe", "aims/cover")]
 PROOF = [("디자인 전문회사 3곳, 경력 3년 이상", "3+ years at 3 design studios"), ("판매 중인 제품 3개", "3 products on sale")]  # the second one has the green dot of the "On sale" tag

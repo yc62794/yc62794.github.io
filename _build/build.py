@@ -100,7 +100,7 @@ for p in ORDER:
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
 # pictures for the project cards, the list, and the previous/next links, where the cover does not fit the 4:3 shape
-CARD_PIC = {"flowork": "flowork/thumb", "music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
+CARD_PIC = {"mini-pc-case": "minipc/thumb", "flowork": "flowork/thumb", "music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
             "wall-body-sanitizer": "wbs/s-b", "spherical-speaker": "sph/thumb", "renault-dealership": "rn/thumb", "nerf-blaster": "nf/r-177", "yc-logo": "yc/thumb"}
 def card_pic(p): return CARD_PIC.get(p["id"], p["cover"])
 # first screen: products shown beside the introduction, in this order

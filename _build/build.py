@@ -99,6 +99,9 @@ for p in ORDER:
     g = group(p)
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
+# first screen: products shown beside the introduction, in this order
+TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("woori-enc", "woori/cover"), ("moinee", "moinee/cover")]
+PROOF = [("디자인 전문회사 3곳, 경력 3년 이상", "3+ years at 3 design studios"), ("판매 중인 제품 3개", "3 products on sale")]
 RECENT_FROM = "2024"  # first year shown before the "earlier projects" button
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g
@@ -231,13 +234,20 @@ def status_tag(p): return f'<span class="tag {p["status"]}">{T(STATUS[p["status"
 
 # ---------- home
 def build_home():
-    hello = f"""<section class="hello"><div class="drift" aria-hidden="true" data-m="{' '.join(mimg(p["cover"]) for p in ORDER)}"><div class="dr-row"></div></div><div class="wrap">
+    # first screen: finished products, one at a time, beside the introduction (nothing behind the text)
+    shots = []
+    for i, (pid, key) in enumerate(TOP_SHOTS):
+        p = next(x for x in PROJECTS if x["id"] == pid); w, h, tw, th = img(key)
+        src = f'src="img/t/{key}.webp" fetchpriority="high" loading="lazy"' if i == 0 else f'data-src="img/t/{key}.webp"'
+        shots.append(f'''<a class="shot{' on' if i == 0 else ''} s-{pid}" href="work/{pid}.html"><img {src} alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" decoding="async"><span class="sc"><b>{T(p['title'])}</b>{status_tag(p)}</span></a>''')
+    hello = f"""<section class="hello"><div class="stage">{''.join(shots)}</div><div class="wrap">
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">Hello, stranger.<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
 {T(INTRO_LINE,'p','say2') if INTRO_LINE else ''}
-<div class="links hdl"><a class="btn solid" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF ↓','Portfolio PDF ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a></div>
+<ul class="proof">{''.join(f'<li>{T(x)}</li>' for x in PROOF)}</ul>
+<div class="links hdl"><a class="btn solid" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF (요약본) ↓','Portfolio PDF (Short) ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a></div>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
-</div><button type="button" class="drift-b" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span class="sr">{T(('배경 움직임 멈추기','Pause background motion'))}</span></button></section>"""
+</div><button type="button" class="stage-b" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span class="sr">{T(('사진 넘김 멈추기','Pause the pictures'))}</span></button></section>"""
 
     counts = {k: sum(1 for p in PROJECTS if p["cat"] == k) for k in CATS}
     fbtn = f'<button type="button" data-f="all" aria-pressed="true">{T(("전체","All"))}<span class="n">{len(PROJECTS)}</span></button>'

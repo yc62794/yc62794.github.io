@@ -11,7 +11,6 @@ SITE = {
 
 CATS = {
     "product": ("제품디자인", "Product design"),
-    "audio": ("스피커", "Speakers"),
     "model": ("전시 모형", "Exhibition models"),
     "school": ("과제", "Academic"),
     "dental": ("치과 CAD/CAM", "Dental CAD/CAM"),
@@ -1132,7 +1131,7 @@ dict(id="magsafe-charger", sort="2023-08", date=L("2023.08 – 10", "Aug – Oct
              imgs=["ms/vent-a", "ms/vent-b", "ms/vent-c", "ms/vent-d", "ms/vent-e", "ms/vent-f"]),
      ]),
 
-dict(id="mellowcloud", sort="2023-03", date=L("2023.03 – 05", "Mar – May 2023"), cat="audio", status="built",
+dict(id="mellowcloud", sort="2023-03", date=L("2023.03 – 05", "Mar – May 2023"), cat="product", status="built",
      org=L("개인 프로젝트", "Personal project"), cover="sp/mc-cover",
      title=L("MellowCloud", "MellowCloud"),
      sub=L("마시멜로처럼 부드럽게", "Soft like a marshmallow"),
@@ -1155,7 +1154,7 @@ dict(id="mellowcloud", sort="2023-03", date=L("2023.03 – 05", "Mar – May 202
              imgs=['sp/mc-front', 'sp/mc-34a', 'sp/mc-34b', 'sp/mc-side', 'sp/mc-top', 'sp/mc-back', 'sp/mc-amp']),
      ]),
 
-dict(id="hourglass-speaker", sort="2022-05", date=L("2022.05 – 07", "May – Jul 2022"), cat="audio", status="built",
+dict(id="hourglass-speaker", sort="2022-05", date=L("2022.05 – 07", "May – Jul 2022"), cat="product", status="built",
      org=L("개인 프로젝트", "Personal project"), cover="sp/hg-cover2",
      title=L("모래시계 스피커", "Hourglass Speaker"),
      sub=L("부품 배치에서 나온 모래시계 형태", "Form follows the components"),
@@ -1187,7 +1186,7 @@ dict(id="hourglass-speaker", sort="2022-05", date=L("2022.05 – 07", "May – J
              imgs=['sp/hg-f1', 'sp/hg-f3', 'sp/hg-f4', 'sp/hg-cover']),
      ]),
 
-dict(id="dodecahedron", sort="2022-04", date=L("2022.04 – 05", "Apr – May 2022"), cat="audio", status="built",
+dict(id="dodecahedron", sort="2022-04", date=L("2022.04 – 05", "Apr – May 2022"), cat="product", status="built",
      org=L("개인 프로젝트", "Personal project"), cover="sp/dd-cover",
      title=L("12면체 2.1 스피커", "Dodecahedron 2.1"),
      sub=L("BeoLab 19의 형태를 2.1 시스템으로 확장", "A BeoLab 19, extended to 2.1"),
@@ -1408,7 +1407,7 @@ dict(id="coupe-study", sort="2020-12", date=L("2020.11 – 12", "Nov – Dec 202
              imgs=["acar/s1", "acar/s2"]),
      ]),
 
-dict(id="spherical-speaker", sort="2021-05", date=L("2021.05", "May 2021"), cat="audio", status="built",
+dict(id="spherical-speaker", sort="2021-05", date=L("2021.05", "May 2021"), cat="product", status="built",
      org=L("개인 프로젝트", "Personal project"), cover="sph/s0",
      title=L("구형 스피커", "Spherical Speaker"),
      sub=L("3D 프린팅으로 만든 구형 스피커", "The ideal shape, made printable"),

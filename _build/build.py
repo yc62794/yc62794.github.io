@@ -100,8 +100,10 @@ for p in ORDER:
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
 # first screen: products shown beside the introduction, in this order
-TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("woori-enc", "woori/cover"), ("moinee", "moinee/cover")]
-PROOF = [("디자인 전문회사 3곳, 경력 3년 이상", "3+ years at 3 design studios"), ("판매 중인 제품 3개", "3 products on sale")]
+TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("flowork", "flowork/d2-wheels-w"),
+             ("car-uv-purifier", "uv/cover"), ("moinee", "moinee/cover"), ("sonicdutch", "sd/cover"), ("woori-enc", "woori/cover"),
+             ("led-skin-care", "led/cover"), ("ai-magsafe", "aims/cover")]
+PROOF = [("디자인 전문회사 3곳, 경력 3년 이상", "3+ years at 3 design studios"), ("판매 중인 제품 3개", "3 products on sale")]  # the second one has the green dot of the "On sale" tag
 RECENT_FROM = "2024"  # first year shown before the "earlier projects" button
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g

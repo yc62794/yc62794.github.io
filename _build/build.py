@@ -99,7 +99,7 @@ for p in ORDER:
     g = group(p)
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
-# pictures for the project cards and the list, where the cover does not fit the 4:3 shape
+# pictures for the project cards, the list, and the previous/next links, where the cover does not fit the 4:3 shape
 CARD_PIC = {"flowork": "flowork/thumb", "music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
             "wall-body-sanitizer": "wbs/s-b", "spherical-speaker": "sph/thumb", "renault-dealership": "rn/thumb", "nerf-blaster": "nf/r-177", "yc-logo": "yc/thumb"}
 def card_pic(p): return CARD_PIC.get(p["id"], p["cover"])
@@ -465,8 +465,8 @@ def build_project(i, p):
     next_p = ORDER[i + 1] if i < len(ORDER) - 1 else None
     def pn(q, label, cls, qs=""):
         if not q: return ""
-        img(q["cover"])
-        return f'<a class="{cls}" href="{q["id"]}.html{qs}"><img src="../img/t/{q["cover"]}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
+        img(card_pic(q))
+        return f'<a class="{cls}" href="{q["id"]}.html{qs}"><img src="../img/t/{card_pic(q)}.webp" alt="" loading="lazy"><span><small>{T(label)}</small><b>{T(q["title"])}</b></span></a>'
     nav = f'<nav class="pn">{pn(prev_p, ("← 이전","← Newer"), "pv")}{pn(next_p, ("다음 →","Older →"), "nx")}</nav>'
     # opened from Highlights (?from=highlights): the highlight before/after comes first, then the timeline neighbours
     back = f'<a class="back" href="../index.html#p-{p["id"]}">← {T(("전체 작업","All work"))}</a>'

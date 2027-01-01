@@ -517,3 +517,5 @@ html[data-lang=ko] .lang [data-l=ko],html[data-lang=en] .lang [data-l=en]{displa
 @media(max-width:600px){.more button{width:100%}}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* availability line in Contact */
+.contact .avail{margin:24px 0 0;max-width:46ch;font-size:clamp(16px,1.35vw,19px);line-height:1.6;color:var(--ink);text-wrap:pretty}

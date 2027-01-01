@@ -108,6 +108,10 @@ TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("
              ("car-uv-purifier", "uv/cover"), ("moinee", "moinee/cover"), ("sonicdutch", "sd/cover"), ("woori-enc", "woori/cover"),
              ("led-skin-care", "led/cover"), ("ai-magsafe", "aims/cover")]
 PROOF = [("디자인 전문회사 3곳, 경력 3년 이상", "3+ years at 3 design studios"), ("판매 중인 제품 3개", "3 products on sale")]  # the second one has the green dot of the "On sale" tag
+# availability: (short line on the first screen, full line in Contact). Set to None once a job is found, and both lines disappear
+AVAILABLE = (("정규직 구직 중 · 한 달 이내 입사 가능", "Open to full-time roles · Can start within a month"),
+             ("정규직 산업디자이너 자리를 찾고 있습니다. 국내와 해외, 재택근무 모두 가능하고 한 달 이내에 입사할 수 있습니다.",
+              "I’m looking for a full-time industrial design role, in Korea or abroad, on-site or remote. I can start within a month."))
 RECENT_FROM = "2024"  # first year shown before the "earlier projects" button
 def glabel(g): return ("학창 시절", "School years") if g == "school" else (g, g)
 def gshort(g): return "2013–19" if g == "school" else g
@@ -250,7 +254,7 @@ def build_home():
 <h1><span class="ko" lang="ko">안녕하세요,<br><em>정예찬입니다.</em></span><span class="en" lang="en">Hello, stranger.<br><em>I’m Ye-Chan.</em></span></h1>
 <p class="say"><span class="ko" lang="ko">컨셉부터 양산까지, 제품을 디자인합니다.</span><span class="en" lang="en">I design products from concept to production.</span></p>
 {T(INTRO_LINE,'p','say2') if INTRO_LINE else ''}
-<ul class="proof">{''.join(f'<li>{T(x)}</li>' for x in PROOF)}</ul>
+<ul class="proof">{''.join(f'<li>{T(x)}</li>' for x in PROOF + ([AVAILABLE[0]] if AVAILABLE else []))}</ul>
 <div class="links hdl"><a class="btn solid" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF (요약본) ↓','Portfolio PDF (Short) ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a></div>
 <div class="facts"><span><b>{T(SITE['role'])}</b></span><span>{T(('대한민국','South Korea'))}</span><span>{T(('한국어 · 영어','Korean · English'))}</span></div>
 </div><button type="button" class="stage-b" hidden aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="pa" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="pl" d="M4.5 2.5 13 8l-8.5 5.5z"/></svg><span class="sr">{T(('사진 넘김 멈추기','Pause the pictures'))}</span></button></section>"""
@@ -328,6 +332,7 @@ def build_home():
 </div></div></div></section>"""
     contact = f"""<section class="sec contact" id="contact"><div class="wrap">
 <div class="ct"><div><h2>{T(('좋은 제품, 함께 만들어요.','Let’s make something real.'))}</h2>
+{T(AVAILABLE[1],'p','avail') if AVAILABLE else ''}
 <div class="links"><a class="btn solid" href="mailto:{SITE['email']}">{e(SITE['email'])}</a><a class="btn" href="{SITE['linkedin']}" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 <div class="links dl"><a class="btn" href="files/YeChan-Jeoung-Portfolio-2026.pdf" download="YC Portfolio 2026.pdf">{T(('포트폴리오 PDF (요약본) ↓','Portfolio PDF (Short) ↓'))}</a><a class="btn" href="files/YeChan-Jeoung-Portfolio-2026-Long.pdf" download="YC Portfolio 2026 (Long).pdf">{T(('포트폴리오 PDF (상세본) ↓','Portfolio PDF (Long) ↓'))}</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Resume-KR.pdf" download="정예찬_이력서_산업디자이너.pdf">이력서 PDF ↓</a><a class="btn en" lang="en" href="files/YeChan-Jeoung-Resume-EN.pdf" download="Ye-Chan Jeoung Resume.pdf">Résumé PDF ↓</a><a class="btn ko" lang="ko" href="files/YeChan-Jeoung-Career-Description-KR.pdf" download="정예찬_경력기술서_산업디자이너.pdf">경력기술서 PDF ↓</a></div></div>
 <img class="seal" src="assets/seal.png" alt="정예찬 seal" width="240" height="240" loading="lazy"></div>

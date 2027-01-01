@@ -369,7 +369,7 @@ body:has(.p-head){background-image:url(tile-faint.png)}
 .shot:hover .sc b{text-decoration:underline;text-underline-offset:4px}
 .s-cozyme img{object-position:40% 50%}.s-scinco img{object-position:20% 50%}.s-moinee img{object-position:38% 50%}.s-woori-enc img{object-position:50% 50%;clip-path:inset(0 2px 0 0);transform:scale(1.01)}
 .shot:focus-visible{outline:none}.shot:focus-visible .sc{outline:2px solid var(--acc);outline-offset:3px}
-.stage-b{position:absolute;z-index:2;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,17,18,.78);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.stage-b{position:absolute;z-index:2;right:16px;bottom:72px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(17,17,18,.78);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
 .stage-b[hidden]{display:none}
 .stage-b svg{fill:currentColor}
 .stage-b .pl,.stage-b[aria-pressed=true] .pa{display:none}

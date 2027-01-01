@@ -99,6 +99,10 @@ for p in ORDER:
     g = group(p)
     if not GROUPS or GROUPS[-1][0] != g: GROUPS.append((g, []))
     GROUPS[-1][1].append(p)
+# pictures for the project cards and the list, where the cover does not fit the 4:3 shape
+CARD_PIC = {"music-box": "orgel/r-front", "popshot-snowboard": "ps/thumb", "small-air-fresheners": "saf/thumb", "duraas": "dur/thumb",
+            "wall-body-sanitizer": "wbs/w-c", "spherical-speaker": "sph/thumb", "renault-dealership": "rn/thumb", "nerf-blaster": "nf/r-177", "yc-logo": "yc/thumb"}
+def card_pic(p): return CARD_PIC.get(p["id"], p["cover"])
 # first screen: products shown beside the introduction, in this order
 TOP_SHOTS = [("airworks", "airworks/cover"), ("cozyme", "cosyme/cover-grey"), ("scinco", "scinco/f-34"), ("flowork", "flowork/d2-wheels-w"),
              ("car-uv-purifier", "uv/cover"), ("moinee", "moinee/cover"), ("sonicdutch", "sd/cover"), ("woori-enc", "woori/cover"),
@@ -292,12 +296,12 @@ def build_home():
         old = g in OLD
         tiles = []
         for p in ps:
-            w, h, tw, th = img(p["cover"])
+            w, h, tw, th = img(card_pic(p))
             ar = round(w / h, 3)
             tiles.append(f"""<a class="tile" id="p-{p['id']}" data-c="{p['cat']}" href="work/{p['id']}.html" style="--ar:{ar}">
-<div class="im"><img src="img/t/{p['cover']}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
+<div class="im"><img src="img/t/{card_pic(p)}.webp" alt="{e(p['title'][0])}" data-alt-ko="{e(p['title'][0])}" data-alt-en="{e(p['title'][1])}" width="{tw}" height="{th}" loading="lazy" decoding="async"></div>
 <div class="cap"><b>{T(p['title'])}</b>{T(ROLE[p['id']],'span','rl') if p['id'] in ROLE else ''}{status_tag(p)}</div></a>""")
-        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{p["cover"]}.webp" alt="" width="{sthumb(p["cover"])[0]}" height="{sthumb(p["cover"])[1]}" loading="lazy" decoding="async"></a></td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
+        trs = "".join(f'<tr data-c="{p["cat"]}"><td class="d">{T(p["date"])}</td><td class="t"><a href="work/{p["id"]}.html" tabindex="-1" aria-hidden="true"><img src="img/s/{card_pic(p)}.webp" alt="" width="{sthumb(card_pic(p))[0]}" height="{sthumb(card_pic(p))[1]}" loading="lazy" decoding="async"></a></td><td class="w"><a href="work/{p["id"]}.html">{T(p["title"])}</a></td>'
                       f'<td class="c">{T(CATS[p["cat"]])}</td><td class="r">{T(ROLE[p["id"]]) if p["id"] in ROLE else ""}</td><td class="s">{status_tag(p)}</td></tr>' for p in ps)
         lst = (f'<table class="lst"><thead><tr><th class="d">{T(("기간","Date"))}</th><th class="t"><span class="vh">{T(("사진","Picture"))}</span></th><th class="w">{T(("작업","Work"))}</th>'
                f'<th class="c">{T(("분야","Type"))}</th><th class="r">{T(("역할","Role"))}</th><th class="s">{T(("결과","Outcome"))}</th></tr></thead><tbody>{trs}</tbody></table>')
